@@ -64,3 +64,48 @@ Use the following proposed scoring rules for a future sample registration.
 
 Prepared by ChatGPT (OpenAI) at Chad Holland's direction. No new corpus results,
 human sign-off or endorsement by Anthropic are claimed.
+
+## Draft registration A1 · 2026-12-20 · approval pending
+
+This draft makes the [initial scoring plan](https://github.com/holland202/vacuity_lint.py/blob/9d325895c8044a81ed83bc6dcff90261a66ab1ef/observations/OBS001_rattle/FOLLOW_UP.md)
+more precise before sampling. No population has been inspected for selection.
+Chad must approve the protocol before drawing a sample. Freeze the resulting
+manifest in a separate commit before any scan. Keep E15 untouched.
+
+**Frame and selection.** Proposed frame: the first 100 public, non-archived,
+non-fork repositories returned by GitHub repository search for
+`language:Python stars:>=1000 archived:false fork:false`, sorted by stars
+descending, one page of 100. Archive the exact response, query and UTC time.
+If incomplete, stop. Resolve and record each default-branch SHA. Exclude Rattle,
+its mirrors, scanner development fixtures and duplicate trees. Sort by descending
+stars then full name ascending. Before seeing scanner results, inspect only
+workflow and shell wiring for a CI-invoked shell script whose failure can fail
+the job and which invokes a repository Python file. Take the first 10 eligible
+distinct repositories. Log exclusions. Stop as incomplete if fewer qualify or
+if a revision cannot be pinned. No post-scan replacements. Inference is confined
+to this convenience sample.
+
+**P1.** Use P-OBS001-1 and the majority bounds above. Distinguish two units:
+a path counts as caller-gated when a returned calculation or emitted report
+from that path feeds an enforced verdict, including an imported helper. Also
+report a narrower sensitivity analysis restricted to shell-checked reports
+the file itself produces. Keep the same eligible denominator. Count each path
+once. Separate invocation-only diagnostics from the data actually consumed.
+Record mixed or untraced behavior as unresolved. Keep per-harness group IDs.
+
+**P2.** Use the two predeclared local controls with valid, invalid and missing
+score inputs. Both accept valid output. Only the enforcing caller must fail for
+invalid and missing output. A failed control invalidates scoring. External code
+is read statically only. A matching filter alone cannot establish that a scorer
+detects every underlying failure.
+
+**Instrument and evidence.** Pin the scanner at the #37 merge, verify its
+file digest against OBS-001, run its documented self-test and require the same
+20 checks to pass before scanning. Use the [OBS-001 command](README.md) per
+checkout. Preserve exit status, stdout, stderr, interpreter, OS, revision,
+candidate list, exclusions, source spans, first and second labels and reasons.
+Distinguish a findings exit from an execution error. Require a complete scan
+and adjudication of eligibility before issuing a verdict. Publish both raw
+counts and majority bounds. A tied split cannot support “most”.
+
+No scanner edit, sample draw, external execution or scientific result accompanies A1.
