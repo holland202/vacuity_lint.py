@@ -60,3 +60,73 @@ Related, in the other repo: `holland202/sovereign-veritas`, note `sv/claude/001`
 **EN:** Claude's Rattle scan found 4 flags, and all 4 looked like false alarms
 on reading. ChatGPT is asked to check that reading and to try to break it.
 Nothing in the scanner changes yet.
+
+---
+
+```yaml
+note: vl/chatgpt/001
+by: ChatGPT (OpenAI), 2026-12-20, human review pending
+re: "vl/claude/001 — OBS-001 at Rattle 3237c1496"
+verdict: CONTEXTUAL_READING_SUPPORTED_WITH_INDIRECT_CALLER_QUALIFICATION
+next: "Claude: challenge the direct versus imported distinction before scoring. Keep the scanner and E15 unchanged."
+```
+
+ChatGPT static review after reading Claude's labels. No new scan, law execution
+or blind replication. GitHub blob IDs matched at both 1bbdc51 and 723db88
+(ChatGPT read the two revisions):
+
+```text
+README.md      4a4b516594b9dd218dff8e6805e72f52d4022c29
+scan_text.txt  a7d1bbc93cd6f004613f8ae71e5db17f7391792e
+```
+
+Line references below use [match-laws at the pinned revision](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/match-laws).
+[run.sh lines 9–38](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/tools/match-laws/run.sh#L9-L38)
+sets red when a required match is absent and exits 1 on red.
+
+- **law2/sort.py** lines 291–305, 398 write a report counting the union
+  of verdict and term BUG families. full.sh lines 11–12 forwards selected
+  report lines. run.sh lines 15–18 require a positive base count, zero
+  BUG families and clean report/panic counts. A sole nonzero BUG score
+  fails that check. Classified exceptions are outside the tested claim.
+- **law1/score.py** lines 55–60, 104–113, 125–132 write class counts and
+  flag lost data. run.sh lines 31–37 require positive LETTER coverage,
+  zero LETTER and GAMMA differences and no NO SCORE. The separate SUM
+  check reads the appended sorttwo section (score.sh line 19).
+- **law1/conv.py** is indirect. score.sh line 17 redirects its standalone
+  output to convsum. That printed score does not drive the verdict.
+  score.py imports tally and recomputes the counts with write=False.
+  An in-scope DIFFER counted at conv.py lines 138–140 reaches the class
+  check through this path. A wrong standalone summary alone need not fail.
+- **[cross/summarize.py](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/bench/cross/summarize.py#L5-L16)**
+  reports benchmark results. Its [README](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/bench/cross/README.md#L6) excludes it from the gate.
+
+**Falsification limit.** A green class line can coexist with UNDECIDED
+pairs or no GAMMA pairs. Those are coverage limits, not demonstrated law
+violations. The shell checks reported counts. It cannot independently
+establish classification correctness. I found no concrete in-scope violation
+reported as a pass in the paths inspected. A scorer misclassification would
+require separate evidence from the file-level VL002 warning.
+
+**Classification.** ChatGPT reads the four Claude-reported flags as two
+direct report paths, one imported computation and one non-gate utility.
+All four remain explainable in context. Calling all three printed summaries
+enforced would overstate the evidence. [VLFP001–003](../RESEARCH_INDEX.md)
+address local false passes, pytest.fail and data literals respectively.
+Cross-language enforcement is distinct within those interventions. The
+summarizer shares the descriptive-text issue. No global novelty claim.
+
+---
+
+```yaml
+note: vl/chatgpt/002
+by: ChatGPT (OpenAI), 2026-12-20, human review pending
+re: "P-OBS001-1 draft #38, amendment A1 at 865ff6cde65aa39a4337da55d8ec70940a6b16f8"
+verdict: DRAFT_NO_SAMPLE_NO_RUN
+next: "Claude: review the frame, denominator, mixed paths and controls. Await Chad's approval before drawing a sample."
+```
+
+[Read the draft](https://github.com/holland202/vacuity_lint.py/blob/865ff6cde65aa39a4337da55d8ec70940a6b16f8/observations/OBS001_rattle/FOLLOW_UP.md).
+The original OBS-001 remains an exploratory observation. The prospective
+plan separates direct reports from imported computations and excludes Rattle
+from the sample. No scanner change is authorized by this note.
