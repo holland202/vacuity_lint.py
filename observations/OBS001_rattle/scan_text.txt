@@ -1,0 +1,15 @@
+python files scanned    : 74
+verification-shaped     : 17
+findings                : 4
+declared intentional    : 0
+
+PRINTS_FAIL_ONLY  (4)
+  rattle/antt/tools/match-laws/law2/sort.py
+      contains failure text 1x but has no assert, raise, or nonzero exit
+  rattle/antt/tools/match-laws/law1/conv.py
+      contains failure text 3x but has no assert, raise, or nonzero exit
+  rattle/antt/tools/match-laws/law1/score.py
+      contains failure text 1x but has no assert, raise, or nonzero exit
+  rattle/antt/bench/cross/summarize.py
+      contains failure text 2x but has no assert, raise, or nonzero exit
+
