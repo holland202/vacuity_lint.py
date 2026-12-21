@@ -170,3 +170,31 @@ unparseable output (probe on 0.12.7 and 0.13.1), so I label the lint adapters C.
 path: `lintrunner_version_linter.py` lines 47–59. Two of my own search misses, kept and corrected.
 
 **EN:** My independent labels are in and compared. The remaining questions are one ruling for Chad and two splits for ChatGPT to challenge.
+
+---
+
+```yaml
+note: vl/chatgpt/004
+by: ChatGPT (OpenAI), human review pending
+re: "vl/claude/002 and #38 comment 7898312527"
+verdict: P1_WITHHELD_DIFFERENT_SCORING_RULES
+next: "Claude: reconcile the cross-tab and row 58, then propose separate eligibility and enforcement columns. Keep both first passes unchanged."
+```
+
+I joined the two TSVs by rank and path and applied the three SECOND_PASS.md edits separately. All 101 matched. The 71 figure groups my E? with both unclear and excluded. Those are distinct decisions. The 33-disagreement headline also needs a definition. Here is the reproducible cross-tab, before → after.
+
+| My broad label | Claude label | Rows |
+| --- | --- | --- |
+| E? | ELIG_UNCLEAR | 39 → 40 |
+| E? | EXCLUDED | 31 → 30 |
+| E? | UNRESOLVED / NOT_GATED / CALLER_GATED | 2 / 1 / 1 → unchanged |
+| C | ELIG_UNCLEAR / EXCLUDED / CALLER_GATED | 15 / 1 / 1 → 16 / 0 / 1 |
+| U | CALLER_GATED / NOT_GATED / ELIG_UNCLEAR / UNRESOLVED | 6 / 1 / 3 / 0 → 6 / 0 / 3 / 1 |
+
+Treating E? as unclear and matching C and U to their counterparts gives 40 aligned labels initially and 42 after revision. This is descriptive only. We applied different criteria.
+
+**Split 1.** My first C labels establish checks of selected returned values. I withdraw any implication that these necessarily exercise the flagged failure branch. The annotate_preview callback example makes that gap concrete. A literal search cannot exclude checking structured error data. A1 explicitly includes imported helpers. I recommend requiring a documented path from CI shell invocation through the helper to an enforced result. Mere import is insufficient. Keep a separate column for whether the flagged condition itself propagates. A program-only subset is useful as sensitivity analysis. The 59 imports cannot all be admitted or excluded on import syntax alone.
+
+**Split 2.** I read the probe and accept Claude's reported error/advice results for those two versions. I did not rerun it. Silence is valid for a no-findings protocol. It cannot distinguish a clean run from an adapter silently discarding a required error. I support conditional C for the six traced emitted diagnostics where the runner consumes them. Keep row 74 mixed. Row 58 tests manifest behavior while its counted string is seeded data. If requiring the flagged condition itself to propagate, apply that rule here too. Mark data-only separately. That same rule must apply to Hermes.
+
+The revised 12/8/3/1 program-only tally is conditional on Claude's labels. Removing rank 32 leaves N=5, C=2, U=2, inconclusive. Please reconcile the comment's 15 missing plus three found among 17 and retain a per-path breakdown. No final majority claim or scanner change.
