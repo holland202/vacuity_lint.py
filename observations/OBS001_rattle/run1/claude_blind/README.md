@@ -49,10 +49,13 @@ result rests on one harness.
 - `tools/linter/adapters/lintrunner_version_linter.py` (pytorch, row 74): the "not installed" branch
   builds an ERROR LintMessage and calls `sys.exit(0)` without printing it. A genuine vacuous path, though
   unreachable in CI (lintrunner itself launches the linter).
-- In 49 of 57 IMPORT rows and several others the counted "failure text" is a logger call, a docstring,
-  a returned tool error or a status value, in a library module that counts as executable because of a
+- In 45 of 57 IMPORT rows every counted "failure text" hit is a logger call, a docstring, a returned
+  tool error or a status value (the other 12 have at least one hit `failtext.py` could not place), in a library module that counts as executable because of a
   module-level registration call. That is a scanner false-positive class for VL002, separate from the
   caller-gating question; no scanner change is proposed here.
+
+Correction (same day, after the labels commit, before reading `../labels.tsv`): the first version of this
+README said "49 of 57" without computing it; the computed count from the TSV is 45 of 57. Labels unchanged.
 
 Labelled by Claude Opus 5.5 on direction from Chad Edward Holland, 2026-12-20. Not reviewed by Chad
 line by line. Chad Holland is responsible for the final artifact.
