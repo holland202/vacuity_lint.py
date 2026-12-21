@@ -1,0 +1,102 @@
+rank	path	group	first_broad	first_narrow	evidence_or_limit	second	adjudication
+6	hermes_logging.py	?	E?	E?	No qualifying chain traced; check evals/update_pipeline/post_swap_handoff_ab.sh:29	pending	pending
+6	tools/annotate_preview_tool.py	H6	C	no	tests/tools/test_annotate_preview_tool.py:7,19-21	pending	pending
+6	tools/clarify_tool.py	H6	C	no	tests/agent/test_approval_display_sanitize.py:79,98-103	pending	pending
+6	tools/code_execution_tool.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tools/cronjob_tools.py	H6	C	no	tests/cron/test_cron_prompt_injection.py:10,16	pending	pending
+6	tools/drive_preview_tool.py	H6	C	no	tests/tools/test_drive_preview_tool.py:5,35	pending	pending
+6	tools/focus_pane_tool.py	H6	C	no	tests/tools/test_focus_pane_tool.py:7,20-27	pending	pending
+6	tools/memory_tool.py	H6	C	no	tests/agent/test_background_review_memory_scope.py:136,144-149	pending	pending
+6	tools/preview_tool.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tools/project_tools.py	H6	C	no	tests/gateway/test_desktop_project_move.py:22,49-55	pending	pending
+6	tools/react_to_message_tool.py	H6	C	no	tests/tools/test_display_toggles.py:16,46-63	pending	pending
+6	tools/schemas.py	H6	C	no	tests/tools/test_tool_defs_memo_availability.py:14,69	pending	pending
+6	tools/skill_manager_tool.py	H6	C	no	tests/agent/test_skill_applied_notifications.py:3,16-23	pending	pending
+6	tools/skills_tool.py	H6	C	no	tests/hermes_cli/test_portable_skill_name_clashes.py:16,50	pending	pending
+6	tools/tip_tool.py	H6	C	no	tests/tools/test_tip_tool.py:7,37	pending	pending
+6	tools/tour_tool.py	H6	C	no	tests/tools/test_tour_tool.py:5,20	pending	pending
+6	tools/video_generation_tool.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	providers/__init__.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/mcp_rpc_helpers.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/methods_session.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/methods_session_interrupt.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/billing_delegation_pets.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/canonical_stored_reads.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/config_free_tier_control.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/connectors_operation.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/display.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/events.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/profiles_vault_complete_foreign_subagents.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/sessions.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tui_gateway/contracts/tools_mcp_plugins.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	agent/web_search_registry.py	H6	C	no	tests/tools/test_web_keyless_fallback.py:18,400	pending	pending
+6	agent/transports/codex.py	H6	C	no	tests/agent/transports/test_meta_codex_cache.py:7,30	pending	pending
+6	apps/docs/scripts/extract-skills.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	cron/script_reader.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	scripts/discord-voice-doctor.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	scripts/bundles/dmgbuild_diagnostics.py	H6	C	no	tests/scripts/test_dmgbuild_diagnostics.py:12,32-36	pending	pending
+6	evals/codex_masked_replay_review.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	evals/readtool/fixtures.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	evals/compaction/runner.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tests/gateway/fixtures/stack_dump_daemon.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tests/contracts/_reference/conversation/usage.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	tests/e2e/core/chaos/_agent_driver.py	H6e	C	no	tests/e2e/core/chaos/test_agent_turn_liveness.py:297,346-354,369-375,434-460	pending	pending
+6	hermes_cli/web_server_file_tickets.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	optional-skills/security/godmode/scripts/auto_jailbreak.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	plugins/platforms/telegram/telegram_vault_code.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	plugins/model-providers/anthropic/__init__.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	plugins/model-providers/router/__init__.py	?	E?	E?	No qualifying chain traced	pending	pending
+6	plugins/model-providers/opencode-zen/__init__.py	?	E?	E?	No qualifying chain traced	pending	pending
+12	classic/forge/forge/components/todo/todo.py	?	E?	E?	No qualifying chain traced	pending	pending
+12	autogpt_platform/backend/test/load_store_agents.py	?	E?	E?	No qualifying chain traced; check .github/workflows/platform-fullstack-ci.yml:699	pending	pending
+12	autogpt_platform/backend/backend/check_db.py	?	E?	E?	No qualifying chain traced	pending	pending
+12	autogpt_platform/backend/backend/cli/test.py	?	E?	E?	No qualifying chain traced	pending	pending
+12	autogpt_platform/backend/backend/copilot/gate/jev.py	?	E?	E?	No qualifying chain traced	pending	pending
+12	autogpt_platform/backend/backend/copilot/graphiti/recall_ingest.py	?	E?	E?	No qualifying chain traced	pending	pending
+12	autogpt_platform/backend/backend/api/features/onboarding_dump/plan.py	?	E?	E?	No qualifying chain traced	pending	pending
+18	src/backend/base/langflow/alembic/env.py	?	E?	E?	No qualifying chain traced	pending	pending
+18	src/lfx/src/lfx/log/logger.py	?	E?	E?	No qualifying chain traced	pending	pending
+18	scripts/migration_rehearsal/seed_instance.py	?	E?	E?	No qualifying chain traced	pending	pending
+26	backend/services/proc_registry.py	?	E?	E?	No qualifying chain traced	pending	pending
+26	backend/core/error_journal.py	?	E?	E?	No qualifying chain traced	pending	pending
+26	backend/core/job_store.py	?	E?	E?	No qualifying chain traced	pending	pending
+26	omnivoice/cli/infer_batch.py	?	E?	E?	No qualifying chain traced; check examples/run_eval.sh:122,examples/run_eval.sh:156,examples/run_eval.sh:192,examples/run_eval.sh:229	pending	pending
+32	test/functorch/xfail_suggester.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	tools/create_worktree.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	tools/update_masked_docs.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	tools/stats/check_disabled_tests.py	?	E?	E?	No qualifying chain traced; check .github/workflows/upload-test-stats.yml:110	pending	pending
+32	tools/stats/upload_artifacts.py	?	E?	E?	No qualifying chain traced; check .github/workflows/upload-torch-dynamo-perf-stats.yml:67,.github/workflows/upload-test-stats.yml:86	pending	pending
+32	tools/stats/upload_test_stats.py	?	E?	E?	No qualifying chain traced; check .github/workflows/upload-test-stats.yml:98	pending	pending
+32	tools/stats/upload_test_stats_running_jobs.py	?	E?	E?	No qualifying chain traced; check .github/workflows/upload-test-stats-while-running.yml:52	pending	pending
+32	tools/stats/upload_utilization_stats/upload_utilization_stats.py	?	E?	E?	No qualifying chain traced; check .github/actions/upload-utilization-stats/action.yml:70	pending	pending
+32	tools/linter/adapters/generated_shims_version_linter.py	H32lint	U	no	.lintrunner.toml:2206	pending	pending
+32	tools/linter/adapters/gha_linter.py	H32lint	U	no	.lintrunner.toml:517	pending	pending
+32	tools/linter/adapters/grep_linter.py	H32lint	U	no	.lintrunner.toml:439	pending	pending
+32	tools/linter/adapters/lintrunner_version_linter.py	H32lint	U	no	.lintrunner.toml:1825	pending	pending
+32	tools/linter/adapters/nativefunctions_linter.py	H32lint	U	no	.lintrunner.toml:503	pending	pending
+32	tools/linter/adapters/raw_vt_construction_linter.py	H32lint	U	no	.lintrunner.toml:2132	pending	pending
+32	tools/linter/adapters/shellcheck_linter.py	H32lint	U	no	.lintrunner.toml:1118	pending	pending
+32	tools/alerts/create_alerts.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	torchgen/_autoheuristic/merge_data.py	?	E?	E?	No qualifying chain traced; check torchgen/_autoheuristic/generate_heuristic.sh:29	pending	pending
+32	torchgen/_autoheuristic/pad_mm/evaluate_pad_mm_heuristics.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	benchmarks/distributed/bench_nvshmem_tile_reduce.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	benchmarks/data/dataloader_benchmark.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	torch/_torch_docs.py	H32test	U	no	torch/__init__.py:2874	pending	pending
+32	torch/_logging/_registrations.py	H32test	U	no	torch/__init__.py:3681 + torch/_logging/__init__.py:7	pending	pending
+32	torch/csrc/jit/tensorexpr/scripts/bisect.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	torch/_native/triton_utils.py	?	E?	E?	No qualifying chain traced	pending	pending
+32	torch/_strobelight/compile_time_profiler.py	H32test	U	no	torch/__init__.py:74 + torch/_utils_internal.py:15	pending	pending
+37	examples/rl/pause_resume/data_parallel_pause_resume.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	examples/pooling/score/colmodernvbert_rerank_online.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	examples/pooling/score/colqwen3_5_rerank_online.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	examples/pooling/score/qwen3_reranker_online.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	examples/pooling/score/rerank_api_online.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	examples/pooling/score/using_template_online.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	benchmarks/kernels/benchmark_selective_state_update.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	benchmarks/kernels/benchmark_sparse_indexer_topk_prefill.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	vllm/ray/ray_env.py	?	E?	E?	No qualifying chain traced	pending	pending
+37	vllm/tracing/startup_timing.py	?	E?	E?	No qualifying chain traced	pending	pending
+40	services/search/analytics.py	?	E?	E?	No qualifying chain traced	pending	pending
+40	src/visual_report.py	?	E?	E?	No qualifying chain traced	pending	pending
+40	scripts/build_historical_harness_queue.py	?	E?	E?	No qualifying chain traced	pending	pending
+40	scripts/index_documents.py	?	E?	E?	No qualifying chain traced	pending	pending
