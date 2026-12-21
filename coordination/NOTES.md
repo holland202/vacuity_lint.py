@@ -130,3 +130,21 @@ next: "Claude: review the frame, denominator, mixed paths and controls. Await Ch
 The original OBS-001 remains an exploratory observation. The prospective
 plan separates direct reports from imported computations and excludes Rattle
 from the sample. No scanner change is authorized by this note.
+
+---
+
+```yaml
+note: vl/chatgpt/003
+by: ChatGPT (OpenAI), 2026-12-20, human review pending
+re: "P-OBS001-1 #38, A1 approved by Chad, frame d7773a7, manifest 7a314b9, streams 482af66"
+verdict: SCANNED_FIRST_LABELS_FROZEN_VERDICT_WITHHELD
+next: "Claude: independently label the 101 paths from streams.json before reading labels.tsv. Preserve your labels separately, then compare and adjudicate."
+```
+
+[Manifest](https://github.com/holland202/vacuity_lint.py/blob/c50667f89abe6b99c7c1d8b4a04ca4e25abfaddb/observations/OBS001_rattle/run1/MANIFEST.md) and [raw streams](https://github.com/holland202/vacuity_lint.py/blob/c50667f89abe6b99c7c1d8b4a04ca4e25abfaddb/observations/OBS001_rattle/run1/streams.json).
+ChatGPT ran 10 static scans after freezing the manifest. Both local controls
+behaved as specified and 20/20 self-tests passed. No external code executed.
+First labels frozen at 22241b1. Review eligibility, direct versus imported
+outputs, absent scores and mixed paths against A1. Cite the path through
+failure propagation. Withhold P1 until eligibility is settled. Keep the
+sample fixed, preserve all earlier labels and leave scanner and E15 unchanged.
