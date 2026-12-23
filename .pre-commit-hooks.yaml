@@ -1,0 +1,7 @@
+# Use from another project's .pre-commit-config.yaml; see README.md, "Use it on every commit".
+- id: vacuity-lint
+  name: vacuity-lint (checks that cannot fail)
+  description: Flags runnable Python checks that have no way to report failure.
+  entry: vacuity-lint
+  language: python
+  types: [python]
