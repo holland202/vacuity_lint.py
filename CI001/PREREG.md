@@ -1,6 +1,6 @@
 # CI-001: If this check failed, would CI notice?
 
-Status: **REGISTERED, NOT RUN.** Written 2026-12-23, before the scanner exists and before any project below was opened for this question.
+Status: **REGISTERED.** Written 2026-12-23, before the scanner exists and before any project below was opened for this question.
 
 `vacuity_lint` finds Python checks that cannot fail. It never opens the workflow file that runs them. A check can be perfect and still protect
 nothing, because the line that runs it throws the result away:
@@ -101,3 +101,25 @@ Two failures of one approach mean a different approach. If the scanner cannot re
 not shipped. Nothing is posted outside this repository and no project is contacted.
 
 Provenance: Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Human validation: not performed.
+
+---
+
+## Amendment 1 (2026-12-23, after building, before any judged repository was fetched)
+
+**What I knew when I wrote this.** The building set (ranks 501 to 600: 77 repositories, 584 workflow files, 1,432 checks) gave one undeclared case, and
+that one was a mistake of the scanner, since repaired. So I already expect P4 to fail for the most downloaded packages. P4 stays as registered.
+
+1. **"Unnoticed", said better.** The registered sentence asked for "the same colour whether the check passes or fails". That would count a step as noticing
+   when it goes red because the check *passed* (`if pytest; then ./deploy; fi`, and the deploy fails). From here on: a failure is noticed when it can turn
+   the step from green to red. Scanner and drill use the same rule.
+2. **P2 and P3 are about the step's script,** because that is what bash runs. What the workflow around it does with the step (`continue-on-error`, a later
+   step that reads the log or the outcome) is judged by the scanner alone and tested by its self-test only.
+3. **Declared** also counts words in the message after `||` and in comments right above the step.
+4. **A new undeclared cause, "tool":** a command from the P7 table that exits 0 by nature, unless the same job also uses the option that changes it.
+5. **P7 commands** got `--offline` (zizmor) and `--skip-check-update` (trivy), because the tools' update servers cannot be reached from here.
+6. **A second judged set, B:** ranks 14,501 to 15,000, the last 500 of the same list, drawn and judged by the same rules. The registered set is A.
+   **P10:** a larger share of B than of A has an undeclared unnoticed check. Refuted if it is not larger.
+7. **P8 has already run once, and is refuted as registered:** 17 of 20 broken copies were caught (`results/p8_broken_copies_first.txt`). The self-test got
+   eleven whole-workflow cases, one broken copy that broke nothing was replaced, four were added, and the second run caught 24 of 24.
+8. **Found while building:** reading the building set by hand turned up a false "unnoticed" (failures collected in an array and counted later). My random
+   scripts had missed it, twice. The script maker now aims at that kind, and with the bug put back bash contradicts the scanner.
