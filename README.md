@@ -4,18 +4,88 @@
 
 # vacuity-lint
 
-> **Release and license history:** [GitHub Releases](https://github.com/holland202/vacuity_lint.py/releases) include historical MIT versions `v1.0.0` (`6ee0671`) and `v1.1.0` (`92e1ced`), preserved in [ARCHIVED_RELEASES.md](ARCHIVED_RELEASES.md). The published [v2.0.0 baseline](https://github.com/holland202/vacuity_lint.py/releases/tag/v2.0.0) changes to BSL 1.1. Current source identifies the **unreleased 2.0.1.dev0** engineering revision; no new release is implied. See [the Issue #7 maintenance record](maintenance/ISSUE_7_2026-10-21.md). Python 3.10+ is supported. PyPI publication has not been verified.
->
-> **Current license: BSL 1.1 (source-available), v2.0.0 and later.** GitHub's sidebar may show "MIT" because it recognizes `LICENSE-MIT`, which covers v1.1.0 and earlier only. The controlling license for current source is [LICENSE](LICENSE).
->
-> **Research records** (E15, E16, IE1, VL-FP-…): see [RESEARCH_INDEX.md](RESEARCH_INDEX.md) for what each one is.
->
-> **Prior art:** this is not the first tool to look for checks that cannot fail. See [PRIOR_ART.md](PRIOR_ART.md) for what came first, what overlaps, and when to prefer [falsegreen](https://pypi.org/project/falsegreen/) instead.
+**Finds checks that cannot fail.**
 
-## Install and try it
+A green check means one of two things: everything is fine, or that check was never able to go red. This tool looks for the second kind:
+`verify_*.py` scripts, gates and self-tests that report success whatever they find.
 
-Python 3.10+; **no third-party runtime dependencies**. To install directly
-from a checkout of this repository:
+## See it in ten seconds
+
+Python 3.10 or newer. No other packages.
+
+```sh
+pip install "git+https://github.com/holland202/vacuity_lint.py"
+
+mkdir demo
+echo 'print("[FAIL] the math is wrong")' > demo/verify_math.py
+```
+
+Run the check. It finds a problem, says so, and still reports success, so CI stays green:
+
+```console
+$ python demo/verify_math.py; echo "exit $?"
+[FAIL] the math is wrong
+exit 0
+```
+
+Run vacuity-lint on it:
+
+```console
+$ vacuity-lint demo; echo "exit $?"
+python files scanned    : 1
+verification-shaped     : 1
+findings                : 1
+declared intentional    : 0
+
+PRINTS_FAIL_ONLY  (1)
+  demo/verify_math.py
+      contains failure text 1x but has no assert, raise, or nonzero exit
+
+exit 1
+```
+
+Then try your own project: `vacuity-lint path/to/project`. **0** means it looked and found nothing, **1** that it found something, **2** that it
+could not look. It never runs the code it reads and sends nothing anywhere.
+
+## Use it on every commit
+
+With [pre-commit](https://pre-commit.com), in `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/holland202/vacuity_lint.py
+    rev: 721d57d5b0fca424490090a3ac1d515157255f3b
+    hooks:
+      - id: vacuity-lint
+```
+
+Or in GitHub Actions:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: holland202/vacuity_lint.py@721d57d5b0fca424490090a3ac1d515157255f3b
+  with:
+    paths: .
+```
+
+## What it is, and what it is not
+
+- **It looks at files that are run as checks:** scripts, gates, self-tests, CI helpers. For a pytest or unittest suite,
+  [falsegreen](https://pypi.org/project/falsegreen/) is broader. [PRIOR_ART.md](PRIOR_ART.md) says what came first and what overlaps.
+- **It misses the harder half.** Of the four real defects that started it, it caught two. A check that *has* a way to fail, but can never reach
+  it, looks fine to this tool. See [what it does not detect](#what-it-does-not-detect--measured-not-estimated).
+- **A finding is a reason to look,** not proof that the code is wrong.
+- **One outside person has tested it so far:** [IE1](independent/IE1/), with cases he wrote himself. It behaved as documented, blind spots included.
+  More are welcome: a false alarm or a miss, with the smallest file that shows it, is the best thing you can send.
+- **License:** free for individuals, nonprofits, schools, research, and organizations with fewer than 100 people and under US$1M revenue. Others need a
+  [commercial license](COMMERCIAL.md) for production use. Trying it out is free for everyone. The controlling text is [LICENSE](LICENSE) (BSL 1.1);
+  version 1.1.0 and earlier are MIT.
+
+---
+
+## More ways to install
+
+To install from a checkout of this repository:
 
 ```sh
 python3 -m pip install .
@@ -23,9 +93,7 @@ vacuity-lint --selftest
 vacuity-lint ./your-python-project
 ```
 
-The tool returns **0** when scanned Python files have no detected findings,
-**1** when it reports findings, and **2** when there were no Python files to
-scan. It does not run code under inspection or contact a remote service.
+It is also a single file with no dependencies, so `python3 vacuity_lint.py ./your-python-project` works without installing anything.
 
 ## JSON diagnostics (v1.1.0)
 
@@ -57,26 +125,13 @@ as an advisory report; the tool does not provide a configurable
 `--fail-on` override in this release. An `UNPARSEABLE` finding means
 analysis was incomplete and is categorized separately from heuristic warnings.
 
-A tiny demonstration:
-
-```sh
-mkdir -p demo
-printf "print('[FAIL] verification failed')\n" > demo/verify_checks.py
-vacuity-lint demo
-echo $?
-```
-
-Expected: the scanner identifies a verification-shaped file that prints
-failure without a recognized failing exit path; exit code **1**. The finding
-is a heuristic *review prompt*, not proof that the code is unsafe.
-
 This detector intentionally **does not** prove tests are correct, detect
 all logically unreachable failure branches, or replace mutation testing.
 See [RELEASE.md](RELEASE.md) for release acceptance and [LICENSE](LICENSE) for
 reuse terms.
 
 
-Finds verification code that cannot fail.
+## How it works
 
 **Operationally:** it flags runnable, verification-shaped Python files that contain no *recognized* failure mechanism. A clean scan does **not** establish that tests are collected, that assertions are effective, or that failure paths are reachable. See [Limitations](#limitations).
 
@@ -341,6 +396,16 @@ On a tree the scanner flags (exit 1), that command exits 0.
   in commit trailers (Claude, Anthropic). CI runs the self-tests and a
   planted-defect probe on every push (`.github/workflows/gate.yml`). Judge
   accordingly.
+
+## Releases, license history and research records
+
+> **Release and license history:** [GitHub Releases](https://github.com/holland202/vacuity_lint.py/releases) include historical MIT versions `v1.0.0` (`6ee0671`) and `v1.1.0` (`92e1ced`), preserved in [ARCHIVED_RELEASES.md](ARCHIVED_RELEASES.md). The published [v2.0.0 baseline](https://github.com/holland202/vacuity_lint.py/releases/tag/v2.0.0) changes to BSL 1.1. Current source identifies the **unreleased 2.0.1.dev0** engineering revision; no new release is implied. See [the Issue #7 maintenance record](maintenance/ISSUE_7_2026-10-21.md). Python 3.10+ is supported. PyPI publication has not been verified.
+>
+> **Current license: BSL 1.1 (source-available), v2.0.0 and later.** GitHub's sidebar may show "MIT" because it recognizes `LICENSE-MIT`, which covers v1.1.0 and earlier only. The controlling license for current source is [LICENSE](LICENSE).
+>
+> **Research records** (E15, E16, IE1, VL-FP-…): see [RESEARCH_INDEX.md](RESEARCH_INDEX.md) for what each one is.
+>
+> **Prior art:** this is not the first tool to look for checks that cannot fail. See [PRIOR_ART.md](PRIOR_ART.md) for what came first, what overlaps, and when to prefer [falsegreen](https://pypi.org/project/falsegreen/) instead.
 
 ## Contributing
 

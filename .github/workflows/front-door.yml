@@ -1,0 +1,30 @@
+name: Front door
+# The GitHub Action offered in README.md: it must pass on a good check and fail on a check that cannot fail.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Two small projects
+        run: |
+          mkdir -p "$RUNNER_TEMP/good" "$RUNNER_TEMP/bad"
+          printf 'import sys\nok = 1 + 1 == 2\nsys.exit(0 if ok else 1)\n' > "$RUNNER_TEMP/good/verify_sum.py"
+          printf 'print("[FAIL] the math is wrong")\n' > "$RUNNER_TEMP/bad/verify_math.py"
+      - name: A good check passes
+        uses: ./
+        with:
+          paths: ${{ runner.temp }}/good
+      - name: A check that cannot fail is reported
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          paths: ${{ runner.temp }}/good ${{ runner.temp }}/bad
+      - name: The report above must have been a failure
+        run: test "${{ steps.bad.outcome }}" = failure

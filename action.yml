@@ -1,0 +1,18 @@
+name: vacuity-lint
+description: Find checks that cannot fail. Fails the job when a runnable Python check has no way to report failure.
+branding:
+  icon: check-circle
+  color: orange
+inputs:
+  paths:
+    description: Files or folders to scan, separated by spaces
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        VL_PATHS: ${{ inputs.paths }}
+      run: |
+        read -ra paths <<< "$VL_PATHS"
+        python3 "$GITHUB_ACTION_PATH/vacuity_lint.py" "${paths[@]}"
