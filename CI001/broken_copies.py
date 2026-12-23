@@ -38,6 +38,10 @@ BREAKS = [  # (what is broken, old text, new text)
     ("a later step that reads the outcome is not seen", "if alone and ident and re.search(", "if False and re.search("),
     ("a result passed on to later steps is not seen", 'and ident and f"steps.{ident}.outputs" in whole)', "and False)"),
     ("the job's default shell is not seen", "for node in (job, flow):", "for node in (flow,):"),
+    ("a trap counts only if its own text says exit", "        if not self.leaves_alone(Shell(text).script(), TIDIES if when <= {\"EXIT\", \"0\"} else PRINTS, env):",
+     "        if \"exit\" in text:"),
+    ("in a pipe, -e is taken to end the whole step", "        if sure and not self.failing and not self.sheltered:", "        if sure and not self.failing:"),
+    ("a function that a trap calls is not read", "                if depth > 5 or not self.leaves_alone(env.functions[first], names, env, depth + 1):", "                if False:"),
     ("a matrix of Windows is taken for Linux", 'if values and all("windows" in value.lower() for value in values):', "if False:"),
 ]
 

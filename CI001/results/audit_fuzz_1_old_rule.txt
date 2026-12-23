@@ -1,0 +1,77 @@
+python3 CI001/fuzz.py 4000 900000, traps included, with the scanner ChatGPT audited (7f72232)
+{'same': 2434, 'never green in bash': 1364, 'scanner depends, bash unnoticed': 72, 'cannot tell': 89, 'scanner noticed, bash unnoticed': 34, 'scanner unnoticed, bash noticed': 6, 'scanner never, bash noticed': 1}
+---- scanner depends, bash unnoticed   flags (False, False)
+x=0; n=0; s=; a=()
+pytest | u1
+---- scanner depends, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | u1
+[ $n -eq 0 ]
+---- scanner depends, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | {
+u1
+}
+[ -z "$s" ]
+---- scanner noticed, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+trap 'exit $x' DEBUG
+pytest
+a+=(1)
+[ $n -eq 0 ]
+---- scanner noticed, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | u1 && [ -z "$s" ]
+exit | (
+[ $? -ne 0 ]
+)
+---- scanner noticed, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+if u1; then
+pytest
+if a+=(1); then
+u2
+u3 | true
+fi
+fi
+[ ${#a[@]} -eq 0 ]
+---- scanner unnoticed, bash noticed   flags (False, False)
+x=0; n=0; s=; a=()
+trap 'n=1' ERR
+pytest
+u1
+[ -n "$x" ]
+exit $n
+---- scanner unnoticed, bash noticed   flags (True, False)
+x=0; n=0; s=; a=()
+h() {
+exit $x
+}
+trap h EXIT
+u1 | pytest || x=1
+---- scanner unnoticed, bash noticed   flags (False, False)
+x=0; n=0; s=; a=()
+trap 'n=1' ERR
+true | pytest
+exit $n
+until [ "$x" = 0 ]; do
+x=1 || u1
+f68() {
+u2 && u3
+}
+f68
+break
+done
+[ $n -eq 0 ]
+[ -z "$s" ]
+---- scanner never, bash noticed   flags (True, False)
+x=0; n=0; s=; a=()
+h() {
+exit $x
+}
+trap h EXIT
+u1
+pytest || x=$?
+[ $n -gt 0 ]
+n=$((n+1))
+exit 1

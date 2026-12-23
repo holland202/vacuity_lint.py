@@ -1,0 +1,31 @@
+unchanged copy                                       self-test failures 0    disagreements with bash 30
+pipefail is ignored                                  self-test failures 15   disagreements with bash 38    caught
+pipefail is always on                                self-test failures 16   disagreements with bash 49    caught
+-e never stops the script                            self-test failures 6    disagreements with bash 117   caught
+-e also stops inside if and ||                       self-test failures 14   disagreements with bash 154   caught
+|| runs when the left side succeeds                  self-test failures 13   disagreements with bash 106   caught
+GitHub's default shell has pipefail                  self-test failures 16   disagreements with bash 30    caught
+bash -l {0} is taken to have -e                      self-test failures 1    disagreements with bash 30    caught
+$? is always 0                                       self-test failures 1    disagreements with bash 36    caught
+PIPESTATUS is always 0                               self-test failures 1    disagreements with bash 29    caught
+an unknown value counts as the same in both runs     self-test failures 1    disagreements with bash 29    caught
+exit in a subshell ends the step                     self-test failures 17   disagreements with bash 48    caught
+set +e is not seen                                   self-test failures 3    disagreements with bash 36    caught
+a negated command keeps its status                   self-test failures 2    disagreements with bash 56    caught
+a comment after || true hides it                     self-test failures 1    disagreements with bash 30    caught
+a finding exits 0                                    self-test failures 22   disagreements with bash 30    caught
+a file it could not read exits 0                     self-test failures 1    disagreements with bash 30    caught
+the quiet tools are forgotten                        self-test failures 2    disagreements with bash 30    caught
+continue-on-error is not seen                        self-test failures 3    disagreements with bash 30    caught
+a Windows step is judged as if it were bash          self-test failures 1    disagreements with bash 30    caught
+a later step that reads the log is not seen          self-test failures 1    disagreements with bash 30    caught
+a later step that reads the outcome is not seen      self-test failures 1    disagreements with bash 30    caught
+a result passed on to later steps is not seen        self-test failures 1    disagreements with bash 30    caught
+the job's default shell is not seen                  self-test failures 1    disagreements with bash 30    caught
+a trap counts only if its own text says exit         self-test failures 8    disagreements with bash 35    caught
+in a pipe, -e is taken to end the whole step         self-test failures 1    disagreements with bash 30    caught
+a function that a trap calls is not read             self-test failures 2    disagreements with bash 33    caught
+a matrix of Windows is taken for Linux               self-test failures 1    disagreements with bash 30    caught
+
+27 of 27 broken copies caught; unchanged copy left alone
+exit 0

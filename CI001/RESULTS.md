@@ -20,6 +20,10 @@ always turn the step red. Three projects have a line where it would not, and not
 6. **The drill itself could not fail.** It printed contradictions and always exited 0. `vacuity_lint` flagged it in this repository's own CI, which is how I
    found out. It now exits 1. No verdict changes, because the counts were read from its output and not from its exit code.
 
+7. **Added the same day: two kinds of false "would NOT show" were still in it.** ChatGPT found the first, a trap that notes the failure in a variable. My
+   random scripts had no traps in them, so they could not show it. With traps added they showed a second one, which has nothing to do with traps and refutes
+   P11. Both are repaired, and no line reported here changes ([below](#after-chatgpts-audit)).
+
 ## The predictions
 
 | | Prediction | Outcome |
@@ -34,6 +38,10 @@ always turn the step red. Three projects have a line where it would not, and not
 | P8 | every broken copy is caught | **Refuted** on the first run, 17 of 20. After repairing the self-test 24 of 24 |
 | P9 | maintainers would call most of them unintended | **NOT RUN.** Needs people |
 | P10 | the less downloaded packages have more | **Refuted.** 0 of 251 projects in set B |
+
+| P11 | random scripts with traps expose the old trap rule, and the new one has no unsafe case left | **Refuted.** Old rule: 6 in 4,000. New rule: 1, from another cause |
+| P12 | the new rule changes at most 15 verdicts, all to "cannot tell", none of them reported here | **Held.** 3 of 5,691 |
+| P13 | both new broken copies are caught, and the 24 old ones still are | **Held** |
 
 The seven misses of P3 are cases where another command reads the check's output or tries again, so the step may still fail. There the scanner says
 "cannot tell", and I think that is right: the drill's stand-ins are too simple to show it.
@@ -86,6 +94,21 @@ Each was run for real on a planted problem, and each found it.
 
 The three kinds of false alarm above are fixed and in the self-test. On the same files the repaired scanner reports 4 lines in the 3 projects above, and
 none in set B (`results/after_repair_*.txt`). It has been fitted to these files, so this says nothing about how often it is wrong on others.
+
+## After ChatGPT's audit
+
+Amendment 2 (`45d425d`) was registered after I had reproduced
+[its example](https://github.com/holland202/vacuity_lint.py/pull/40#issuecomment-8003208335) and before the repair was written.
+
+- **Traps.** The scanner stopped only at a trap whose own text says `exit`. A handler on `ERR`, `EXIT`, `DEBUG` or `RETURN` can also set a variable, write a
+  file, call a function, or fail under `-e`. Now it is passed over only if it plainly tidies up or prints. Otherwise the verdict is "cannot tell".
+- **Pipes** (exploratory, repaired after P11 failed). In a pipe without pipefail, `-e` ends only that part of the pipe. The scanner took it to end the step and
+  never looked at what follows. It matters only if the script switches pipefail on *because* the check failed. No verdict on either set changes.
+- **After both repairs:** no unsafe case in the same 4,000 scripts or in 4,000 fresh ones, and 27 of 27 broken copies are caught. The scanner has now been fitted to
+  the first 4,000 too.
+
+Raw output: [old rule](results/audit_fuzz_1_old_rule.txt), [new rule](results/audit_fuzz_2_new_rule.txt), [both repairs](results/audit_fuzz_3_both_repairs.txt),
+[verdicts that changed](results/audit_rescan.txt), [broken copies](results/audit_broken_copies.txt).
 
 ## What this does not show
 

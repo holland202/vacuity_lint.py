@@ -1023,6 +1023,8 @@ def check_name(words):
 FAILED = "\0failed"  # the exit code of something that failed: some number, but not 0
 SAFE = set("echo printf cat tee touch mkdir sleep pwd date ls cp mv rm head tail sort uniq tr cut sed wc column ts nl fold".split())
 SETTERS = {"export", "local", "declare", "typeset", "readonly"}
+PRINTS = set("echo printf cat date pwd ls head tail sleep true :".split())  # all that a handler on ERR, DEBUG or RETURN may do to be passed over
+TIDIES = PRINTS | set("rm rmdir mv cp mkdir touch cd pushd popd kill pkill killall docker docker-compose podman".split())  # and one on EXIT
 
 
 class Leave(Exception):
@@ -1071,7 +1073,7 @@ class Walk:
         self.made, self.known, self.reached = [], {}, False
 
     def green(self, failing):
-        self.failing, self.count, self.background, self.captured, self.depth, self.reading = failing, {}, False, None, 0, False
+        self.failing, self.count, self.background, self.captured, self.depth, self.reading, self.sheltered = failing, {}, False, None, 0, False, 0
         env = Env(self.flags[0] or "e" in self.always, self.flags[1] or "pipefail" in self.always)
         try:
             status = self.do_list(self.script, env, False)
@@ -1091,7 +1093,7 @@ class Walk:
             return all([self.ok(s, sure) for s in status])
         key = (self.failing, status.key) if status.linked else status.key
         if key not in self.known:
-            if sure and not self.failing:
+            if sure and not self.failing and not self.sheltered:
                 self.known[key] = True
             else:
                 at = len(self.made)
@@ -1227,7 +1229,10 @@ class Walk:
             for command in node.commands:
                 one = Node("list", command.at, items=[(Node("and_or", command.at, parts=[(None, Node(
                     "pipeline", command.at, negated=False, commands=[command]))]), False)])
+                lost = not env.pipefail and command is not node.commands[-1]
+                self.sheltered += lost  # -e ends only this part of the pipe here, and nobody hears of it
                 ends.append(self.shell(one, env.copy(), quiet))
+                self.sheltered -= lost
                 self.reading |= self.holds(command)  # what comes next in the pipe reads what the check wrote, and may fail because of it
             env.pipes, self.reading = ends, before
             status, stops = Every(env.pipes) if env.pipefail else env.pipes[-1], True
@@ -1424,8 +1429,7 @@ class Walk:
         if first == "let":
             return self.do_arith(Node("arith", node.at, raw=" ".join(w.raw for w in node.words[1:])), env, ignore)
         if first == "trap":
-            if len(node.words) > 2 and "exit" in node.words[1].raw and {w.raw for w in node.words[2:]} & {"EXIT", "0", "ERR"}:
-                raise Unreadable("a trap that sets the exit code")
+            self.trap([w for w in node.words[1:] if w.raw != "--"], env)
             return 0
         if first == "wait":
             return self.unknown(node, self.background) if len(values) > 1 else 0
@@ -1446,6 +1450,32 @@ class Walk:
         if first in SAFE or (first == "awk" and "exit" not in self.target_text(node)):
             return 0
         return self.unknown(node, linked or self.touches(self.target_text(node), env), self.target_text(node), env)
+
+    def trap(self, words, env):
+        """A handler can make a failure show (trap 'bad=1' ERR) or hide it (trap 'exit 0' ERR). It is passed over only if it plainly does neither."""
+        when = {(w.literal() or "?").upper().removeprefix("SIG") for w in words[1:]} & {"EXIT", "0", "ERR", "DEBUG", "RETURN", "?"}
+        if not when or words[0].literal() in ("-", ""):
+            return  # it shows or takes back handlers, or waits for a signal
+        text = "".join(value if kind == "lit" else "x" for kind, value, _ in words[0].parts)
+        if not self.leaves_alone(Shell(text).script(), TIDIES if when <= {"EXIT", "0"} else PRINTS, env):
+            raise Unreadable("a trap whose handler could change the outcome")
+
+    def leaves_alone(self, node, names, env, depth=0):
+        """Is every command in here one of `names`, with nothing set and no file written? Functions are read too."""
+        for item, _ in inside(node):
+            if any(word.literal() != "/dev/null" and not (sign == ">&" and word.literal() in ("1", "2")) for sign, word in getattr(item, "redirects", None) or ()):
+                return False
+            if item.kind in ("list", "and_or", "pipeline", "group"):
+                continue
+            if item.kind != "simple" or item.assigns or not item.words:
+                return False
+            first = item.words[0].literal()
+            if first in env.functions:
+                if depth > 5 or not self.leaves_alone(env.functions[first], names, env, depth + 1):
+                    return False
+            elif first not in names or first in ("docker", "docker-compose", "podman") and not {"down", "stop", "kill", "rm", "logs"} & {w.literal() for w in item.words}:
+                return False
+        return True
 
     def options(self, words, env):
         at = 0
@@ -1834,7 +1864,15 @@ CASES = [  # (script, more keys for the step, verdict, cause)
     ("mypy . | mypy-baseline filter", "", "unsure", None), ("mypy . | sort", "", "unnoticed", "pipe"), ("black --check . || echo FIXME", "", "declared", None),
     ("X=$(nox --list-sessions --json | cat)\necho $X", "", "", None),
     ("if make lint_tests > /dev/null 2>&1; then make lint_tests; else echo 'not found, skipping'; fi", "", "both", "if"),
-    ("pytest --version || true", "", "", None), ("make test | tee x", "", "unnoticed", "pipe"), ("time pytest | cat", "", "unnoticed", "pipe"),
+    ('bad=0\ntrap "bad=1" ERR\nset +e\npytest\nexit "$bad"', "shell: bash", "unsure", None), ('bad=0\nset +e\npytest\nexit "$bad"', "shell: bash", "unnoticed", "set +e"),
+    ("note() { bad=1; }\nbad=0\ntrap note ERR\nset +e\npytest\nexit $bad", "", "unsure", None), ("trap 'touch failed' ERR\nset +e\npytest\ntest ! -e failed", "", "unsure", None),
+    ("end() { exit $bad; }\nbad=0\ntrap end EXIT\npytest || bad=1", "", "unsure", None), ("trap '[ $bad = 0 ]' EXIT\npytest || bad=1", "", "unsure", None),
+    ("trap 'exit 0' ERR\npytest", "", "unsure", None), ("trap '[ $? = 0 ] || bad=1' DEBUG\nset +e\npytest\ntrue\nexit $bad", "", "unsure", None),
+    ("trap 'echo failed at $LINENO >&2' ERR\npytest | cat", "", "unnoticed", "pipe"), ("trap 'rm -rf \"$tmp\" 2>/dev/null || true' EXIT\npytest | cat", "", "unnoticed", "pipe"),
+    ("tidy() { kill $PID; docker compose down; }\ntrap tidy EXIT INT\npytest | cat", "", "unnoticed", "pipe"), ("trap 'kill $PID' EXIT\npytest", "", "noticed", None),
+    ("trap 'bad=1' INT TERM\npytest | cat", "", "unnoticed", "pipe"), ("trap - ERR EXIT\npytest | cat", "", "unnoticed", "pipe"),
+    ("trap 'docker run app' EXIT\npytest | cat", "", "unsure", None), ("trap 'echo code=$? >> $GITHUB_OUTPUT' EXIT\npytest | cat", "", "unsure", None),
+    ("if ! pytest; then set -o pipefail; fi\n./other | cat", "", "unsure", None), ("pytest --version || true", "", "", None), ("make test | tee x", "", "unnoticed", "pipe"), ("time pytest | cat", "", "unnoticed", "pipe"),
 ]
 PIPE = "    - {id: t, run: 'pytest | tee log.txt'}\n"
 FLOWS = [  # (what, the job, the verdicts it must give, how many steps are in another shell)

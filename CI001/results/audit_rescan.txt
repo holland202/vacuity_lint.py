@@ -1,0 +1,11 @@
+== set a: the trap rule
+0 of 3226 verdicts changed
+== set a: then the pipe repair
+0 of 3226 verdicts changed
+== set b: the trap rule
+noticed -> unsure   carlkidcrypto/ezsnmp/tests_native.yml:182   cannot follow this script (a trap whose handler could change the outcome)
+declared -> unsure   langflow-ai/langflow/backend-unit-tests-experimental.yml:138   cannot follow this script (a trap whose handler could change the outcome)
+noticed -> unsure   langflow-ai/langflow/backend-unit-tests.yml:147   cannot follow this script (a trap whose handler could change the outcome)
+3 of 2465 verdicts changed
+== set b: then the pipe repair
+0 of 2465 verdicts changed

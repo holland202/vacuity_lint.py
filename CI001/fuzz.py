@@ -87,6 +87,21 @@ def bash(script, flags, values, cage):
     return subprocess.run(args, env=env, cwd=cage, stdin=subprocess.DEVNULL, capture_output=True, timeout=10).returncode
 
 
+HANDLERS = ["x=1", "n=1", "n=$((n+1))", "a+=(1)", "s=bad", "echo x", ":", "exit 1", "exit 0", "exit $x", '[ "$x" = 0 ]', "[ $n -eq 0 ]", "set -e", "set +e", "false"]
+
+
+def trapped(seed, script):
+    """One script in five gets a trap in front of a line of its own (Amendment 2). Drawn apart, so that the script of a seed stays what it was without one."""
+    rng = random.Random(f"trap-{seed}")
+    if rng.random() >= 0.2:
+        return script
+    handler, start, rest = rng.choice(HANDLERS), *script.split("\n", 1)
+    when = rng.choice(["ERR", "ERR", "EXIT", "EXIT", "DEBUG", "ERR EXIT"])
+    if rng.random() < 0.3:
+        return f"{start}\nh() {{\n{handler}\n}}\ntrap h {when}\n{rest}"
+    return f"{start}\ntrap '{handler}' {when}\n{rest}"
+
+
 def make(seed):
     """One random script that holds one check, and the shell flags to start it with."""
     rng = random.Random(seed)
@@ -97,7 +112,7 @@ def make(seed):
             script += "\n" + rng.choice(["[ ${#a[@]} -eq 0 ]", "if [ ${#a[@]} -gt 0 ]; then\nexit 1\nfi", "[ $n -eq 0 ]", "exit $n", '[ -z "$s" ]',
                                          "if (( n > 0 )); then\nexit 1\nfi", "exit $x", '[[ -z $s && $n -eq 0 ]]'])
         if script.count("pytest") == 1:
-            return script, rng.choice([(True, False), (True, False), (True, True), (False, False)])
+            return trapped(seed, script), rng.choice([(True, False), (True, False), (True, True), (False, False)])
 
 
 def says(scanner, script, flags):
