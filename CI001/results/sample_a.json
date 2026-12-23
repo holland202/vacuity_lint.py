@@ -1,0 +1,6683 @@
+{
+"source": {
+"list": "https://github.com/hugovk/top-pypi-packages",
+"commit": "59933253cae12571f75535600e0cbfe39f02562b",
+"file": "top-pypi-packages-30-days.json",
+"last_update": "2026-12-01 06:58:41"
+},
+"rows": [
+{
+"rank": 1,
+"package": "boto3",
+"repo": "boto/boto3",
+"status": "ok",
+"commit": "514c82b8e3b990d9094f8849b727e7e58cc14a90",
+"files": [
+"closed-issue-message.yml",
+"codeql.yml",
+"fail-master-prs.yml",
+"handle-stale-discussions.yml",
+"issue-regression-labeler.yml",
+"lint.yml",
+"pull-request-build.yml",
+"run-crt-test.yml",
+"run-tests.yml",
+"stale_issue.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 2,
+"package": "packaging",
+"repo": "pypa/packaging",
+"status": "ok",
+"commit": "51b50e70b51e377dd3f3de6eb32abffb73918c67",
+"files": [
+"codeql.yml",
+"docs.yml",
+"lint.yml",
+"perf-comment.yml",
+"perf.yml",
+"publish.yml",
+"test.yml"
+]
+},
+{
+"rank": 3,
+"package": "typing-extensions",
+"repo": "python/typing_extensions",
+"status": "ok",
+"commit": "f6a5a1fec9ddf3a728234b8288bf615473b022b9",
+"files": [
+"ci.yml",
+"publish.yml",
+"third_party.yml"
+]
+},
+{
+"rank": 4,
+"package": "certifi",
+"repo": "certifi/python-certifi",
+"status": "ok",
+"commit": "bf6a4859116b0cba96673893e394298bbe529b1f",
+"files": [
+"bump.yml",
+"ci.yml",
+"lock.yml",
+"release.yml"
+]
+},
+{
+"rank": 5,
+"package": "idna",
+"repo": "kjd/idna",
+"status": "ok",
+"commit": "afd11ea4d4be2164a64a948dfc335f478495f864",
+"files": [
+"deploy.yml",
+"python-package.yml",
+"scorecard.yml",
+"unicode-check.yml"
+]
+},
+{
+"rank": 6,
+"package": "urllib3",
+"repo": "urllib3/urllib3",
+"status": "ok",
+"commit": "2cb4be9effbdb919d95b20b7142d71826f5d103b",
+"files": [
+"changelog.yml",
+"ci.yml",
+"codeql.yml",
+"downstream.yml",
+"lint.yml",
+"publish.yml",
+"scorecards.yml"
+]
+},
+{
+"rank": 7,
+"package": "charset-normalizer",
+"repo": "jawah/charset_normalizer",
+"status": "ok",
+"commit": "0b45fe26ec06006533c4b038fe239a01957e9d71",
+"files": [
+"cd.yml",
+"ci.yml",
+"codeql.yml",
+"scorecards.yml"
+]
+},
+{
+"rank": 8,
+"package": "requests",
+"repo": "psf/requests",
+"status": "ok",
+"commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+"files": [
+"close-issues.yml",
+"codeql-analysis.yml",
+"lint.yml",
+"lock-issues.yml",
+"publish.yml",
+"run-tests.yml",
+"typecheck.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 9,
+"package": "cryptography",
+"repo": "pyca/cryptography",
+"status": "ok",
+"commit": "e3be2f4917760d35c23657eb7e88b07376281b98",
+"files": [
+"auto-close-stale.yml",
+"auto-merge-bumps.yml",
+"benchmark.yml",
+"boring-open-awslc-bump.yml",
+"ci.yml",
+"conflicts.yml",
+"downstream-version-bump.yml",
+"linkcheck.yml",
+"lock.yml",
+"pypi-publish.yml",
+"wheel-builder.yml",
+"x509-limbo-version-bump.yml"
+]
+},
+{
+"rank": 10,
+"package": "pyyaml",
+"repo": "yaml/pyyaml",
+"status": "ok",
+"commit": "a93e028b5f193cbd80e188f983fa2ff8d30c02f2",
+"files": [
+"ci.yaml"
+]
+},
+{
+"rank": 11,
+"package": "pluggy",
+"repo": "pytest-dev/pluggy",
+"status": "ok",
+"commit": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+"files": [
+"deploy.yml",
+"downstream.yml",
+"test.yml"
+]
+},
+{
+"rank": 12,
+"package": "cffi",
+"repo": "python-cffi/cffi",
+"status": "ok",
+"commit": "809c8648bdc540a5312e70e9b3364961ac802938",
+"files": [
+"ci.yaml"
+]
+},
+{
+"rank": 13,
+"package": "python-dateutil",
+"repo": "dateutil/dateutil",
+"status": "ok",
+"commit": "b06a4e661a5439e7214497413363c81686d8e1e0",
+"files": [
+"publish.yml",
+"validate.yml"
+]
+},
+{
+"rank": 14,
+"package": "pycparser",
+"repo": "eliben/pycparser",
+"status": "ok",
+"commit": "b57988b8a3bcabdfe8f11e91b9e8010d4cff3821",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 15,
+"package": "pygments",
+"repo": "pygments/pygments",
+"status": "ok",
+"commit": "e1ad4d08071f3d2f4e57eee7efb856553f3e4a6d",
+"files": [
+"build.yaml",
+"docs.yaml"
+]
+},
+{
+"rank": 16,
+"package": "pydantic",
+"repo": "pydantic/pydantic",
+"status": "ok",
+"commit": "fb76d3a1accd9ecd7ba8782362b4844cec228d8c",
+"files": [
+"backport.yml",
+"ci.yml",
+"codspeed.yml",
+"coverage.yml",
+"docs-navigation.yml",
+"enforce-issue-assignment.yml",
+"integration.yml",
+"third-party.yml",
+"update-pydantic-people.yml",
+"upload-previews.yml"
+]
+},
+{
+"rank": 17,
+"package": "pydantic-core",
+"repo": "pydantic/pydantic",
+"status": "same repository as rank 16"
+},
+{
+"rank": 18,
+"package": "numpy",
+"repo": "numpy/numpy",
+"status": "ok",
+"commit": "5515fbb2f501cd4874fec539f539813f473d349f",
+"files": [
+"circleci.yml",
+"codeql.yml",
+"compiler_sanitizers.yml",
+"dependency-review.yml",
+"emscripten.yml",
+"labeler.yml",
+"lint.yml",
+"linux-ibm.yml",
+"linux.yml",
+"linux_blas.yml",
+"linux_qemu.yml",
+"linux_riscv64.yml",
+"linux_simd.yml",
+"macos.yml",
+"mypy_primer.yml",
+"mypy_primer_comment.yml",
+"pixi-packages.yml",
+"scorecards.yml",
+"stubtest.yml",
+"typecheck.yml",
+"wheels.yml",
+"windows.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 19,
+"package": "click",
+"repo": "pallets/click",
+"status": "ok",
+"commit": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+"files": [
+"lock.yaml",
+"nightly.yaml",
+"pre-commit.yaml",
+"publish.yaml",
+"tests.yaml",
+"zizmor.yaml"
+]
+},
+{
+"rank": 20,
+"package": "setuptools",
+"repo": "pypa/setuptools",
+"status": "ok",
+"commit": "049ae8e3083514378aedb352a2017fbc306bd126",
+"files": [
+"ci-sage.yml",
+"main.yml",
+"pyright.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 21,
+"package": "anyio",
+"repo": "agronholm/anyio",
+"status": "ok",
+"commit": "f1a3414779fe762f05995071aa8d793d97a88eb1",
+"files": [
+"publish.yml",
+"release.yml",
+"test-downstream.yml",
+"test.yml"
+]
+},
+{
+"rank": 22,
+"package": "typing-inspection",
+"repo": "pydantic/typing-inspection",
+"status": "ok",
+"commit": "57d4318924a0e7e71742636be4521054e5e31767",
+"files": [
+"ci.yml",
+"coverage.yml",
+"docs_publish.yml"
+]
+},
+{
+"rank": 23,
+"package": "annotated-types",
+"repo": "annotated-types/annotated-types",
+"status": "ok",
+"commit": "96eef3cb9a8f06804d2f61f465d20212af6ee90e",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 24,
+"package": "pytest",
+"repo": "pytest-dev/pytest",
+"status": "ok",
+"commit": "f79d2749669abdb531bee8c696a430bdf42ddde8",
+"files": [
+"deploy.yml",
+"doc-check-links.yml",
+"prepare-release-pr.yml",
+"stale.yml",
+"test.yml",
+"update-plugin-list.yml"
+]
+},
+{
+"rank": 25,
+"package": "h11",
+"repo": "python-hyper/h11",
+"status": "ok",
+"commit": "db194cfc436a6f803cc5f0640029f5453d025f0e",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 26,
+"package": "iniconfig",
+"repo": "pytest-dev/iniconfig",
+"status": "ok",
+"commit": "3ea727eafdc787a008a9ba5f481abd4623607941",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 27,
+"package": "botocore",
+"repo": "boto/botocore",
+"status": "ok",
+"commit": "92040151e79dd187dcf28365b543a38deae3e910",
+"files": [
+"closed-issue-message.yml",
+"codeql.yml",
+"fail-master-prs.yml",
+"handle-stale-discussions.yml",
+"issue-regression-labeler.yml",
+"lint.yml",
+"pull-request-build.yml",
+"run-crt-test.yml",
+"run-tests.yml",
+"stale_issue.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 28,
+"package": "six",
+"repo": "benjaminp/six",
+"status": "ok",
+"commit": "c8e394065cd541a16c040515dc0afb85cf22a7c3",
+"files": [
+"ci.yml",
+"publish.yml"
+]
+},
+{
+"rank": 29,
+"package": "attrs",
+"repo": "python-attrs/attrs",
+"status": "ok",
+"commit": "71bcb936281a8649cc2fd29caa3c89bd5666af77",
+"files": [
+"build-docset.yml",
+"ci.yml",
+"codeql-analysis.yml",
+"codspeed.yml",
+"pypi-package.yml",
+"verify-lockfile.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 30,
+"package": "markupsafe",
+"repo": "pallets/markupsafe",
+"status": "ok",
+"commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+"files": [
+"lock.yaml",
+"pre-commit.yaml",
+"publish.yaml",
+"tests.yaml",
+"zizmor.yaml"
+]
+},
+{
+"rank": 31,
+"package": "httpx",
+"repo": "encode/httpx",
+"status": "ok",
+"commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+"files": [
+"publish.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 32,
+"package": "httpcore",
+"repo": "encode/httpcore",
+"status": "ok",
+"commit": "10a658221deb38a4c5b16db55ab554b0bf731707",
+"files": [
+"publish.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 33,
+"package": "protobuf",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 34,
+"package": "python-dotenv",
+"repo": "theskumar/python-dotenv",
+"status": "ok",
+"commit": "4fbc6ff07215367ece731006855e732d1405992c",
+"files": [
+"release.yml",
+"test.yml"
+]
+},
+{
+"rank": 35,
+"package": "pyjwt",
+"repo": "jpadilla/pyjwt",
+"status": "ok",
+"commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+"files": [
+"enforce-changelog-entry.yml",
+"main.yml",
+"pypi-package.yml",
+"stale.yml"
+]
+},
+{
+"rank": 36,
+"package": "s3transfer",
+"repo": "boto/s3transfer",
+"status": "ok",
+"commit": "e024176ca4b0b7c2316ca48c0cf4894241122d1e",
+"files": [
+"codeql.yml",
+"fail-master-prs.yml",
+"lint.yml",
+"pull-request-build.yml",
+"run-crt-test.yml",
+"run-tests.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 37,
+"package": "opentelemetry-api",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "ok",
+"commit": "b616305d38ef8e969ffdb64588343615b0444f28",
+"files": [
+"add-to-project.yml",
+"agentscan.yml",
+"backport.yml",
+"benchmarks.yml",
+"changelog.yml",
+"check-links.yml",
+"ci.yml",
+"codeql-analysis.yml",
+"fossa.yml",
+"lint.yml",
+"misc.yml",
+"ossf-scorecard.yml",
+"prepare-patch-release.yml",
+"prepare-release-branch.yml",
+"release.yml",
+"stale.yml",
+"test.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 38,
+"package": "tzdata",
+"repo": "python/tzdata",
+"status": "ok",
+"commit": "10b0299c00e2eec8f68121d7e82622e8a1212ea6",
+"files": [
+"auto-tag.yml",
+"check-for-updates.yml",
+"publish.yml",
+"tests.yml"
+]
+},
+{
+"rank": 39,
+"package": "starlette",
+"repo": "Kludex/starlette",
+"status": "ok",
+"commit": "a82d6354056b4a4e6454d95868677077b7fbb60d",
+"files": [
+"benchmark.yml",
+"main.yml",
+"publish.yml",
+"sponsors.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 40,
+"package": "pandas",
+"repo": "pandas-dev/pandas",
+"status": "ok",
+"commit": "9670b9a7a8fd95bb60a5f81d2056c249048737a6",
+"files": [
+"cache-cleanup.yml",
+"code-checks.yml",
+"codeql.yml",
+"comment-commands.yml",
+"deprecation-tracking-bot.yml",
+"docbuild-and-upload.yml",
+"linkcheck.yml",
+"pr-issue-gate.yml",
+"scorecard.yml",
+"security.yml",
+"unassign-inactive.yml",
+"unit-tests.yml",
+"update-pixi-lock.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 41,
+"package": "pillow",
+"repo": "python-pillow/Pillow",
+"status": "ok",
+"commit": "5452dbdf83a30dcec3ba6924d8532c5c4413b2e2",
+"files": [
+"benchmark.yml",
+"cifuzz.yml",
+"docs.yml",
+"lint.yml",
+"release-drafter.yml",
+"stale.yml",
+"test-docker.yml",
+"test-msys2.yml",
+"test-skipped.yml",
+"test-valgrind-memory.yml",
+"test-valgrind.yml",
+"test-windows.yml",
+"test.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 42,
+"package": "jinja2",
+"repo": "pallets/jinja",
+"status": "ok",
+"commit": "b09c8735acaa4c2672efd24a254c417c161c0ded",
+"files": [
+"lock.yaml",
+"pre-commit.yaml",
+"publish.yaml",
+"tests.yaml"
+]
+},
+{
+"rank": 43,
+"package": "uvicorn",
+"repo": "Kludex/uvicorn",
+"status": "ok",
+"commit": "2a9369d442e16d565f51f70d3520dfd7cfcbc87b",
+"files": [
+"benchmark.yml",
+"main.yml",
+"publish.yml",
+"sponsors.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 44,
+"package": "rpds-py",
+"repo": "crate-py/rpds",
+"status": "ok",
+"commit": "4730aac6fddb98490c6b70410cbee7cf4e5ee4bf",
+"files": [
+"CI.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 45,
+"package": "jsonschema",
+"repo": "python-jsonschema/jsonschema",
+"status": "ok",
+"commit": "2ab7295d3b30a1d3d096672800eceef7aaa78306",
+"files": [
+"ci.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 46,
+"package": "platformdirs",
+"repo": "tox-dev/platformdirs",
+"status": "ok",
+"commit": "17cc55352f7b0392be5ef000e87e70afb51692fb",
+"files": [
+"check.yaml",
+"codeql.yaml",
+"news.yaml",
+"prepare-release.yaml",
+"release.yaml",
+"scorecard.yaml",
+"upgrade-release-tools.yaml"
+]
+},
+{
+"rank": 47,
+"package": "referencing",
+"repo": "python-jsonschema/referencing",
+"status": "ok",
+"commit": "da335d1687ba6e8dbf58e4b76f1a70316b2d495a",
+"files": [
+"ci.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 48,
+"package": "jsonschema-specifications",
+"repo": "python-jsonschema/jsonschema-specifications",
+"status": "ok",
+"commit": "04c795c69b94130a61844b9a626bdb9bcde4898d",
+"files": [
+"ci.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 49,
+"package": "pathspec",
+"repo": "cpburnz/python-pathspec",
+"status": "ok",
+"commit": "d03625ed686b6bd6ec06ce4bbac13fa17d84d2a5",
+"files": [
+"publish-to-pypi.yaml",
+"publish-to-testpypi.yaml",
+"test-all.yaml",
+"test-cross.yaml",
+"test-quick.yaml"
+]
+},
+{
+"rank": 50,
+"package": "filelock",
+"repo": "tox-dev/filelock",
+"status": "ok",
+"commit": "0abb92cf9e7529e9fce6d876fbe94ee08f680cac",
+"files": [
+"check.yaml",
+"codeql.yaml",
+"news.yaml",
+"perf.yaml",
+"prepare-release.yaml",
+"release.yaml",
+"scorecard.yaml",
+"upgrade-release-tools.yaml"
+]
+},
+{
+"rank": 51,
+"package": "jmespath",
+"repo": "jmespath/jmespath.py",
+"status": "ok",
+"commit": "2812594e69d43098ef60f81f4efc404c071b0418",
+"files": [
+"codeql.yml",
+"run-tests.yml"
+]
+},
+{
+"rank": 52,
+"package": "markdown-it-py",
+"repo": "executablebooks/markdown-it-py",
+"status": "ok",
+"commit": "08b742a244a729969f627d749039567b9f5789ed",
+"files": [
+"benchmark.yml",
+"copilot-setup-steps.yml",
+"fuzz.yml",
+"tests.yml"
+]
+},
+{
+"rank": 53,
+"package": "pip",
+"repo": "pypa/pip",
+"status": "ok",
+"commit": "4a58567566995695d5b3ca5c7699316cc92a30c0",
+"files": [
+"check-pr-template.yml",
+"ci.yml",
+"lock-threads.yml",
+"release.yml",
+"update-build-project-lock.yml",
+"update-rtd-redirects.yml"
+]
+},
+{
+"rank": 54,
+"package": "tomlkit",
+"repo": "python-poetry/tomlkit",
+"status": "ok",
+"commit": "3cbff92ce475dbf130bfd15ca4bb5609fac9d70d",
+"files": [
+"integration.yml",
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 55,
+"package": "rich",
+"repo": "Textualize/rich",
+"status": "ok",
+"commit": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+"files": [
+"codeql.yml",
+"codespell.yml",
+"comment.yml",
+"newissue.yml",
+"pythonpackage.yml",
+"readmechanged.yml"
+]
+},
+{
+"rank": 56,
+"package": "fsspec",
+"repo": "fsspec/filesystem_spec",
+"status": "ok",
+"commit": "fb4acc383ea0c3caa96f420ebdce8a9b294bcff3",
+"files": [
+"main.yaml",
+"pypipublish.yaml"
+]
+},
+{
+"rank": 57,
+"package": "mdurl",
+"repo": "executablebooks/mdurl",
+"status": "ok",
+"commit": "524d2edbbcb8bb48301ba716c7482827bcabb281",
+"files": [
+"tests.yaml"
+]
+},
+{
+"rank": 58,
+"package": "annotated-doc",
+"repo": "fastapi/annotated-doc",
+"status": "ok",
+"commit": "c9176879a12320f278e8bac84ee30a2b72d9539b",
+"files": [
+"bump-pre-commit-hooks.yml",
+"coverage-status.yml",
+"create-draft-release.yml",
+"detect-conflicts.yml",
+"guard-dependencies.yml",
+"issue-manager.yml",
+"pre-commit.yml",
+"prepare-release.yml",
+"publish.yml",
+"test-redistribute.yml",
+"test.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 59,
+"package": "multidict",
+"repo": "aio-libs/multidict",
+"status": "ok",
+"commit": "c027ac0f5d1d42e062cbe341d55e041fc63cffea",
+"files": [
+"auto-merge.yml",
+"ci-cd.yml",
+"codeql.yml",
+"reusable-cibuildwheel.yml",
+"reusable-linters.yml"
+]
+},
+{
+"rank": 60,
+"package": "aiobotocore",
+"repo": "aio-libs/aiobotocore",
+"status": "ok",
+"commit": "393de6479f7d2516602139926afbe2959682077e",
+"files": [
+"auto-release-on-merge.yml",
+"botocore-sync.yml",
+"ci-cd.yml",
+"claude.yml",
+"draft-release.yml",
+"evals.yml",
+"reusable-build.yml",
+"reusable-lint.yml",
+"reusable-test.yml"
+]
+},
+{
+"rank": 61,
+"package": "yarl",
+"repo": "aio-libs/yarl",
+"status": "ok",
+"commit": "f99ee77fa8b130ec28252b6dbbccd7ca4a3e73b3",
+"files": [
+"aiohttp.yml",
+"auto-merge.yml",
+"ci-cd.yml",
+"codeql.yml",
+"reusable-cibuildwheel.yml",
+"reusable-codspeed.yml"
+]
+},
+{
+"rank": 62,
+"package": "aiohttp",
+"repo": "aio-libs/aiohttp",
+"status": "ok",
+"commit": "74895a473efbfb78a51252b034edb398bd242f8c",
+"files": [
+"agent-scan.yml",
+"auto-merge.yml",
+"ci-cd.yml",
+"codeql.yml",
+"dependency-submission.yml",
+"label-remove.yml",
+"labels.yml",
+"reusable-cibuildwheel.yml",
+"stale.yml"
+]
+},
+{
+"rank": 63,
+"package": "fastapi",
+"repo": "fastapi/fastapi",
+"status": "ok",
+"commit": "7cc661ea2f63568045e62e654fb1f5dc7beabc71",
+"files": [
+"build-docs.yml",
+"bump-pre-commit-hooks.yml",
+"coverage-status.yml",
+"create-draft-release.yml",
+"deploy-docs.yml",
+"detect-conflicts.yml",
+"guard-dependencies.yml",
+"issue-manager.yml",
+"pre-commit.yml",
+"prepare-release.yml",
+"publish.yml",
+"sponsors.yml",
+"test-redistribute.yml",
+"test.yml",
+"topic-repos.yml",
+"translate.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 64,
+"package": "websockets",
+"repo": "python-websockets/websockets",
+"status": "ok",
+"commit": "52b100c233e58fd063a744d3eb0ad642ed2c10cc",
+"files": [
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 65,
+"package": "propcache",
+"repo": "aio-libs/propcache",
+"status": "ok",
+"commit": "a6c2d7c7c92bc810ade158cc649b71a9bf377448",
+"files": [
+"auto-merge.yml",
+"ci-cd.yml",
+"codeql.yml",
+"reusable-build-wheel.yml"
+]
+},
+{
+"rank": 66,
+"package": "python-multipart",
+"repo": "Kludex/python-multipart",
+"status": "ok",
+"commit": "ccae070e8b9cf2aeaa19c2c5f7b8ff1c8ffe3d66",
+"files": [
+"benchmark.yml",
+"cifuzz.yml",
+"docs.yml",
+"main.yml",
+"publish.yml",
+"sponsors.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 67,
+"package": "frozenlist",
+"repo": "aio-libs/frozenlist",
+"status": "ok",
+"commit": "97ff171e87d8ebc5a620da8e2d96f4f6dd9f6f26",
+"files": [
+"ci-cd.yml",
+"codeql.yml",
+"dependabot-auto-merge.yml",
+"reusable-cibuildwheel.yml",
+"reusable-linters.yml"
+]
+},
+{
+"rank": 68,
+"package": "sniffio",
+"repo": "python-trio/sniffio",
+"status": "ok",
+"commit": "6996e05d9b9debe32f42f709c8041e744f850478",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 69,
+"package": "pydantic-settings",
+"repo": "pydantic/pydantic-settings",
+"status": "ok",
+"commit": "22c76710eeaa2e4777d1ddf2afc0074a0bfdc8c6",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 70,
+"package": "aiosignal",
+"repo": "aio-libs/aiosignal",
+"status": "ok",
+"commit": "2246081143904ae2e76e368a5d4e9f64b70fd1c8",
+"files": [
+"ci-cd.yml",
+"codeql.yml",
+"dependabot-auto-merge.yml"
+]
+},
+{
+"rank": 71,
+"package": "aiohappyeyeballs",
+"repo": "aio-libs/aiohappyeyeballs",
+"status": "ok",
+"commit": "c80f6926afaa5ada95123969059be121069cb9aa",
+"files": [
+"ci-cd.yml",
+"dependabot-auto-merge.yml"
+]
+},
+{
+"rank": 72,
+"package": "googleapis-common-protos",
+"repo": "googleapis/google-cloud-python",
+"status": "ok",
+"commit": "0caf7379b4e05888bdc56cf5a3b65ac2d4df5d5e",
+"files": [
+"bigtable-conformance.yaml",
+"django-spanner-django5.2_tests.yml",
+"django-spanner-django6.0_tests.yml",
+"django-spanner-foreign_keys.yaml",
+"django-spanner-integration-tests-against-emulator.yml",
+"django-spanner-mockserver-tests.yml",
+"docs.yml",
+"first-release.yml",
+"gapic-generator-tests.yml",
+"import-profiler.yml",
+"librarian_tidy.yml",
+"lint.yml",
+"main.yml",
+"prerelease-deps.yml",
+"regenerate-all.yml",
+"spanner-mockserver-tests.yml",
+"sqlalchemy-spanner-compliance-tests-against-emulator.yml",
+"unittest.yml",
+"version_scanner.yml"
+]
+},
+{
+"rank": 73,
+"package": "tqdm",
+"repo": "tqdm/tqdm",
+"status": "ok",
+"commit": "58cfdc637a73d96aa9b0869438727e6eb1e47585",
+"files": [
+"check.yml",
+"comment-bot.yml",
+"post-release.yml",
+"scorecard.yml",
+"test.yml"
+]
+},
+{
+"rank": 74,
+"package": "pyasn1",
+"repo": "pyasn1/pyasn1",
+"status": "ok",
+"commit": "e24fa719428229db5efeb8aee74ce6d03329df5d",
+"files": [
+"codeql-analysis.yml",
+"main.yml",
+"pypi.yml"
+]
+},
+{
+"rank": 75,
+"package": "pytz",
+"repo": "stub42/pytz",
+"status": "ok",
+"commit": "7eadfa35de4557c1b3486be8496cc7f6052daca6",
+"files": [
+"main.yml",
+"publish.yml"
+]
+},
+{
+"rank": 76,
+"package": "httpx2",
+"repo": "pydantic/httpx2",
+"status": "ok",
+"commit": "980094b59c30f6329d649fe8284b109b2e124e62",
+"files": [
+"benchmark.yml",
+"main.yml",
+"publish.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 77,
+"package": "truststore",
+"repo": "sethmlarson/truststore",
+"status": "ok",
+"commit": "44d11ce565fd2e38c1bfcb6ab517c379959412ed",
+"files": [
+"ci.yml",
+"deploy.yml",
+"update-dependencies.yml"
+]
+},
+{
+"rank": 78,
+"package": "httpcore2",
+"repo": "pydantic/httpx2",
+"status": "same repository as rank 76"
+},
+{
+"rank": 79,
+"package": "wrapt",
+"repo": "GrahamDumpleton/wrapt",
+"status": "ok",
+"commit": "71835a81186ff45c1f335d26d4c15fb262cbd1a1",
+"files": [
+"build-test-release.yml"
+]
+},
+{
+"rank": 80,
+"package": "ruff",
+"repo": "astral-sh/ruff",
+"status": "ok",
+"commit": "45089a8a078e56841c7a98df2ba605d37aa8fb86",
+"files": [
+"ai-policy.yml",
+"build-binaries.yml",
+"build-docker.yml",
+"build-playground.yml",
+"build-wasm.yml",
+"ci.yaml",
+"daily_fuzz.yaml",
+"memory_report.yaml",
+"notify-dependents.yml",
+"promote-pull-request.yml",
+"publish-crates.yml",
+"publish-docs.yml",
+"publish-mirror.yml",
+"publish-playground.yml",
+"publish-pull-request-report.yml",
+"publish-pypi.yml",
+"publish-ty-playground.yml",
+"publish-versions.yml",
+"publish-wasm.yml",
+"pull-request-labels-and-title.yml",
+"pull-request-reviewers.yml",
+"release-prepare.yml",
+"release.yml",
+"sign-release-binaries.yml",
+"sync-ruff-dev.yml",
+"sync-ruff-security.yml",
+"sync_typeshed.yaml",
+"ty-ecosystem-analyzer.yaml",
+"typing_conformance.yaml",
+"update-pull-request-parent.yml"
+]
+},
+{
+"rank": 81,
+"package": "google-auth",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 82,
+"package": "lxml",
+"repo": "lxml/lxml",
+"status": "ok",
+"commit": "e02cba6784d13c45fae57e1b9aa42dee2b0fd291",
+"files": [
+"benchmarks.yml",
+"cache_libs.yml",
+"ci.yml",
+"compiled_python.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 83,
+"package": "trove-classifiers",
+"repo": "pypa/trove-classifiers",
+"status": "ok",
+"commit": "bc832553ebe6114e7682f09bc59bda6552da37cd",
+"files": [
+"main.yml",
+"release.yml"
+]
+},
+{
+"rank": 84,
+"package": "jiter",
+"repo": "pydantic/jiter",
+"status": "ok",
+"commit": "930f1c5f28f2869d7de39655b6d51f1ea1803fa1",
+"files": [
+"ci.yml",
+"codspeed-walltime.yml"
+]
+},
+{
+"rank": 85,
+"package": "sqlalchemy",
+"repo": "sqlalchemy/sqlalchemy",
+"status": "ok",
+"commit": "ee6b3f96209770b7f491e0d87604255829d666c9",
+"files": [
+"create-wheels.yaml",
+"run-on-pr.yaml",
+"run-test.yaml"
+]
+},
+{
+"rank": 86,
+"package": "scipy",
+"repo": "scipy/scipy",
+"status": "ok",
+"commit": "6030822c45ffec15ace06601ee1f866a9ff2c025",
+"files": [
+"array_api.yml",
+"codeql.yml",
+"commit_message.yml",
+"emscripten.yml",
+"gpu-ci.yml",
+"issue-labeler.yml",
+"lint.yml",
+"linux.yml",
+"linux_blas.yml",
+"linux_intel_oneAPI.yml",
+"macos.yml",
+"pixi-packages.yml",
+"wheels.yml",
+"windows.yml"
+]
+},
+{
+"rank": 87,
+"package": "tenacity",
+"repo": "jd/tenacity",
+"status": "ok",
+"commit": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+"files": [
+"ci.yaml",
+"release.yml"
+]
+},
+{
+"rank": 88,
+"package": "hatchling",
+"repo": "pypa/hatch",
+"status": "ok",
+"commit": "8ba1ac26edf0f088dc5d4efd69d8c70cd33c1737",
+"files": [
+"auto-merge.yml",
+"build-distributions.yml",
+"build-hatch.yml",
+"build-hatchling.yml",
+"cli.yml",
+"docs-dev.yml",
+"docs-release.yml",
+"test.yml"
+]
+},
+{
+"rank": 89,
+"package": "pyarrow",
+"repo": "apache/arrow",
+"status": "ok",
+"commit": "a006c59065f962d9e93fdcc7eca05e93d7b67774",
+"files": [
+"archery.yml",
+"check_labels.yml",
+"comment_bot.yml",
+"cpp.yml",
+"cpp_extra.yml",
+"cpp_windows.yml",
+"cuda_extra.yml",
+"dev.yml",
+"dev_update_milestones.yml",
+"docs.yml",
+"docs_light.yml",
+"integration.yml",
+"issue_bot.yml",
+"matlab.yml",
+"package_linux.yml",
+"package_odbc.yml",
+"python.yml",
+"r.yml",
+"r_extra.yml",
+"r_nightly.yml",
+"release.yml",
+"release_candidate.yml",
+"report_ci.yml",
+"ruby.yml",
+"stale.yml",
+"verify_rc.yml"
+]
+},
+{
+"rank": 90,
+"package": "greenlet",
+"repo": "python-greenlet/greenlet",
+"status": "ok",
+"commit": "4c22fe41c284a5c5b0ecd19f4607121cd8b31847",
+"files": [
+"tests.yml"
+]
+},
+{
+"rank": 91,
+"package": "regex",
+"repo": "mrabarnett/mrab-regex",
+"status": "ok",
+"commit": "875948789d79afe854993cc3ac1e86e9cfca6561",
+"files": [
+"main.yml"
+]
+},
+{
+"rank": 92,
+"package": "pyparsing",
+"repo": "pyparsing/pyparsing",
+"status": "ok",
+"commit": "3e477608609447c4000d49e86ec80a6548450760",
+"files": [
+"ci.yml",
+"cifuzz.yml"
+]
+},
+{
+"rank": 93,
+"package": "psutil",
+"repo": "giampaolo/psutil",
+"status": "ok",
+"commit": "6cd3813ef66d6f71b7cad24f8d2a731b5a2ee50c",
+"files": [
+"bsd.yml",
+"changelog_bot.yml",
+"docs.yml",
+"sunos.yml",
+"tests.yml",
+"triage.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 94,
+"package": "pyasn1-modules",
+"repo": "pyasn1/pyasn1-modules",
+"status": "ok",
+"commit": "02f9c577bcd0ad9fedfb0fd5dc598d323f7984bf",
+"files": [
+"main.yml",
+"pypi.yml"
+]
+},
+{
+"rank": 95,
+"package": "zipp",
+"repo": "jaraco/zipp",
+"status": "ok",
+"commit": "dc7de0b7207f8bd4321317c8900d22f36289f86b",
+"files": [
+"main.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 96,
+"package": "openai",
+"repo": "openai/openai-python",
+"status": "ok",
+"commit": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+"files": [
+"ci.yml",
+"codeql.yml",
+"create-releases.yml",
+"detect-breaking-changes.yml",
+"publish-pypi.yml",
+"python-version-review.yml"
+]
+},
+{
+"rank": 97,
+"package": "watchfiles",
+"repo": "samuelcolvin/watchfiles",
+"status": "ok",
+"commit": "ebd3184788d87c801370a4fcb84303d5e033c138",
+"files": [
+"ci.yml",
+"upload-previews.yml"
+]
+},
+{
+"rank": 98,
+"package": "grpcio-status",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 99,
+"package": "importlib-metadata",
+"repo": "python/importlib_metadata",
+"status": "ok",
+"commit": "7e35ac1e6f23e92c66279837b17ce3847434c846",
+"files": [
+"main.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 100,
+"package": "grpcio",
+"repo": "grpc/grpc",
+"status": "ok",
+"commit": "90197fab37330fb3d67e16abccb52d69b801cc63",
+"files": [
+"issue-triage.yaml",
+"pr-auto-fix.yaml",
+"pr-auto-tag.yaml",
+"pr-check-bzlmod-deps.yaml",
+"publish-to-bcr.yaml",
+"push_php_mirror.yml",
+"update-artifacts-branch.yaml"
+]
+},
+{
+"rank": 101,
+"package": "openpyxl",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 102,
+"package": "et-xmlfile",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 103,
+"package": "wheel",
+"repo": "pypa/wheel",
+"status": "ok",
+"commit": "f5ccd6db79dd9f1de9497ddb72bc022583a5c51c",
+"files": [
+"publish.yml",
+"test.yml"
+]
+},
+{
+"rank": 104,
+"package": "soupsieve",
+"repo": "facelessuser/soupsieve",
+"status": "ok",
+"commit": "370702e8270afa36b5ea21850420272c301a78ce",
+"files": [
+"build.yml",
+"deploy.yml",
+"publish.yaml"
+]
+},
+{
+"rank": 105,
+"package": "sse-starlette",
+"repo": "sysid/sse-starlette",
+"status": "ok",
+"commit": "307ceb07bc7a6835ee911be78931cb1f67864b40",
+"files": [
+"build.yml",
+"perf-log.yml",
+"perf.yml",
+"release.yml"
+]
+},
+{
+"rank": 106,
+"package": "opentelemetry-semantic-conventions",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 107,
+"package": "coverage",
+"repo": "coveragepy/coveragepy",
+"status": "ok",
+"commit": "b2f9643eb3463f161fff4a75a129abe16a864da5",
+"files": [
+"codeql-analysis.yml",
+"dependency-review.yml",
+"kit.yml",
+"publish.yml",
+"python-nightly.yml",
+"quality.yml",
+"testsuite.yml"
+]
+},
+{
+"rank": 108,
+"package": "opentelemetry-sdk",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 109,
+"package": "google-api-core",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 110,
+"package": "mcp",
+"repo": "modelcontextprotocol/python-sdk",
+"status": "ok",
+"commit": "528341bdd3b0a60b68823050865b18243e6c49ac",
+"files": [
+"claude.yml",
+"conformance.yml",
+"deploy-docs.yml",
+"docs-preview-cleanup.yml",
+"docs-preview.yml",
+"main.yml",
+"publish-pypi.yml",
+"require-linked-issue.yml",
+"shared.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 111,
+"package": "distro",
+"repo": "python-distro/distro",
+"status": "ok",
+"commit": "32d4566aaa9cfb0fac45de4c27a2d1de1ce2c030",
+"files": [
+"ci.yaml",
+"deploy.yml"
+]
+},
+{
+"rank": 112,
+"package": "beautifulsoup4",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 113,
+"package": "shellingham",
+"repo": "sarugaku/shellingham",
+"status": "ok",
+"commit": "926401c4543b84f9f579932d30fb52a104639398",
+"files": [
+"ci.yml",
+"publish.yml"
+]
+},
+{
+"rank": 114,
+"package": "mypy-extensions",
+"repo": "python/mypy_extensions",
+"status": "ok",
+"commit": "df7b7054e3e978cc62717871f16659e51ea8171d",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 115,
+"package": "typer",
+"repo": "fastapi/typer",
+"status": "ok",
+"commit": "22c3b597b15ea3d154108adaff709ac3de299fcb",
+"files": [
+"build-docs.yml",
+"bump-pre-commit-hooks.yml",
+"conflict.yml",
+"coverage-status.yml",
+"create-draft-release.yml",
+"deploy-docs.yml",
+"guard-dependencies.yml",
+"issue-manager.yml",
+"pre-commit.yml",
+"prepare-release.yml",
+"publish.yml",
+"test-cpython-nightly.yml",
+"test-redistribute.yml",
+"test.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 116,
+"package": "docstring-parser",
+"repo": "rr-/docstring_parser",
+"status": "ok",
+"commit": "33883e48a3299b0fff5457c868a547878b10f7aa",
+"files": [
+"apidocs.yml",
+"build.yml"
+]
+},
+{
+"rank": 117,
+"package": "dnspython",
+"repo": "rthalley/dnspython",
+"status": "ok",
+"commit": "d150c035accc263670db3c4a589deb01ff957e84",
+"files": [
+"ci.yml",
+"publish.yml",
+"test-publish.yml"
+]
+},
+{
+"rank": 118,
+"package": "huggingface-hub",
+"repo": "huggingface/huggingface_hub",
+"status": "ok",
+"commit": "db026174ef7ee8e24ec513de1244f896993eada2",
+"files": [
+"build_documentation.yaml",
+"build_pr_documentation.yaml",
+"build_repocard_examples.yaml",
+"check-installers.yml",
+"close-unscoped-community-prs.yml",
+"python-quality.yml",
+"python-tests.yml",
+"release.yml",
+"style-bot-action.yml",
+"style-bot.yml",
+"trufflehog.yml",
+"update-hardware-flavors.yaml",
+"update-inference-types.yaml",
+"upload_pr_documentation.yaml"
+]
+},
+{
+"rank": 119,
+"package": "wcwidth",
+"repo": "jquast/wcwidth",
+"status": "ok",
+"commit": "441aad3cf5164ed0d3453f4fb9c9bfc4db15662f",
+"files": [
+"ci.yml",
+"codeql.yml",
+"codspeed.yml",
+"release.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 120,
+"package": "defusedxml",
+"repo": "tiran/defusedxml",
+"status": "ok",
+"commit": "c7445887f5e1bcea470a16f61369d29870cfcfe1",
+"files": [
+"main.yml",
+"pypi.yml"
+]
+},
+{
+"rank": 121,
+"package": "editables",
+"repo": "pfmoore/editables",
+"status": "ok",
+"commit": "e5017008352b4114c01b01d1a552c7d8a0103174",
+"files": [
+"pre-commit.yml",
+"publish.yml",
+"tests.yml"
+]
+},
+{
+"rank": 122,
+"package": "networkx",
+"repo": "networkx/networkx",
+"status": "ok",
+"commit": "b8ddbea92fd41f6c6086d73197922bceed6d9924",
+"files": [
+"benchmark.yml",
+"circleci.yml",
+"deploy-docs.yml",
+"lint.yml",
+"milestone-merged-prs.yaml",
+"mypy.yml",
+"nightly-release-test.yml",
+"nightly.yml",
+"pytest-randomly.yml",
+"release.yml",
+"test.yml",
+"weekly-dispatch.yml"
+]
+},
+{
+"rank": 123,
+"package": "colorama",
+"repo": "tartley/colorama",
+"status": "ok",
+"commit": "841634ed2a0da5d5ac2d867db533da8131266cb2",
+"files": [
+"lint_python.yml",
+"test.yml"
+]
+},
+{
+"rank": 124,
+"package": "uvloop",
+"repo": "MagicStack/uvloop",
+"status": "ok",
+"commit": "0147bd51dd6fc56bf5a389de6ad7d6e3aa080809",
+"files": [
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 125,
+"package": "cachetools",
+"repo": "tkem/cachetools",
+"status": "ok",
+"commit": "e1d6511a04d61a819c61691965b5bbdc7511418c",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 126,
+"package": "opentelemetry-proto",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 127,
+"package": "pytest-asyncio",
+"repo": "pytest-dev/pytest-asyncio",
+"status": "ok",
+"commit": "cd91f8b885d88cbbc639abe7b032e1ea67093b2e",
+"files": [
+"main.yml"
+]
+},
+{
+"rank": 128,
+"package": "proto-plus",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 129,
+"package": "httptools",
+"repo": "MagicStack/httptools",
+"status": "ok",
+"commit": "104198474662752f4f4845c79007100829aff442",
+"files": [
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 130,
+"package": "fonttools",
+"repo": "fonttools/fonttools",
+"status": "ok",
+"commit": "2b96d05674197738e82b6bffbe77a22ae796c19b",
+"files": [
+"test.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 131,
+"package": "requests-oauthlib",
+"repo": "requests/requests-oauthlib",
+"status": "ok",
+"commit": "f33dac32bd065b835b34e7f0a48025700aae1e31",
+"files": [
+"publish-release.yml",
+"run-tests.yml"
+]
+},
+{
+"rank": 132,
+"package": "oauthlib",
+"repo": "oauthlib/oauthlib",
+"status": "ok",
+"commit": "179287a5f9067aac7b1c0d71c4c5e083ccbf58f2",
+"files": [
+"dependency-review.yml",
+"lint_python.yml",
+"python-build.yml"
+]
+},
+{
+"rank": 133,
+"package": "opentelemetry-exporter-otlp-proto-common",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 134,
+"package": "more-itertools",
+"repo": "more-itertools/more-itertools",
+"status": "ok",
+"commit": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+"files": [
+"python-app.yml"
+]
+},
+{
+"rank": 135,
+"package": "pytest-cov",
+"repo": "pytest-dev/pytest-cov",
+"status": "ok",
+"commit": "a8cb1260170754f2aff9022cfd252c488098e813",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 136,
+"package": "tomli",
+"repo": "hukkin/tomli",
+"status": "ok",
+"commit": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f",
+"files": [
+"tests.yaml"
+]
+},
+{
+"rank": 137,
+"package": "werkzeug",
+"repo": "pallets/werkzeug",
+"status": "ok",
+"commit": "48d43973bb934b4dd918a071f88c59deea84fdf0",
+"files": [
+"lock.yaml",
+"pre-commit.yaml",
+"publish.yaml",
+"tests.yaml",
+"zizmor.yaml"
+]
+},
+{
+"rank": 138,
+"package": "redis",
+"repo": "redis/redis-py",
+"status": "ok",
+"commit": "c1cf11f90790154ce94d09da017d3a52b89c7615",
+"files": [
+"benchmarks.yaml",
+"codeql-analysis.yml",
+"docs.yaml",
+"hiredis-py-integration.yaml",
+"integration.yaml",
+"nightly-metrics.yaml",
+"pypi-publish.yaml",
+"spellcheck.yml",
+"stale-issues.yml"
+]
+},
+{
+"rank": 139,
+"package": "hf-xet",
+"repo": "huggingface/xet-core",
+"status": "ok",
+"commit": "30227986c4aac7ddcdc711ea7884ce79338fe75b",
+"files": [
+"bump-crates-version.yml",
+"ci.yml",
+"crates-release.yml",
+"git-xet-release.yml",
+"hf-xet-tests.yml",
+"pre-release-testing.yml",
+"release.yml"
+]
+},
+{
+"rank": 140,
+"package": "virtualenv",
+"repo": "pypa/virtualenv",
+"status": "ok",
+"commit": "63129fe2c1a9afa0d84cca0aa991a803ff9d19ce",
+"files": [
+"bash.yaml",
+"check.yaml",
+"codeql.yaml",
+"dependency-review.yaml",
+"news.yaml",
+"pre-release.yaml",
+"release.yaml",
+"scorecard.yaml",
+"upgrade-release-tools.yaml",
+"upgrade.yaml"
+]
+},
+{
+"rank": 141,
+"package": "sortedcontainers",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 142,
+"package": "s3fs",
+"repo": "fsspec/s3fs",
+"status": "ok",
+"commit": "42c88d42bcedf7f00cdf886aa6a3082a116dbde3",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 143,
+"package": "exceptiongroup",
+"repo": "agronholm/exceptiongroup",
+"status": "ok",
+"commit": "509eafcb435c48f46fc3b6c620f61a682bc83429",
+"files": [
+"publish.yml",
+"test.yml"
+]
+},
+{
+"rank": 144,
+"package": "mako",
+"repo": "sqlalchemy/mako",
+"status": "ok",
+"commit": "11d5760795f7b0166d824fbbf7d201e72a7ea1e0",
+"files": [
+"run-on-pr.yaml",
+"run-test.yaml"
+]
+},
+{
+"rank": 145,
+"package": "alembic",
+"repo": "sqlalchemy/alembic",
+"status": "ok",
+"commit": "3ac953ee19a96875b4540832e2f3f693b0bf2bac",
+"files": [
+"run-on-pr.yaml",
+"run-test.yaml"
+]
+},
+{
+"rank": 146,
+"package": "msgpack",
+"repo": "msgpack/msgpack-python",
+"status": "ok",
+"commit": "93d8e18796bc09c4384915a50ebd5eae85d52645",
+"files": [
+"docs.yaml",
+"lint.yaml",
+"test.yml",
+"test_debug.yml",
+"wheel.yml"
+]
+},
+{
+"rank": 147,
+"package": "opentelemetry-exporter-otlp-proto-http",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 148,
+"package": "psycopg2-binary",
+"repo": "psycopg/psycopg2",
+"status": "ok",
+"commit": "7d0375492ec3707b82b89f632c9654b400466d86",
+"files": [
+"build-and-cache-libpq.yml",
+"docs.yml",
+"packages.yml",
+"tests.yml"
+]
+},
+{
+"rank": 149,
+"package": "cloudpickle",
+"repo": "cloudpipe/cloudpickle",
+"status": "ok",
+"commit": "b92b61d6fc4f01fd5670073449e04ba06a280fb6",
+"files": [
+"publish_to_pypi.yml",
+"testing.yml"
+]
+},
+{
+"rank": 150,
+"package": "distlib",
+"repo": "pypa/distlib",
+"status": "ok",
+"commit": "f7465bc9210a0aadd25f0a4d3ba680561bc7da4d",
+"files": [
+"package-tests.yml"
+]
+},
+{
+"rank": 151,
+"package": "psycopg",
+"repo": "psycopg/psycopg",
+"status": "ok",
+"commit": "93e3d75b1d652b6c75599b85e486822ce691f85d",
+"files": [
+"3rd-party-tests.yml",
+"build-and-cache-libpq.yml",
+"docs.yml",
+"lint.yml",
+"packages-bin.yml",
+"packages-pool.yml",
+"packages-src.yml",
+"tests.yml"
+]
+},
+{
+"rank": 152,
+"package": "tiktoken",
+"repo": "openai/tiktoken",
+"status": "ok",
+"commit": "79dc2c0533685b893616c78160b5d9e40876e724",
+"files": [
+"build_wheels.yml"
+]
+},
+{
+"rank": 153,
+"package": "threadpoolctl",
+"repo": "joblib/threadpoolctl",
+"status": "ok",
+"commit": "f96a4afc88a6a15631a1136f4ace313fa6543d69",
+"files": [
+"publish-to-pypi.yml",
+"test.yml",
+"verify-actions-lock.yml"
+]
+},
+{
+"rank": 154,
+"package": "tabulate",
+"repo": "astanin/python-tabulate",
+"status": "ok",
+"commit": "268615a5c27dc40e5c22454c07b44d5c50410da0",
+"files": [
+"lint.yml",
+"tabulate.yml"
+]
+},
+{
+"rank": 155,
+"package": "orjson",
+"repo": "ijl/orjson",
+"status": "ok",
+"commit": "bd00937c5c46ab20eb5d7fe1cfc034b906c4578f",
+"files": [
+"artifact.yaml",
+"lint.yaml",
+"unusual.yaml"
+]
+},
+{
+"rank": 156,
+"package": "tokenizers",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 157,
+"package": "psycopg-binary",
+"repo": "psycopg/psycopg",
+"status": "same repository as rank 151"
+},
+{
+"rank": 158,
+"package": "scikit-learn",
+"repo": "scikit-learn/scikit-learn",
+"status": "ok",
+"commit": "7f59323fe242cffb6eadf198f24b37e5cc5d768d",
+"files": [
+"agentscan.yml",
+"artifact-redirector.yml",
+"autoclose-comment.yml",
+"autoclose-schedule.yml",
+"bot-lint-comment.yml",
+"check-changelog.yml",
+"check-sdist.yml",
+"codeql.yml",
+"contributor-type-labeler.yml",
+"cuda-ci.yml",
+"cuda-label-remover.yml",
+"emscripten.yml",
+"label-blank-issue.yml",
+"labeler-module.yml",
+"labeler-title-regex.yml",
+"lint.yml",
+"needs-decision.yml",
+"not-ready-for-pr-warning.yml",
+"pr-size-labeler.yml",
+"pull-request-opened-or-edited.yml",
+"unit-tests.yml",
+"update-lock-files.yml",
+"update_tracking_issue.yml",
+"verify-actions-lock.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 159,
+"package": "execnet",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 160,
+"package": "pytest-xdist",
+"repo": "pytest-dev/pytest-xdist",
+"status": "ok",
+"commit": "71c6acadd39eb1ceadf87f5b46bbc1ee899ea115",
+"files": [
+"deploy.yml",
+"test.yml"
+]
+},
+{
+"rank": 161,
+"package": "prompt-toolkit",
+"repo": "prompt-toolkit/python-prompt-toolkit",
+"status": "ok",
+"commit": "6c7fbc1080dd331a031a2be1f96d4ebc0421f7ea",
+"files": [
+"test.yaml"
+]
+},
+{
+"rank": 162,
+"package": "pypdf",
+"repo": "py-pdf/pypdf",
+"status": "ok",
+"commit": "6aa7e18dc88b30c166669e5b77536198d7d5b982",
+"files": [
+"benchmark.yaml",
+"create-github-release.yaml",
+"gh-pages-check.yaml",
+"github-ci.yaml",
+"publish-to-pypi.yaml",
+"release.yaml",
+"title-check.yaml",
+"urls-check.yaml",
+"zizmor.yml"
+]
+},
+{
+"rank": 163,
+"package": "itsdangerous",
+"repo": "pallets/itsdangerous",
+"status": "ok",
+"commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+"files": [
+"lock.yaml",
+"pre-commit.yaml",
+"publish.yaml",
+"tests.yaml"
+]
+},
+{
+"rank": 164,
+"package": "email-validator",
+"repo": "JoshData/python-email-validator",
+"status": "ok",
+"commit": "47b3a303b73bd3086cd40e0de9ccba93bc5d7153",
+"files": [
+"test_and_build.yaml"
+]
+},
+{
+"rank": 165,
+"package": "requests-toolbelt",
+"repo": "requests/toolbelt",
+"status": "ok",
+"commit": "bcd5f7be229e14089052be7e3b527ebcea0ae7b8",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 166,
+"package": "anthropic",
+"repo": "anthropics/anthropic-sdk-python",
+"status": "ok",
+"commit": "d95e7cfb36b3e0096bb969283ec6e069e849c8b1",
+"files": [
+"ci-forks.yml",
+"ci.yml",
+"publish-pypi.yml"
+]
+},
+{
+"rank": 167,
+"package": "joblib",
+"repo": "joblib/joblib",
+"status": "ok",
+"commit": "ecd62cea7a258be05bc8460d2674ad5c62e97215",
+"files": [
+"codespell.yml",
+"publish-to-pypi.yml",
+"test.yml"
+]
+},
+{
+"rank": 168,
+"package": "httpx-sse",
+"repo": "florimondmanca/httpx-sse",
+"status": "no workflows",
+"commit": "ccba32e3f9b03d1c1c42b788fdae7ea59ebcb9b8",
+"files": []
+},
+{
+"rank": 169,
+"package": "uv",
+"repo": "astral-sh/uv",
+"status": "ok",
+"commit": "1bd308f6848f211c09685ee8dbc4475e12c3d0e9",
+"files": [
+"ai-policy.yml",
+"bench.yml",
+"build-dev-binaries.yml",
+"build-docker.yml",
+"build-release-binaries.yml",
+"check-crates-policies.yml",
+"check-docs.yml",
+"check-fmt.yml",
+"check-generated-files.yml",
+"check-lint.yml",
+"check-lock.yml",
+"check-publish.yml",
+"check-release.yml",
+"check-zizmor.yml",
+"ci.yml",
+"codex-create-integration-test.yml",
+"codex-diagnose-workflow-failure.yml",
+"codex-fix-bug.yml",
+"codex-issue-triage.yml",
+"codex-pull-request-code-quality-review.yml",
+"codex-pull-request-labels.yml",
+"codex-rebase-conflicted-pull-request.yml",
+"codex-release-prepare.yml",
+"codex-reproduce-bug.yml",
+"codex-update-issue-context.yml",
+"diagnose-workflow-failure.yml",
+"fix-bug.yml",
+"import-codspeed-profiles.yml",
+"issue-triage.yml",
+"plan.yml",
+"promote-pull-request.yml",
+"publish-crates.yml",
+"publish-docker-image.yml",
+"publish-docker.yml",
+"publish-docs.yml",
+"publish-mirror.yml",
+"publish-pypi.yml",
+"publish-versions.yml",
+"pull-request-code-quality-review.yml",
+"pull-request-conflicts.yml",
+"pull-request-labels.yml",
+"rebase-conflicted-pull-request.yml",
+"release-prepare.yml",
+"release.yml",
+"reproduce-bug.yml",
+"sign-release-binaries.yml",
+"sync-python-releases.yml",
+"sync-uv-dev.yml",
+"sync-uv-security.yml",
+"test-ecosystem.yml",
+"test-integration.yml",
+"test-release-artifacts.yml",
+"test-smoke.yml",
+"test-system.yml",
+"test-windows-trampolines.yml",
+"test.yml",
+"update-issue-context.yml",
+"update-pull-request-parent.yml"
+]
+},
+{
+"rank": 170,
+"package": "matplotlib",
+"repo": "matplotlib/matplotlib",
+"status": "ok",
+"commit": "f0f561f78a85c3cf04c7560b9891dca1a4573e0a",
+"files": [
+"autoclose_comment.yml",
+"autoclose_schedule.yml",
+"cibuildwheel.yml",
+"circleci.yml",
+"clean_pr.yml",
+"codeql-analysis.yml",
+"conflictcheck.yml",
+"cygwin.yml",
+"do_not_merge.yml",
+"good-first-issue.yml",
+"labeler.yml",
+"linting.yml",
+"mypy-stubtest.yml",
+"nightlies.yml",
+"pr_welcome.yml",
+"stale-tidy.yml",
+"stale.yml",
+"tests.yml",
+"triage_board.yml",
+"wasm.yml",
+"windows-tests.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 171,
+"package": "mypy",
+"repo": "python/mypy",
+"status": "ok",
+"commit": "224e88cf7fc95ca0c33cee5ea4c117c5b2a53752",
+"files": [
+"build_wheels.yml",
+"docs.yml",
+"mypy_primer.yml",
+"mypy_primer_comment.yml",
+"sync_typeshed.yml",
+"test.yml",
+"test_stubgenc.yml"
+]
+},
+{
+"rank": 172,
+"package": "hpack",
+"repo": "python-hyper/hpack",
+"status": "ok",
+"commit": "ae72aaee7c8793302e6ac1e6f6c51d0a1220385f",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 173,
+"package": "h2",
+"repo": "python-hyper/h2",
+"status": "ok",
+"commit": "309d972ba2ca33d2f2d0481e5c1a8f7e9cd88fe7",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 174,
+"package": "isodate",
+"repo": "gweis/isodate",
+"status": "ok",
+"commit": "17cb25eb7bc3556a68f3f7b241313e9bb8b23760",
+"files": [
+"lint.yml",
+"test.yml"
+]
+},
+{
+"rank": 175,
+"package": "hyperframe",
+"repo": "python-hyper/hyperframe",
+"status": "ok",
+"commit": "f2b33e45dae189c1c79df50bd645782af4613f41",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 176,
+"package": "python-discovery",
+"repo": "tox-dev/python-discovery",
+"status": "ok",
+"commit": "f22cf91c58277e64136c8fd24586a13740306efa",
+"files": [
+"check.yaml",
+"codeql.yaml",
+"news.yaml",
+"prepare-release.yaml",
+"release.yaml",
+"scorecard.yaml",
+"upgrade-release-tools.yaml"
+]
+},
+{
+"rank": 177,
+"package": "zstandard",
+"repo": "indygreg/python-zstandard",
+"status": "ok",
+"commit": "3e8f0e6f9bbfc416bb78786a59631b8b6cb5d1e3",
+"files": [
+"anaconda.yml",
+"external-zstd.yml",
+"pypy.yml",
+"ruff.yml",
+"sdist.yml",
+"sphinx.yml",
+"test.yml",
+"typing.yml",
+"wheel.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 178,
+"package": "kiwisolver",
+"repo": "nucleic/kiwi",
+"status": "ok",
+"commit": "898d5cf9aa1b3a2ffa9019feaa6f51c25feacd56",
+"files": [
+"ci.yml",
+"docs.yml",
+"release.yml"
+]
+},
+{
+"rank": 179,
+"package": "nodeenv",
+"repo": "ekalinin/nodeenv",
+"status": "ok",
+"commit": "02812054aec71288b9d5d817090518d039a50073",
+"files": [
+"main.yml",
+"pages.yml",
+"tests.yml"
+]
+},
+{
+"rank": 180,
+"package": "tzlocal",
+"repo": "regebro/tzlocal",
+"status": "ok",
+"commit": "eeec91f748c2d36825b6e5aaa7a36a42241da512",
+"files": [
+"lint.yml",
+"test.yml"
+]
+},
+{
+"rank": 181,
+"package": "pymupdf",
+"repo": "pymupdf/pymupdf",
+"status": "ok",
+"commit": "cd8be6339b0ae51cb83c128098bcb15de0ac4f5e",
+"files": [
+"cla.yml",
+"test-valgrind.yml",
+"test.yml",
+"test_multiple.yml",
+"test_pyodide.yml",
+"test_quick.yml",
+"test_sysinstall.yml"
+]
+},
+{
+"rank": 182,
+"package": "xlsxwriter",
+"repo": "jmcnamara/XlsxWriter",
+"status": "ok",
+"commit": "6cb4444f8b38c2fe0a8b7668bb7e94d8f57113b3",
+"files": [
+"python-lint.yml",
+"python-test.yml",
+"spelling.yml"
+]
+},
+{
+"rank": 183,
+"package": "rsa",
+"repo": "sybrenstuvel/python-rsa",
+"status": "ok",
+"commit": "42b0e14ffbeeb9d99d1037e6440a2cc61780e4ea",
+"files": [
+"tests.yml"
+]
+},
+{
+"rank": 184,
+"package": "contourpy",
+"repo": "contourpy/contourpy",
+"status": "ok",
+"commit": "b71cddda3c12ea7c88bd3a886c4c5af80357a034",
+"files": [
+"build_wheels.yml",
+"test.yml",
+"test_own_nightlies.yml",
+"test_with_cibuildwheel.yml"
+]
+},
+{
+"rank": 185,
+"package": "azure-core",
+"repo": "Azure/azure-sdk-for-python",
+"status": "ok",
+"commit": "ebd919251c6dbf9a869b5076c9f4b98fca8c0f5e",
+"files": [
+"actionlint.yml",
+"agentics-maintenance.yml",
+"azure-sdk-tools.yml",
+"copilot-setup-steps.yml",
+"dependency-checker.yml",
+"doc-consistency-check.lock.yml",
+"event-processor.yml",
+"event.yml",
+"issue-triage.lock.yml",
+"mgmt-sdk-pr-review.lock.yml",
+"pipeline-analysis-auto-fix.lock.yml",
+"pipeline-analysis-next-steps.lock.yml",
+"post-apiview.yml",
+"pr-review-intake.yml",
+"pr-review-router.yml",
+"protected-files.yml",
+"publish-python-pr-api.yml",
+"scheduled-event-processor.yml",
+"verify-links.yml",
+"wheel-signing.yml"
+]
+},
+{
+"rank": 186,
+"package": "flask",
+"repo": "pallets/flask",
+"status": "ok",
+"commit": "49943b5a94413a530761350f04e896f76e8d620e",
+"files": [
+"lock.yaml",
+"pre-commit.yaml",
+"publish.yaml",
+"tests.yaml",
+"zizmor.yaml"
+]
+},
+{
+"rank": 187,
+"package": "opentelemetry-instrumentation",
+"repo": "open-telemetry/opentelemetry-python-contrib",
+"status": "ok",
+"commit": "c7c360cebd511bc900fbfdac778d3069f3639467",
+"files": [
+"add-to-project.yml",
+"backport.yml",
+"changelog.yml",
+"check-links.yml",
+"ci.yml",
+"codeql-analysis.yml",
+"component-owners.yml",
+"core_contrib_test.yml",
+"fossa.yml",
+"labeler.yml",
+"lint.yml",
+"misc.yml",
+"ossf-scorecard.yml",
+"package-prepare-patch-release.yml",
+"package-prepare-release.yml",
+"package-release.yml",
+"prepare-patch-release.yml",
+"prepare-release-branch.yml",
+"release.yml",
+"stale.yml",
+"test_0.yml",
+"test_1.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 188,
+"package": "google-cloud-core",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 189,
+"package": "cycler",
+"repo": "matplotlib/cycler",
+"status": "ok",
+"commit": "29c22069853fefb3db3e196adb6fcd63174a852e",
+"files": [
+"circleci.yml",
+"release.yml",
+"reviewdog.yml",
+"tests.yml"
+]
+},
+{
+"rank": 190,
+"package": "ruamel-yaml",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 191,
+"package": "pyopenssl",
+"repo": "pyca/pyopenssl",
+"status": "ok",
+"commit": "edd41a01e7853958afe578df97198400fc13c80f",
+"files": [
+"ci.yml",
+"lock.yml",
+"release.yml"
+]
+},
+{
+"rank": 192,
+"package": "blinker",
+"repo": "pallets-eco/blinker",
+"status": "ok",
+"commit": "c3364059663df1ddce32799d6b1922af89a345f6",
+"files": [
+"lock.yaml",
+"pre-commit.yaml",
+"publish.yaml",
+"tests.yaml"
+]
+},
+{
+"rank": 193,
+"package": "sympy",
+"repo": "sympy/sympy",
+"status": "ok",
+"commit": "b3c62513209a5cee01d08b83d6877fa71794b6e2",
+"files": [
+"emscripten.yml",
+"nightly-wheels.yml",
+"release.yml",
+"runtests.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 194,
+"package": "websocket-client",
+"repo": "websocket-client/websocket-client",
+"status": "ok",
+"commit": "b6cff278b0bfa515884da4037a175e2fe9318c7e",
+"files": [
+"build.yml",
+"codecoverage.yml",
+"doctest.yml",
+"lint.yml"
+]
+},
+{
+"rank": 195,
+"package": "msal",
+"repo": "AzureAD/microsoft-authentication-library-for-python",
+"status": "ok",
+"commit": "58efb896bd5d332d0afc5c74230a1682187a4087",
+"files": [
+"RunIssueSentinel.yml",
+"python-package.yml"
+]
+},
+{
+"rank": 196,
+"package": "mpmath",
+"repo": "mpmath/mpmath",
+"status": "ok",
+"commit": "776dfbd4c133930ca41eb3284b5e564dcfd1fd01",
+"files": [
+"coverage.yml",
+"docs.yml",
+"linter.yml",
+"publish.yml",
+"test.yml"
+]
+},
+{
+"rank": 197,
+"package": "prometheus-client",
+"repo": "prometheus/client_python",
+"status": "ok",
+"commit": "f97233ee386eb076e4892776f8c538783303cab4",
+"files": [
+"approve-workflows.yml",
+"ci.yaml",
+"github-pages.yaml",
+"zizmor.yml"
+]
+},
+{
+"rank": 198,
+"package": "librt",
+"repo": "mypyc/librt",
+"status": "ok",
+"commit": "3d73c0d1b3214b185f5181c66cea9333803595c2",
+"files": [
+"buildwheels.yml"
+]
+},
+{
+"rank": 199,
+"package": "bcrypt",
+"repo": "pyca/bcrypt",
+"status": "ok",
+"commit": "d69b5026582f014cccbfe1cb3ba9e513fe540973",
+"files": [
+"ci.yml",
+"lock.yml",
+"pypi-publish.yml",
+"wheel-builder.yml"
+]
+},
+{
+"rank": 200,
+"package": "google-crc32c",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 201,
+"package": "pynacl",
+"repo": "pyca/pynacl",
+"status": "ok",
+"commit": "8477ca10fa475604c22cb0c398dbd62362b260bd",
+"files": [
+"ci.yml",
+"lock.yml",
+"pypi-publish.yml",
+"wheel-builder.yml"
+]
+},
+{
+"rank": 202,
+"package": "jsonpointer",
+"repo": "stefankoegl/python-json-pointer",
+"status": "ok",
+"commit": "ab55f922cc5d7317abbfd09f7ea4ba5f64d7c41a",
+"files": [
+"publish.yml",
+"test.yaml"
+]
+},
+{
+"rank": 203,
+"package": "google-genai",
+"repo": "googleapis/python-genai",
+"status": "ok",
+"commit": "7ff8e2ccc0704e06560d608e47c26c01465c4f9a",
+"files": [
+"block_major_releases.yml",
+"docs.yml",
+"google-contributor-stale.yml",
+"import.yml",
+"mypy.yml",
+"stale.yml"
+]
+},
+{
+"rank": 204,
+"package": "google-cloud-storage",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 205,
+"package": "narwhals",
+"repo": "narwhals-dev/narwhals",
+"status": "ok",
+"commit": "283214d65d620f7df92a10b853709a72868e06c6",
+"files": [
+"check_docs_build.yml",
+"check_ecosystem_links.yml",
+"check_tpch_queries.yml",
+"codeql.yml",
+"deploy-docs.yml",
+"downstream_tests.yml",
+"extremes.yml",
+"pre-commit-hooks.yml",
+"prek-autoupdate.yml",
+"publish_narwhals_dask.yml",
+"publish_pizzlies.yml",
+"publish_to_pypi.yml",
+"pytest-fireducks.yml",
+"pytest-ibis.yml",
+"pytest-modin.yml",
+"pytest-narwhals-dask.yml",
+"pytest-pizzlies.yml",
+"pytest-pyspark.yml",
+"pytest.yml",
+"random_ci_pytest.yml",
+"release-drafter.yml",
+"scorecard.yml",
+"test_sdist.yml",
+"typing.yml"
+]
+},
+{
+"rank": 206,
+"package": "chardet",
+"repo": "chardet/chardet",
+"status": "ok",
+"commit": "fd075c8e4c8562af624068759a0de17e576172e0",
+"files": [
+"benchmark-x86.yml",
+"ci.yml",
+"release.yml"
+]
+},
+{
+"rank": 207,
+"package": "google-cloud-bigquery",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 208,
+"package": "jaraco-functools",
+"repo": "jaraco/jaraco.functools",
+"status": "ok",
+"commit": "c675099fbf384a979ca8adb2949690c9c429d3de",
+"files": [
+"main.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 209,
+"package": "google-resumable-media",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 210,
+"package": "keyring",
+"repo": "jaraco/keyring",
+"status": "ok",
+"commit": "99f7ed9850aef2296352234a9ae6298129f350f9",
+"files": [
+"main.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 211,
+"package": "onnxruntime",
+"repo": "microsoft/onnxruntime",
+"status": "ok",
+"commit": "974b1145c1af2e551865b4d2bd71e6ff36edcd7e",
+"files": [
+"android.yml",
+"cffconvert.yml",
+"codeql.yml",
+"gradle-wrapper-validation.yml",
+"ios.yml",
+"labeler.yml",
+"lint.yml",
+"linux-wasm-ci-build-and-test-workflow.yml",
+"linux_ci.yml",
+"linux_cuda_ci.yml",
+"linux_cuda_no_cudnn.yml",
+"linux_cuda_plugin_ci.yml",
+"linux_minimal_build.yml",
+"linux_openvino_ci.yml",
+"linux_tensorrt_ci.yml",
+"linux_webgpu.yml",
+"mac.yml",
+"macos-ci-build-and-test-workflow.yml",
+"nightly_checks.yml",
+"pr_checks.yml",
+"publish-c-apidocs.yml",
+"publish-csharp-apidocs.yml",
+"publish-gh-pages.yml",
+"publish-java-apidocs.yml",
+"publish-js-apidocs.yml",
+"publish-objectivec-apidocs.yml",
+"publish-python-apidocs.yml",
+"publish_ci_docker_images.yml",
+"react_native.yml",
+"reusable_linux_build.yml",
+"title-only-labeler.yml",
+"tooling_tests.yml",
+"web.yml",
+"webgpu_plugin_packaging_reference.yml",
+"webgpu_plugin_packaging_test_reference.yml",
+"webgpu_shader_validation.yml",
+"wgsl_template_tests.yml",
+"windows-web-ci-workflow.yml",
+"windows_arm64_python.yml",
+"windows_build_x64_asan.yml",
+"windows_cuda.yml",
+"windows_cuda_no_cudnn.yml",
+"windows_cuda_plugin.yml",
+"windows_dml.yml",
+"windows_gpu_doc_gen.yml",
+"windows_openvino.yml",
+"windows_tensorrt.yml",
+"windows_webgpu.yml",
+"windows_x64_debug_build_x64_debug.yml",
+"windows_x64_release_build_x64_release.yml",
+"windows_x64_release_ep_generic_interface_build_x64_release_ep_generic_interface.yml",
+"windows_x64_release_vitisai_build_x64_release.yml",
+"windows_x64_release_xnnpack.yml"
+]
+},
+{
+"rank": 212,
+"package": "xxhash",
+"repo": "ifduyue/python-xxhash",
+"status": "ok",
+"commit": "7320e931f850e63c865a25367549b6558b5b07ed",
+"files": [
+"build.yml",
+"codspeed.yml",
+"test.yml"
+]
+},
+{
+"rank": 213,
+"package": "flatbuffers",
+"repo": "google/flatbuffers",
+"status": "ok",
+"commit": "0eece1ac88cc05b524632552654a9c007227f90b",
+"files": [
+"build.yml",
+"docs.yml",
+"label.yml",
+"main.yml",
+"release.yml",
+"stale.yml"
+]
+},
+{
+"rank": 214,
+"package": "langchain-core",
+"repo": "langchain-ai/langchain",
+"status": "ok",
+"commit": "eb1711ddbe53e70807fff52ec79f00dde14710c9",
+"files": [
+"_compile_integration_test.yml",
+"_lint.yml",
+"_refresh_model_profiles.yml",
+"_release.yml",
+"_test.yml",
+"_test_pydantic.yml",
+"_test_vcr.yml",
+"auto-label-by-package.yml",
+"block_fork_main_prs.yml",
+"bump_uv_pin.yml",
+"check_diffs.yml",
+"check_extras_sync.yml",
+"check_release_deps.yml",
+"check_versions.yml",
+"close_unchecked_issues.yml",
+"codspeed.yml",
+"integration_tests.yml",
+"pr_labeler.yml",
+"pr_labeler_backfill.yml",
+"pr_lint.yml",
+"pr_lint_trailer.yml",
+"refresh_model_profiles.yml",
+"remove_waiting_on_author.yml",
+"reopen_on_assignment.yml",
+"require_issue_link.yml",
+"tag-external-issues.yml"
+]
+},
+{
+"rank": 215,
+"package": "jaraco-classes",
+"repo": "jaraco/jaraco.classes",
+"status": "ok",
+"commit": "436d6363d13b08f4a164381cc44c57c72832e52d",
+"files": [
+"main.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 216,
+"package": "langchain",
+"repo": "langchain-ai/langchain",
+"status": "same repository as rank 214"
+},
+{
+"rank": 217,
+"package": "docker",
+"repo": "docker/docker-py",
+"status": "ok",
+"commit": "5eb575b01de0dee1e72294b4f70e02056eef331c",
+"files": [
+"ci.yml",
+"pr-review-trigger.yml",
+"pr-review.yml",
+"release.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 218,
+"package": "authlib",
+"repo": "authlib/authlib",
+"status": "ok",
+"commit": "fad2222c193c8efdbb39bc9c78dc2fbcc76b13f8",
+"files": [
+"changelog.yml",
+"ci.yml",
+"codeql-analysis.yml",
+"docs.yml",
+"lint.yml",
+"pypi.yml",
+"python.yml"
+]
+},
+{
+"rank": 219,
+"package": "jeepney",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 220,
+"package": "asgiref",
+"repo": "django/asgiref",
+"status": "ok",
+"commit": "7f375898586148cb964d10fc38a1e3c78815c23c",
+"files": [
+"tests.yml"
+]
+},
+{
+"rank": 221,
+"package": "dill",
+"repo": "uqfoundation/dill",
+"status": "no workflows",
+"commit": "d0c9a31b00fbf603102d30d488b7d59218cfb28f",
+"files": []
+},
+{
+"rank": 222,
+"package": "identify",
+"repo": "pre-commit/identify",
+"status": "ok",
+"commit": "94ca31695f122a5e07178be8e3d5f76adcf69782",
+"files": [
+"main.yml"
+]
+},
+{
+"rank": 223,
+"package": "decorator",
+"repo": "micheles/decorator",
+"status": "ok",
+"commit": "7354c684cc8c0a4bf3aea1f94a8ac5d1a0019d7d",
+"files": [
+"python-package.yml"
+]
+},
+{
+"rank": 224,
+"package": "secretstorage",
+"repo": "mitya57/secretstorage",
+"status": "ok",
+"commit": "ae65d9ed5e009808fe1788001f7704922edf80ec",
+"files": [
+"main.yml"
+]
+},
+{
+"rank": 225,
+"package": "jaraco-context",
+"repo": "jaraco/jaraco.context",
+"status": "ok",
+"commit": "7d5dde550ad040a29cfa8f63bb8f0a5234c82691",
+"files": [
+"main.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 226,
+"package": "pre-commit",
+"repo": "pre-commit/pre-commit",
+"status": "ok",
+"commit": "e2d26b6868e6eeb7cced42d72e49efb5530876d4",
+"files": [
+"languages.yaml",
+"main.yml"
+]
+},
+{
+"rank": 227,
+"package": "sentry-sdk",
+"repo": "getsentry/sentry-python",
+"status": "ok",
+"commit": "46afad2a858a50c904632eea56426f3d0ecb256f",
+"files": [
+"changelog-preview.yml",
+"ci.yml",
+"enforce-license-compliance.yml",
+"pr-classifiers.yml",
+"release-comment-issues.yml",
+"release.yml",
+"test-integrations-agents.yml",
+"test-integrations-ai-workflow.yml",
+"test-integrations-ai.yml",
+"test-integrations-cloud.yml",
+"test-integrations-common.yml",
+"test-integrations-dbs.yml",
+"test-integrations-flags.yml",
+"test-integrations-gevent.yml",
+"test-integrations-graphql.yml",
+"test-integrations-mcp.yml",
+"test-integrations-misc.yml",
+"test-integrations-network.yml",
+"test-integrations-tasks.yml",
+"test-integrations-web-1.yml",
+"test-integrations-web-2.yml",
+"test-integrations-web-3.yml",
+"test.yml",
+"update-tox.yml"
+]
+},
+{
+"rank": 228,
+"package": "asyncpg",
+"repo": "MagicStack/asyncpg",
+"status": "ok",
+"commit": "13b01910da3fe01b8241c31cc86eccb1301a2d39",
+"files": [
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 229,
+"package": "grpcio-tools",
+"repo": "grpc/grpc",
+"status": "same repository as rank 100"
+},
+{
+"rank": 230,
+"package": "cfgv",
+"repo": "asottile/cfgv",
+"status": "ok",
+"commit": "4cf2047b47f00848790673e8e6242af74184b63e",
+"files": [
+"main.yml"
+]
+},
+{
+"rank": 231,
+"package": "mcp-types",
+"repo": "modelcontextprotocol/python-sdk",
+"status": "same repository as rank 110"
+},
+{
+"rank": 232,
+"package": "webencodings",
+"repo": "CourtBouillon/webencodings",
+"status": "ok",
+"commit": "791dd34889051519d777d684b0f7760eac989de7",
+"files": [
+"doconfly.yml",
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 233,
+"package": "deprecated",
+"repo": "laurent-laporte-pro/deprecated",
+"status": "ok",
+"commit": "b389f696a6c55071d4f07d16851065908cd4f654",
+"files": [
+"codeql-analysis.yml",
+"python-package.yml"
+]
+},
+{
+"rank": 234,
+"package": "joserfc",
+"repo": "authlib/joserfc",
+"status": "ok",
+"commit": "61efcd64867ebaaee8536b7a430cfd0dde669221",
+"files": [
+"docs.yml",
+"pypi.yml",
+"test.yml"
+]
+},
+{
+"rank": 235,
+"package": "python-docx",
+"repo": "python-openxml/python-docx",
+"status": "no workflows",
+"commit": "e45454602b53e8e572b179ccf1c91093ec9f4ed7",
+"files": []
+},
+{
+"rank": 236,
+"package": "traitlets",
+"repo": "ipython/traitlets",
+"status": "ok",
+"commit": "5cd03f7bad06ade0a7ec1b7eb8988b3166921cc4",
+"files": [
+"downstream.yml",
+"prep-release.yml",
+"publish-changelog.yml",
+"publish-release.yml",
+"tests.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 237,
+"package": "toml",
+"repo": "uiri/toml",
+"status": "ok",
+"commit": "65bab7582ce14c55cdeec2244c65ea23039c9e6f",
+"files": [
+"ci.yaml"
+]
+},
+{
+"rank": 238,
+"package": "backoff",
+"repo": "litl/backoff",
+"status": "ok",
+"commit": "d82b23c42d7a7e2402903e71e7a7f03014a00076",
+"files": [
+"codeql-analysis.yml"
+]
+},
+{
+"rank": 239,
+"package": "opentelemetry-util-http",
+"repo": "open-telemetry/opentelemetry-python-contrib",
+"status": "same repository as rank 187"
+},
+{
+"rank": 240,
+"package": "gitpython",
+"repo": "gitpython-developers/GitPython",
+"status": "ok",
+"commit": "69aaa75b65d1c1eecdd435398ba5c646b0a504bd",
+"files": [
+"alpine-test.yml",
+"backend-benchmark.yml",
+"codeql.yml",
+"cygwin-test.yml",
+"dependencies.yml",
+"downstream.yml",
+"git-cli.yml",
+"lint.yml",
+"pythonpackage.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 241,
+"package": "azure-identity",
+"repo": "Azure/azure-sdk-for-python",
+"status": "same repository as rank 185"
+},
+{
+"rank": 242,
+"package": "rapidfuzz",
+"repo": "rapidfuzz/RapidFuzz",
+"status": "ok",
+"commit": "41ff869f2ecc9c96b8d5e9234d85bd3046e4dce6",
+"files": [
+"branchbuild.yml",
+"coverage.yml",
+"docs.yml",
+"oss-scanner.yml",
+"releasebuild.yml",
+"submodule.yml"
+]
+},
+{
+"rank": 243,
+"package": "ptyprocess",
+"repo": "pexpect/ptyprocess",
+"status": "ok",
+"commit": "12d3221806c0a7cf114b894101814b1f9e338ed4",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 244,
+"package": "playwright",
+"repo": "Microsoft/playwright-python",
+"status": "ok",
+"commit": "8c29501ba6a16364189f8e0148eeef1e7aa443d8",
+"files": [
+"agent-patch-release.yml",
+"agent-review.yml",
+"agent-task.yml",
+"agent-triage.yml",
+"bidaily-roll-playwright.yml",
+"manual-prepare-release-draft.yml",
+"pr-tests-docker.yml",
+"pr-tests.yml",
+"publish.yml"
+]
+},
+{
+"rank": 245,
+"package": "docutils",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 246,
+"package": "uritemplate",
+"repo": "python-hyper/uritemplate",
+"status": "ok",
+"commit": "8e46228e5a1ad3f688b21c6b3917d15dd0f7c581",
+"files": [
+"build.yml",
+"release.yml"
+]
+},
+{
+"rank": 247,
+"package": "asn1crypto",
+"repo": "wbond/asn1crypto",
+"status": "ok",
+"commit": "a767d2daa8ef4549d497b67a0304561c2eb4b858",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 248,
+"package": "jsonpatch",
+"repo": "stefankoegl/python-json-patch",
+"status": "ok",
+"commit": "5b0b1e1d95a92ed9803e6f5518dc42399bf4e9f0",
+"files": [
+"publish.yaml",
+"test.yaml"
+]
+},
+{
+"rank": 249,
+"package": "smmap",
+"repo": "gitpython-developers/smmap",
+"status": "ok",
+"commit": "1ca8ee3f8a0fe17b68ee20d21fa71eedb75c60fe",
+"files": [
+"pythonpackage.yml"
+]
+},
+{
+"rank": 250,
+"package": "msal-extensions",
+"repo": "AzureAD/microsoft-authentication-extensions-for-python",
+"status": "ok",
+"commit": "1c822e07c803c1e502f1eafe21297319e7a7c898",
+"files": [
+"python-package.yml"
+]
+},
+{
+"rank": 251,
+"package": "aiofiles",
+"repo": "Tinche/aiofiles",
+"status": "ok",
+"commit": "9d1acc1ebd5dc80bbf76f533d29c2f27f0fb54ff",
+"files": [
+"main.yml",
+"pypi-package.yml"
+]
+},
+{
+"rank": 252,
+"package": "gitdb",
+"repo": "gitpython-developers/gitdb",
+"status": "ok",
+"commit": "009e227ffa19a2b84704c14e3a99fb1fbd937d5b",
+"files": [
+"pythonpackage.yml"
+]
+},
+{
+"rank": 253,
+"package": "pexpect",
+"repo": "pexpect/pexpect",
+"status": "ok",
+"commit": "fc8f062518b40bd0862aae870cdedf5d9c0c7fc3",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 254,
+"package": "pypdfium2",
+"repo": "pypdfium2-team/pypdfium2",
+"status": "ok",
+"commit": "4a560148a455ece22c7ae07d6ce44df30b4e51b2",
+"files": [
+"cibw_one.yaml",
+"dispatch.yaml",
+"gh_pages.yaml",
+"main.yaml",
+"native_build.yaml",
+"native_build_one.yaml",
+"pbin_one.yaml",
+"sbuild_one.yaml",
+"test_bsd.yaml",
+"test_one.yaml",
+"test_release.yaml",
+"trigger_main.yaml"
+]
+},
+{
+"rank": 255,
+"package": "pytest-timeout",
+"repo": "pytest-dev/pytest-timeout",
+"status": "ok",
+"commit": "4babcace951cb17d1be2909504fb9570d09fe007",
+"files": [
+"release.yaml",
+"test.yml"
+]
+},
+{
+"rank": 256,
+"package": "opentelemetry-exporter-otlp-common",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 257,
+"package": "python-pptx",
+"repo": "scanny/python-pptx",
+"status": "ok",
+"commit": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 258,
+"package": "google-api-python-client",
+"repo": "googleapis/google-api-python-client",
+"status": "ok",
+"commit": "66adda091c795bee356fa5289e3093226c92ad7d",
+"files": [
+"main.yml"
+]
+},
+{
+"rank": 259,
+"package": "structlog",
+"repo": "hynek/structlog",
+"status": "ok",
+"commit": "3403c4e52671e1945ba2cd354f5b69589c17ef38",
+"files": [
+"build-docset.yml",
+"ci.yml",
+"codeql-analysis.yml",
+"codspeed.yml",
+"pypi-package.yml",
+"verify-lockfile.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 260,
+"package": "executing",
+"repo": "alexmojaki/executing",
+"status": "ok",
+"commit": "17807a0a6c7e07fd03d896d9b20590bff9d63a65",
+"files": [
+"benchmark-comments.yml",
+"benchmarks.yml",
+"test.yml"
+]
+},
+{
+"rank": 261,
+"package": "sqlparse",
+"repo": "andialbrecht/sqlparse",
+"status": "ok",
+"commit": "7d5bbe37a381913c2e86c135833ce4329c642cd0",
+"files": [
+"codeql-analysis.yml",
+"python-app.yml"
+]
+},
+{
+"rank": 262,
+"package": "httplib2",
+"repo": "httplib2/httplib2",
+"status": "ok",
+"commit": "b4e03b7ddb64bb69281e742a6c1cd4bd8be91e9d",
+"files": [
+"publish.yaml",
+"style.yaml",
+"test.yaml"
+]
+},
+{
+"rank": 263,
+"package": "fastjsonschema",
+"repo": "horejsek/python-fastjsonschema",
+"status": "ok",
+"commit": "134b7b401c7e2ee8d879994324321b73f2753e0b",
+"files": [
+"codeql-analysis.yml",
+"tests.yml"
+]
+},
+{
+"rank": 264,
+"package": "gunicorn",
+"repo": "benoitc/gunicorn",
+"status": "ok",
+"commit": "5ced50eedef45f46fa77702f6a6c5e3272bb9278",
+"files": [
+"docker-integration.yml",
+"docker-publish.yml",
+"docs.yml",
+"embedding-integration.yml",
+"freebsd.yml",
+"lint.yml",
+"stress-nightly.yml",
+"tox.yml"
+]
+},
+{
+"rank": 265,
+"package": "google-auth-httplib2",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 266,
+"package": "babel",
+"repo": "python-babel/babel",
+"status": "ok",
+"commit": "9406446c506924122ae8766e2ae891bb671a8e97",
+"files": [
+"ci.yml",
+"security.yml"
+]
+},
+{
+"rank": 267,
+"package": "tornado",
+"repo": "tornadoweb/tornado",
+"status": "ok",
+"commit": "e57c0f31284b28e6233850bf3a4618679888d8a9",
+"files": [
+"build.yml",
+"downstream.yml",
+"test.yml"
+]
+},
+{
+"rank": 268,
+"package": "markdown",
+"repo": "Python-Markdown/markdown",
+"status": "ok",
+"commit": "8f793ecab1477687c66deba02888db4017ab9892",
+"files": [
+"changelog-enforcer.yml",
+"changelog-validator.yml",
+"deploy.yml",
+"manual_deploy.yml",
+"tox.yml",
+"version_check.yml"
+]
+},
+{
+"rank": 269,
+"package": "griffelib",
+"repo": "mkdocstrings/griffe",
+"status": "ok",
+"commit": "0d94cf7c44054d8d9f28160d0575c301bfd60d06",
+"files": [
+"ci.yml",
+"release.yml",
+"security.yml"
+]
+},
+{
+"rank": 270,
+"package": "opentelemetry-exporter-otlp-proto-grpc",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 271,
+"package": "brotli",
+"repo": "google/brotli",
+"status": "ok",
+"commit": "ed41e3bd33974e76d2799bfc356ea737713c972f",
+"files": [
+"build_test.yml",
+"build_test_wasm.yml",
+"codeql.yml",
+"fuzz.yml",
+"lint.yml",
+"publish_to_bcr.yaml",
+"release.yaml",
+"scorecard.yml"
+]
+},
+{
+"rank": 272,
+"package": "pytest-json-ctrf",
+"repo": "infopulse/pytest-common-test-report-json",
+"status": "ok",
+"commit": "75a3dd904d329adc31e56943cfa01d8dd62e500d",
+"files": [
+"deploy.yml"
+]
+},
+{
+"rank": 273,
+"package": "tinycss2",
+"repo": "Kozea/tinycss2",
+"status": "ok",
+"commit": "2cab2705158e2b9131e0e8537b8c62b4fb5619f5",
+"files": [
+"doconfly.yml",
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 274,
+"package": "pyzmq",
+"repo": "zeromq/pyzmq",
+"status": "ok",
+"commit": "c60c7fd5fd8aef327fd6946af10c75b50e633ed1",
+"files": [
+"test-docs.yml",
+"test.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 275,
+"package": "grpc-google-iam-v1",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 276,
+"package": "transformers",
+"repo": "huggingface/transformers",
+"status": "ok",
+"commit": "fe275240f1d891e3411c1d688cfeb14dab5f3a6e",
+"files": [
+"add-model-like.yml",
+"ai-review.yml",
+"anti-slop.yml",
+"build-ci-docker-images.yml",
+"build-docker-images.yml",
+"build-nightly-ci-docker-images.yml",
+"build-past-ci-docker-images.yml",
+"build_documentation.yml",
+"build_pr_documentation.yml",
+"check-workflow-permissions.yml",
+"check_failed_tests.yml",
+"check_tiny_models.yml",
+"codeql.yml",
+"collated-reports.yml",
+"docs-check-trigger.yml",
+"docs-check.yml",
+"doctest_job.yml",
+"doctests.yml",
+"extras-smoke-test.yml",
+"get-pr-info.yml",
+"get-pr-number.yml",
+"model_jobs_intel_gaudi.yml",
+"new_model_pr_merged_notification.yml",
+"nightly-integration-failure-triage-caller.yml",
+"pr-ci-caller.yml",
+"pr-ci-post-dashboard-link.yml",
+"pr-ci-security-gate.yml",
+"pr-repo-consistency-bot.yml",
+"pr_build_doc_with_comment.yml",
+"pr_slow_ci_suggestion.yml",
+"push-important-models.yml",
+"record-mic.yml",
+"release-conda.yml",
+"release.yml",
+"self-comment-ci-amd.yml",
+"self-comment-ci.yml",
+"self-nightly-caller.yml",
+"self-nightly-past-ci-caller.yml",
+"self-past-caller.yml",
+"self-scheduled-amd-caller.yml",
+"self-scheduled-amd-mi250-caller.yml",
+"self-scheduled-amd-mi300-caller.yml",
+"self-scheduled-amd-mi355-caller.yml",
+"self-scheduled-amd-radeon-r9700-caller.yml",
+"self-scheduled-amd-strix-halo-caller.yml",
+"self-scheduled-caller.yml",
+"self-scheduled-flash-attn-caller.yml",
+"self-scheduled-gcp-tpu-caller.yml",
+"self-scheduled-intel-caller.yml",
+"self-scheduled-intel-gaudi.yml",
+"self-scheduled-intel-gaudi3-caller.yml",
+"self-scheduled-intel-xpu-caller.yml",
+"serge-verify-caller.yml",
+"sglang-ci-caller.yml",
+"slack-report.yml",
+"ssh-runner.yml",
+"stale.yml",
+"trl-ci-bot.yml",
+"trufflehog.yml",
+"update_metdata.yml",
+"upload_pr_documentation.yml",
+"vllm-ci-caller.yml",
+"vllm-ci-gpu-caller.yml"
+]
+},
+{
+"rank": 277,
+"package": "google-auth-oauthlib",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 278,
+"package": "ipython",
+"repo": "ipython/ipython",
+"status": "ok",
+"commit": "667da8b0d54dc92a37e1a868350851f9bb6c4ed8",
+"files": [
+"docs.yml",
+"downstream.yml",
+"mypy.yml",
+"nightly-wheel-build.yml",
+"publish.yml",
+"python-package.yml",
+"ruff.yml",
+"test.yml",
+"zizmor.yml",
+"zulip.yaml"
+]
+},
+{
+"rank": 279,
+"package": "jedi",
+"repo": "davidhalter/jedi",
+"status": "ok",
+"commit": "dee5b68dcd0d76db3c57f293a2b2267b2760f913",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 280,
+"package": "parso",
+"repo": "davidhalter/parso",
+"status": "ok",
+"commit": "eb39be03008100a707df6c361ced685c955fe154",
+"files": [
+"build.yml",
+"debug_ci.yml"
+]
+},
+{
+"rank": 281,
+"package": "opentelemetry-exporter-http-transport",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 282,
+"package": "xmltodict",
+"repo": "martinblech/xmltodict",
+"status": "ok",
+"commit": "78383af1dbe0a180c762fed93acd25baf85d5091",
+"files": [
+"commitlint.yml",
+"publish.yml",
+"release-please.yml",
+"test.yml"
+]
+},
+{
+"rank": 283,
+"package": "asttokens",
+"repo": "gristlabs/asttokens",
+"status": "ok",
+"commit": "fe4548ca7354226d34e0d03bccbb482d321cca51",
+"files": [
+"build-and-test.yml",
+"publish.yml"
+]
+},
+{
+"rank": 284,
+"package": "async-timeout",
+"repo": "aio-libs/async-timeout",
+"status": "ok",
+"commit": "7dc0022fb8160e3d7905cefa279e034e37063814",
+"files": [
+"auto-merge.yml",
+"ci.yml",
+"codeql.yml"
+]
+},
+{
+"rank": 285,
+"package": "ast-serialize",
+"repo": "mypyc/ast_serialize",
+"status": "ok",
+"commit": "e83de7d4a57092e436c4651d25619643e612e88a",
+"files": [
+"build_wheels.yml",
+"test.yml"
+]
+},
+{
+"rank": 286,
+"package": "matplotlib-inline",
+"repo": "ipython/matplotlib-inline",
+"status": "ok",
+"commit": "304a57caf39687137c2cc3b4dda3b1367da086d9",
+"files": [
+"main.yml",
+"publish.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 287,
+"package": "paramiko",
+"repo": "paramiko/paramiko",
+"status": "no workflows",
+"commit": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+"files": []
+},
+{
+"rank": 288,
+"package": "black",
+"repo": "psf/black",
+"status": "ok",
+"commit": "9eda7352ad186d780eae92560731b79171cf9cff",
+"files": [
+"changelog.yml",
+"cut_release.yml",
+"diff_shades.yml",
+"diff_shades_comment.yml",
+"docker.yml",
+"docs.yml",
+"fuzz.yml",
+"lint.yml",
+"prepare_release.yml",
+"pypi_upload.yml",
+"release_tests.yml",
+"test.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 289,
+"package": "watchdog",
+"repo": "gorakhargosh/watchdog",
+"status": "ok",
+"commit": "e927af476ba1784a66d2f2b099cd0a13bfa924b0",
+"files": [
+"all-contributors.yml",
+"build-and-publish.yml",
+"dist-builder.yml",
+"test-runner.yml",
+"tests.yml",
+"wheel-builder.yml"
+]
+},
+{
+"rank": 290,
+"package": "azure-storage-blob",
+"repo": "Azure/azure-sdk-for-python",
+"status": "same repository as rank 185"
+},
+{
+"rank": 291,
+"package": "pure-eval",
+"repo": "alexmojaki/pure_eval",
+"status": "ok",
+"commit": "3c249ab909d717ffb1e49956fd9b9c069d501f75",
+"files": [
+"pytest.yml"
+]
+},
+{
+"rank": 292,
+"package": "reportlab",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 293,
+"package": "snowflake-connector-python",
+"repo": "snowflakedb/drivers",
+"status": "ok",
+"commit": "a3a85a1424d221da5f8350c32c538279f7747e71",
+"files": [
+"_build-dotnet-packages.yml",
+"_build-jdbc-fatjar.yml",
+"_build-nodejs-packages.yml",
+"_build-odbc-packages.yml",
+"_build-python-wheels.yml",
+"_route.yml",
+"_test-odbc-reference.yml",
+"_test-odbc.yml",
+"build-dotnet-packages.yml",
+"build-jdbc-jars.yml",
+"build-nodejs-packages.yml",
+"build-odbc-packages.yml",
+"close-imported-pr.yml",
+"cold-wheel-check.yml",
+"crypto-dependencies.yml",
+"detect-changes.yml",
+"driver-status.yml",
+"environment-cleanup.yml",
+"full_put_get_tests.yml",
+"issue-driver-label.yml",
+"labeler.yml",
+"mirror-notify-pr.yml",
+"mirror-test-odbc.yml",
+"mirror-test-python.yml",
+"mirror-test-rust-core.yml",
+"notify-slack-failure.yml",
+"pr-metadata.yml",
+"pr-review-bot.yml",
+"pre-commit.yml",
+"test-auth-no-mfa.yml",
+"test-dotnet.yml",
+"test-gosnowflake-distribution-poc.yml",
+"test-gosnowflake-redirect.yml",
+"test-gosnowflake.yml",
+"test-jdbc.yml",
+"test-nodejs.yml",
+"test-odbc.yml",
+"test-python-release-with-snowflake-cli.yml",
+"test-python-slow.yml",
+"test-python.yml",
+"test-rust-core-spcs.yml",
+"test-rust-core.yml",
+"validations.yml"
+]
+},
+{
+"rank": 294,
+"package": "litellm",
+"repo": "BerriAI/litellm",
+"status": "ok",
+"commit": "1ebbb76c79f177680fb12cd3399834c147496f63",
+"files": [
+"auto-close-duplicates.yml",
+"breaking-change-advisory.yml",
+"check-schema-sync.yml",
+"codeql.yml",
+"codspeed.yml",
+"compat-matrix-image.yml",
+"conventional-commits.yml",
+"cost-map-guard.yml",
+"cost-map-pins-recheck.yml",
+"create-rc-branch.yml",
+"create-release-branch.yml",
+"e2e_record_replay.yml",
+"fips-scan.yml",
+"guard-fork-dependencies.yml",
+"image-scan.yml",
+"interactions-spec-canary.yml",
+"issue-keyword-labeler.yml",
+"issue_fixed_comment.yml",
+"issue_label_claude_code.yml",
+"issue_label_sync.yml",
+"linear-release.yml",
+"mutation-test.yml",
+"oss-pr-file-cap.yml",
+"osv-scan.yml",
+"publish-lint-base-counts.yml",
+"root-entry-limit.yml",
+"scorecard.yml",
+"sql-work-budget.yml",
+"stale.yml",
+"sync-schema.yml",
+"test-e2e-redis-chaos.yml",
+"test-integration.yml",
+"test-linting.yml",
+"test-mcp-dependency-resolution.yml",
+"test-merge-smoke.yml",
+"test-rust-db.yml",
+"test-rust.yml",
+"test-terraform-modules.yml",
+"test-terraform-provider.yml",
+"test-unit.yml",
+"test-vscode-extension.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 295,
+"package": "cachecontrol",
+"repo": "psf/cachecontrol",
+"status": "ok",
+"commit": "f713a579a4ea60f3acdc9efaf4f0940a8ec53ca7",
+"files": [
+"release.yml",
+"tests.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 296,
+"package": "stack-data",
+"repo": "alexmojaki/stack_data",
+"status": "ok",
+"commit": "4375c37f044eeed17ffa3609cf7905e7016623f4",
+"files": [
+"pytest.yml"
+]
+},
+{
+"rank": 297,
+"package": "beartype",
+"repo": "beartype/beartype",
+"status": "ok",
+"commit": "97d511f48adc0b719f25b4650fe87ec1d3020d7f",
+"files": [
+"codespell.yml",
+"python_docs.yml",
+"python_release.yml",
+"python_test.yml"
+]
+},
+{
+"rank": 298,
+"package": "aioitertools",
+"repo": "omnilib/aioitertools",
+"status": "ok",
+"commit": "47a2068abc2c7e34bff1a188cb5ce66fa24d9404",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 299,
+"package": "pyee",
+"repo": "jfhbrook/pyee",
+"status": "ok",
+"commit": "bc66c214bfe35c4391827074e33363f7f8a4239e",
+"files": [
+"qa.yaml",
+"release.yaml"
+]
+},
+{
+"rank": 300,
+"package": "python-json-logger",
+"repo": "nhairs/python-json-logger",
+"status": "ok",
+"commit": "10eb5dd4cd91cd92e2cc6709d8492355c3174859",
+"files": [
+"benchmark.yml",
+"ci.yml",
+"docs.yml",
+"release.yml"
+]
+},
+{
+"rank": 301,
+"package": "pyproject-hooks",
+"repo": "pypa/pyproject-hooks",
+"status": "ok",
+"commit": "184c9f56a87ede1276a5b33f5024204adb792cd2",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 302,
+"package": "cyclopts",
+"repo": "BrianPugh/cyclopts",
+"status": "ok",
+"commit": "160097f49b18df16b9141d03fd01bd6076117a75",
+"files": [
+"context7-refresh.yaml",
+"deploy.yaml",
+"retry-runner-starved.yaml",
+"tests.yaml"
+]
+},
+{
+"rank": 303,
+"package": "build",
+"repo": "pypa/build",
+"status": "ok",
+"commit": "411b371e82c095a8e9d7b4143f414eac3cf7a9b4",
+"files": [
+"cd.yml",
+"pre-release.yml",
+"reusable-change-detection.yml",
+"reusable-docs.yml",
+"reusable-pytest.yml",
+"reusable-type.yml",
+"test.yml"
+]
+},
+{
+"rank": 304,
+"package": "jupyter-core",
+"repo": "jupyter/jupyter_core",
+"status": "ok",
+"commit": "c68dbfd922a0e22966cecef4c5140a2a5e54e663",
+"files": [
+"codeql-analysis.yml",
+"downstream.yml",
+"enforce-label.yml",
+"prep-release.yml",
+"publish-changelog.yml",
+"publish-release.yml",
+"test.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 305,
+"package": "pathable",
+"repo": "p1c2u/pathable",
+"status": "ok",
+"commit": "29abfab1a90255232cd8ab6aab8a41e4f8a717da",
+"files": [
+"python-bench-baseline.yml",
+"python-bench-regression.yml",
+"python-bench.yml",
+"python-publish.yml",
+"python-tests.yml"
+]
+},
+{
+"rank": 306,
+"package": "jsonschema-path",
+"repo": "p1c2u/jsonschema-path",
+"status": "ok",
+"commit": "296bb2bf54fc67dbbb73652775357429c315a522",
+"files": [
+"bench.yml",
+"python-publish.yml",
+"python-test.yml"
+]
+},
+{
+"rank": 307,
+"package": "nbformat",
+"repo": "jupyter/nbformat",
+"status": "ok",
+"commit": "cfb73afdd2a7f358953f2a34f747fd0d0e9d6288",
+"files": [
+"prep-release.yml",
+"publish-changelog.yml",
+"publish-release.yml",
+"tests.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 308,
+"package": "debugpy",
+"repo": "microsoft/debugpy",
+"status": "ok",
+"commit": "b09d0bd40cc36ec9f84267cca91da17605aeb69c",
+"files": [
+"auto-label.yml",
+"codeql.yml",
+"pr-validation.yml",
+"round-robin.yml",
+"stale.yml"
+]
+},
+{
+"rank": 309,
+"package": "cython",
+"repo": "cython/cython",
+"status": "ok",
+"commit": "d5506e68ec17a50cc5c3037d880dd0d614ec14c6",
+"files": [
+"benchmarks-weekly.yml",
+"benchmarks.yml",
+"ci-job.yml",
+"ci.yml",
+"compiled_python.yml",
+"coverage.yml",
+"nightly-wheels.yml",
+"sanitizers.yml",
+"wheels.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 310,
+"package": "sqlglot",
+"repo": "tobymao/sqlglot",
+"status": "ok",
+"commit": "e43ff350b195336b1890ed1785d97d165f8889cd",
+"files": [
+"benchmark-sqlglot.yml",
+"package-publish.yml",
+"package-test.yml",
+"run-integration-tests.yml"
+]
+},
+{
+"rank": 311,
+"package": "jsonref",
+"repo": "gazpachoking/jsonref",
+"status": "ok",
+"commit": "18a13126cc4373050978592391982e6f1e444766",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 312,
+"package": "croniter",
+"repo": "pallets-eco/croniter",
+"status": "ok",
+"commit": "7e6aacdda11ad89b0a935153b90cf9b91c4e74be",
+"files": [
+"cicd.yml",
+"publish.yaml",
+"zizmor.yml"
+]
+},
+{
+"rank": 313,
+"package": "types-pyyaml",
+"repo": "python/typeshed",
+"status": "ok",
+"commit": "ffb67d307ed3b8ffe8e98fb9dad17fc553b40388",
+"files": [
+"actionlint.yml",
+"daily.yml",
+"meta_tests.yml",
+"mypy_primer.yml",
+"mypy_primer_comment.yml",
+"stubsabot.yml",
+"stubtest_stdlib.yml",
+"stubtest_third_party.yml",
+"tests.yml"
+]
+},
+{
+"rank": 314,
+"package": "lark",
+"repo": "lark-parser/lark",
+"status": "ok",
+"commit": "68c8727e1ed13d07c267cd08b780c256b3fee63f",
+"files": [
+"codecov.yml",
+"mypy.yml",
+"tests.yml"
+]
+},
+{
+"rank": 315,
+"package": "langsmith",
+"repo": "langchain-ai/langsmith-python",
+"status": "ok",
+"commit": "703f87058c12148ddfd22629797ddceaa667afdf",
+"files": [
+"auto-label-issues.yml",
+"check-pr-source.yml",
+"ci.yml",
+"publish-pypi.yml",
+"py-baseline.yml",
+"py-bench.yml",
+"release-doctor.yml",
+"release-please.yml",
+"track-fork-prs.yml"
+]
+},
+{
+"rank": 316,
+"package": "pyperclip",
+"repo": "asweigart/pyperclip",
+"status": "no workflows",
+"commit": "f5326bfd7c5448b40051dd261a7304657977b838",
+"files": []
+},
+{
+"rank": 317,
+"package": "duckdb",
+"repo": "duckdb/duckdb-python",
+"status": "ok",
+"commit": "1ece4faa37ce2e92736929c8250fb3509d80934f",
+"files": [
+"InternalIssuesCreateMirror.yml",
+"InternalIssuesUpdateMirror.yml",
+"assert_test.yml",
+"cache_warm.yml",
+"cleanup_pypi.yml",
+"code_quality.yml",
+"codspeed.yml",
+"coverage.yml",
+"on_pr.yml",
+"on_push.yml",
+"packaging.yml",
+"packaging_sdist.yml",
+"packaging_wheels.yml",
+"release.yml",
+"release_version_pr.yml",
+"submodule_auto_pr.yml",
+"submodule_sanity.yml",
+"targeted_test.yml"
+]
+},
+{
+"rank": 318,
+"package": "safetensors",
+"repo": "huggingface/safetensors",
+"status": "ok",
+"commit": "82651113813c334ef323ff567dc0373a78f84253",
+"files": [
+"build_documentation.yml",
+"build_pr_documentation.yml",
+"delete_doc_comment.yml",
+"delete_doc_comment_trigger.yml",
+"python-release.yml",
+"python.yml",
+"rust-release.yml",
+"rust.yml",
+"security-audit.yml",
+"stale.yml",
+"trufflehog.yml",
+"upload_pr_documentation.yml"
+]
+},
+{
+"rank": 319,
+"package": "isort",
+"repo": "PyCQA/isort",
+"status": "ok",
+"commit": "39cbc1ddfde67f09eef04e56c65e9363a4da697a",
+"files": [
+"build.yml",
+"continuous-integration.yml",
+"release.yml"
+]
+},
+{
+"rank": 320,
+"package": "rich-rst",
+"repo": "wasi-master/rich-rst",
+"status": "ok",
+"commit": "ac87e6e1b8b4c8d026e9312af15935569e473a69",
+"files": [
+"codecov.yaml",
+"codeql.yml",
+"copilot-setup-steps.yml",
+"lint.yaml",
+"publish.yaml",
+"tests.yaml",
+"vendor.yaml"
+]
+},
+{
+"rank": 321,
+"package": "fastuuid",
+"repo": "thedrow/fastuuid",
+"status": "ok",
+"commit": "d33252258c7e9d2ece27fa18f5beca5ad71d9d55",
+"files": [
+"ci-cd.yml"
+]
+},
+{
+"rank": 322,
+"package": "slack-sdk",
+"repo": "slackapi/python-slack-sdk",
+"status": "ok",
+"commit": "555d2d6ac02fcd999a766910cdf38d09f75fa18d",
+"files": [
+"ci-build.yml",
+"dependencies.yml",
+"pypi-release.yml",
+"triage-issues.yml"
+]
+},
+{
+"rank": 323,
+"package": "jupyter-client",
+"repo": "jupyter/jupyter_client",
+"status": "ok",
+"commit": "e713c9e7f0d24f72819a3d9f067112579a0af491",
+"files": [
+"downstream.yml",
+"enforce-label.yml",
+"main.yml",
+"prep-release.yml",
+"publish-changelog.yml",
+"publish-release.yml"
+]
+},
+{
+"rank": 324,
+"package": "uuid-utils",
+"repo": "aminalaee/uuid-utils",
+"status": "ok",
+"commit": "d4e9c31487d2af13036f0c21c3ff9cf7a33ef8f1",
+"files": [
+"ci.yml",
+"codspeed.yml",
+"third-party.yml"
+]
+},
+{
+"rank": 325,
+"package": "loguru",
+"repo": "Delgan/loguru",
+"status": "ok",
+"commit": "06d2ddf1a5f43a87bf53ddb9d0d16620222af1b9",
+"files": [
+"codeql-analysis.yml",
+"docs.yml",
+"lint.yml",
+"packaging.yml",
+"tests.yml"
+]
+},
+{
+"rank": 326,
+"package": "marshmallow",
+"repo": "marshmallow-code/marshmallow",
+"status": "ok",
+"commit": "91094c2c2ce05ac4a1a3f8d4748843e6c928d3a4",
+"files": [
+"build-release.yml",
+"enforce-issue-assignment.yml"
+]
+},
+{
+"rank": 327,
+"package": "py-key-value-aio",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 328,
+"package": "pytest-mock",
+"repo": "pytest-dev/pytest-mock",
+"status": "ok",
+"commit": "6d6bd9fc1ec65f06a30303d27da4ecfc551e3a78",
+"files": [
+"deploy.yml",
+"test.yml"
+]
+},
+{
+"rank": 329,
+"package": "opentelemetry-instrumentation-asgi",
+"repo": "open-telemetry/opentelemetry-python-contrib",
+"status": "same repository as rank 187"
+},
+{
+"rank": 330,
+"package": "databricks-sdk",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 331,
+"package": "xlrd",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 332,
+"package": "nest-asyncio",
+"repo": "erdewit/nest_asyncio",
+"status": "ok",
+"commit": "6fd4dfd1283434816f86549c09e005949c8bbd49",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 333,
+"package": "uncalled-for",
+"repo": "chrisguidry/uncalled-for",
+"status": "ok",
+"commit": "5e1e6ee6d3870d955e7bd02e42b22745c097af2e",
+"files": [
+"ci.yml",
+"dependabot-auto-merge.yml",
+"publish.yml"
+]
+},
+{
+"rank": 334,
+"package": "google-cloud-aiplatform",
+"repo": "googleapis/python-aiplatform",
+"status": "ok",
+"commit": "a023d73430c9940a6ec6a41fb59c6cbd340c1495",
+"files": [
+"block_major_releases.yml",
+"google-contributor-stale.yml",
+"mypy.yml",
+"stale.yml"
+]
+},
+{
+"rank": 335,
+"package": "pycryptodome",
+"repo": "Legrandin/pycryptodome",
+"status": "ok",
+"commit": "a43666b9e58adf0c2d6beb0102dbebd0eaf050c6",
+"files": [
+"codeql-analysis.yml",
+"integration.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 336,
+"package": "argon2-cffi-bindings",
+"repo": "hynek/argon2-cffi-bindings",
+"status": "ok",
+"commit": "28b72eac9a161a6bed7b3c750cb6e0eb4a771291",
+"files": [
+"ci.yml",
+"codeql-analysis.yml",
+"verify-lockfile.yml",
+"wheels.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 337,
+"package": "awscli",
+"repo": "aws/aws-cli",
+"status": "ok",
+"commit": "5cb30da9fb3f10f5bb09a1a77c1d113f8dd3aaaf",
+"files": [
+"closed-issue-update.yml",
+"fail-master-prs.yml",
+"handle-non-labeled-issues.yml",
+"handle-stale-discussions.yml",
+"issue-regression-labeler.yml",
+"pull-request-build.yml",
+"run-dep-tests.yml",
+"run-tests.yml",
+"source-dist-tests.yml",
+"stale_community_prs.yml",
+"stale_issue.yml",
+"update-lockfiles.yml"
+]
+},
+{
+"rank": 338,
+"package": "opentelemetry-instrumentation-fastapi",
+"repo": "open-telemetry/opentelemetry-python-contrib",
+"status": "same repository as rank 187"
+},
+{
+"rank": 339,
+"package": "fastmcp",
+"repo": "PrefectHQ/fastmcp",
+"status": "ok",
+"commit": "786a4db83ead68a0009074cebddda29b7309b131",
+"files": [
+"agentic-checks.yml",
+"approve-contributor-ci.yml",
+"auto-close-duplicates.yml",
+"auto-close-needs-mre.yml",
+"backlog-status.yml",
+"check-conformance-pin.yml",
+"ci.yml",
+"conformance.yml",
+"deploy-agentic.yml",
+"deploy-docs.yml",
+"deploy-status-site.yml",
+"draft-release.yml",
+"label-issue-type.yml",
+"label-pr-type.yml",
+"maintenance-status.yml",
+"minimize-resolved-reviews.yml",
+"pbt-campaign.yml",
+"pbt-coverage.yml",
+"publish-advisory-records.yml",
+"publish-fastmcp-events.yml",
+"publish-fastmcp-remote.yml",
+"publish-fastmcp-slim.yml",
+"publish-fastmcp-tasks.yml",
+"publish-fastmcp.yml",
+"publish-release-records.yml",
+"pypi-downloads.yml",
+"require-issue-link.yml",
+"run-downstream-smoke.yml",
+"run-schema-crash-test.yml",
+"run-static.yml",
+"run-tests.yml",
+"run-upgrade-checks.yml",
+"triage-floor-feed.yml",
+"ts-ci.yml",
+"ts-conformance-nightly.yml",
+"ts-release.yml",
+"ts-skills-interop.yml",
+"update-config-schema.yml",
+"update-sdk-docs.yml"
+]
+},
+{
+"rank": 340,
+"package": "lz4",
+"repo": "python-lz4/python-lz4",
+"status": "ok",
+"commit": "029f36597b8d182484f3c38c6be6a71ad07ddc96",
+"files": [
+"build_dist.yml"
+]
+},
+{
+"rank": 341,
+"package": "awswrangler",
+"repo": "aws/aws-sdk-pandas",
+"status": "ok",
+"commit": "1c42c9b4ae5a75e3a45694c921215415735af8c2",
+"files": [
+"bandit.yml",
+"cfn-nag.yml",
+"check-pytest-xfails.yml",
+"dependabot-prs.yml",
+"git-hygiene.yml",
+"minimal-tests.yml",
+"minimum-response-time.yml",
+"pr-linter.yml",
+"publish.yml",
+"snyk.yml",
+"static-checking.yml",
+"unlabel-assigned-issue.yml"
+]
+},
+{
+"rank": 342,
+"package": "tomli-w",
+"repo": "hukkin/tomli-w",
+"status": "ok",
+"commit": "1210bb6f5708a4dc084cc3deb4a3a3e3939f4d6d",
+"files": [
+"tests.yaml"
+]
+},
+{
+"rank": 343,
+"package": "pdfminer-six",
+"repo": "pdfminer/pdfminer.six",
+"status": "ok",
+"commit": "0bd92531dde2a51931503ddfacf26d8c529c0b63",
+"files": [
+"actions.yml",
+"cifuzz.yml"
+]
+},
+{
+"rank": 344,
+"package": "multiprocess",
+"repo": "uqfoundation/multiprocess",
+"status": "no workflows",
+"commit": "4d5abc14cccf309771d148c8b3d42405b5cca7f3",
+"files": []
+},
+{
+"rank": 345,
+"package": "pymysql",
+"repo": "PyMySQL/PyMySQL",
+"status": "ok",
+"commit": "7b9584ff127fac3138668b01a321ebace725663c",
+"files": [
+"django.yaml",
+"lint.yaml",
+"publish.yml",
+"test.yaml"
+]
+},
+{
+"rank": 346,
+"package": "argon2-cffi",
+"repo": "hynek/argon2-cffi",
+"status": "ok",
+"commit": "5faaa4c335704e1323754db03ff447825007d092",
+"files": [
+"ci.yml",
+"codeql-analysis.yml",
+"pypi-package.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 347,
+"package": "setuptools-scm",
+"repo": "pypa/setuptools-scm",
+"status": "ok",
+"commit": "87b1cba77c88d2093a2903a5bef53179cdae4ed3",
+"files": [
+"api-check.yml",
+"branch-sync.yml",
+"create-release-tags.yml",
+"python-tests.yml",
+"release-proposal.yml",
+"reusable-towncrier-release.yml"
+]
+},
+{
+"rank": 348,
+"package": "caio",
+"repo": "mosquito/caio",
+"status": "ok",
+"commit": "51789f90daa2042723c1a0701d83b2120269f901",
+"files": [
+"ci.yml",
+"publish.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 349,
+"package": "poetry-core",
+"repo": "python-poetry/poetry-core",
+"status": "ok",
+"commit": "39ca59385800b10bbebd46901a586e00488acf3d",
+"files": [
+"downstream.yaml",
+"release.yaml",
+"tests.yaml",
+"update-licenses.yaml"
+]
+},
+{
+"rank": 350,
+"package": "rfc3339-validator",
+"repo": "naimetti/rfc3339-validator",
+"status": "no workflows",
+"commit": "29b8351ef0174652a75809ffda264270b0f6eba3",
+"files": []
+},
+{
+"rank": 351,
+"package": "fastmcp-slim",
+"repo": "PrefectHQ/fastmcp",
+"status": "same repository as rank 339"
+},
+{
+"rank": 352,
+"package": "kubernetes",
+"repo": "kubernetes-client/python",
+"status": "ok",
+"commit": "e798be4c56ee2be41f3ed6e38684bfbe6c9d362e",
+"files": [
+"deploy-wiki.yaml",
+"e2e-master.yaml",
+"e2e-release-35.0.yaml",
+"test.yaml"
+]
+},
+{
+"rank": 353,
+"package": "text-unidecode",
+"repo": "kmike/text-unidecode",
+"status": "no workflows",
+"commit": "a0005d7a0b43a6aa21ce8a63f1da48c6c44f03e1",
+"files": []
+},
+{
+"rank": 354,
+"package": "openapi-pydantic",
+"repo": "mike-oakley/openapi-pydantic",
+"status": "ok",
+"commit": "cd144e83b4765cf6e805ef46b05524c4ad75523a",
+"files": [
+"publish.yml",
+"smokeshow.yml",
+"test.yml"
+]
+},
+{
+"rank": 355,
+"package": "graphql-core",
+"repo": "graphql-python/graphql-core",
+"status": "ok",
+"commit": "b2ca7a6c719d4994c30a44e63917589317e37f06",
+"files": [
+"benchmark.yml",
+"lint.yml",
+"publish.yml",
+"test.yml"
+]
+},
+{
+"rank": 356,
+"package": "python-slugify",
+"repo": "un33k/python-slugify",
+"status": "ok",
+"commit": "1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2",
+"files": [
+"ci.yml",
+"dev.yml",
+"main.yml"
+]
+},
+{
+"rank": 357,
+"package": "aiofile",
+"repo": "mosquito/aiofile",
+"status": "ok",
+"commit": "a952803408107f1cfadb5035c5d3eb2140a89b72",
+"files": [
+"publish.yml",
+"tests.yml"
+]
+},
+{
+"rank": 358,
+"package": "pytokens",
+"repo": "tusharsadhwani/pytokens",
+"status": "ok",
+"commit": "e087823ddf4ac81e048a0874fbdf7cdd856579ea",
+"files": [
+"primer.yml",
+"tox.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 359,
+"package": "types-requests",
+"repo": "python/typeshed",
+"status": "same repository as rank 313"
+},
+{
+"rank": 360,
+"package": "typedload",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 361,
+"package": "aiosqlite",
+"repo": "omnilib/aiosqlite",
+"status": "ok",
+"commit": "9b127cecc7de843bf4f343b6da63b641866533fb",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 362,
+"package": "semver",
+"repo": "python-semver/python-semver",
+"status": "ok",
+"commit": "4b634fa144f4d2d065cf00ba723958a1c045de22",
+"files": [
+"codeql-analysis.yml",
+"python-testing.yml"
+]
+},
+{
+"rank": 363,
+"package": "pymupdf4llm",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 364,
+"package": "deprecation",
+"repo": "briancurtin/deprecation",
+"status": "no workflows",
+"commit": "2a0ec0710a9fce97161886d81a10cebd8bf0d882",
+"files": []
+},
+{
+"rank": 365,
+"package": "ipython-pygments-lexers",
+"repo": "ipython/ipython-pygments-lexers",
+"status": "ok",
+"commit": "037bb944847482b63dfa0414313ca86d7326dd76",
+"files": [
+"publish.yml",
+"release.yml",
+"test.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 366,
+"package": "shapely",
+"repo": "shapely/shapely",
+"status": "ok",
+"commit": "d2ae6305a5e88adfe0815aa4d212a488e7266dd9",
+"files": [
+"pre-commit.yml",
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 367,
+"package": "termcolor",
+"repo": "termcolor/termcolor",
+"status": "ok",
+"commit": "798e7f2b1108e32547ff9f4ee1582e796aee881f",
+"files": [
+"benchmark.yml",
+"deploy.yml",
+"labels.yml",
+"lint.yml",
+"release-drafter.yml",
+"require-pr-label.yml",
+"test.yml"
+]
+},
+{
+"rank": 368,
+"package": "opentelemetry-instrumentation-requests",
+"repo": "open-telemetry/opentelemetry-python-contrib",
+"status": "same repository as rank 187"
+},
+{
+"rank": 369,
+"package": "cbor2",
+"repo": "agronholm/cbor2",
+"status": "ok",
+"commit": "cc122008cf53a5c80c62f4f201eb58f9353de03b",
+"files": [
+"publish.yml",
+"test.yml"
+]
+},
+{
+"rank": 370,
+"package": "vcs-versioning",
+"repo": "pypa/setuptools-scm",
+"status": "same repository as rank 347"
+},
+{
+"rank": 371,
+"package": "faker",
+"repo": "joke2k/faker",
+"status": "ok",
+"commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+"files": [
+"ci.yml",
+"gh-release.yml",
+"issues.yml"
+]
+},
+{
+"rank": 372,
+"package": "hypothesis",
+"repo": "HypothesisWorks/hypothesis",
+"status": "ok",
+"commit": "4003edf239e77e9fd5d179fa009e241992173613",
+"files": [
+"fuzz.yml",
+"main.yml",
+"release.yml",
+"update-deps.yml",
+"website-preview.yml",
+"website.yml"
+]
+},
+{
+"rank": 373,
+"package": "pymupdf-layout",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 374,
+"package": "mdit-py-plugins",
+"repo": "executablebooks/mdit-py-plugins",
+"status": "ok",
+"commit": "9a9eb080c8c407d9dbd760258ab63afc8a56847d",
+"files": [
+"copilot-setup-steps.yml",
+"tests.yml"
+]
+},
+{
+"rank": 375,
+"package": "pymongo",
+"repo": "mongodb/mongo-python-driver",
+"status": "ok",
+"commit": "d1bd7420c5665ac247fe469710996dd95422fa0f",
+"files": [
+"codeql.yml",
+"create-release-branch.yml",
+"dist.yml",
+"release-python.yml",
+"sbom.yml",
+"test-mod-wsgi.yml",
+"test-python.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 376,
+"package": "pdfplumber",
+"repo": "jsvine/pdfplumber",
+"status": "ok",
+"commit": "af4c1b149d736e876197c345a6b0378d17b3d189",
+"files": [
+"tests.yml"
+]
+},
+{
+"rank": 377,
+"package": "bleach",
+"repo": "mozilla/bleach",
+"status": "ok",
+"commit": "f0355a7af00500482c5292c6c83290c6a178068d",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 378,
+"package": "invoke",
+"repo": "pyinvoke/invoke",
+"status": "no workflows",
+"commit": "6a71e680c535ba6520e935c497099fbca011d03c",
+"files": []
+},
+{
+"rank": 379,
+"package": "typing-inspect",
+"repo": "ilevkivskyi/typing_inspect",
+"status": "ok",
+"commit": "ce24e24812d869e0852611cce736a1af96c876b1",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 380,
+"package": "numba",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 381,
+"package": "llvmlite",
+"repo": "numba/llvmlite",
+"status": "ok",
+"commit": "3943c978ab7f0f1f93b249f6e9f29d4bde613aa1",
+"files": [
+"llvmdev_build.yml",
+"llvmdev_build_win-arm64.yml",
+"llvmlite_conda_builder.yml",
+"llvmlite_linux-64_wheel_builder.yml",
+"llvmlite_linux-aarch64_wheel_builder.yml",
+"llvmlite_osx-arm64_wheel_builder.yml",
+"llvmlite_win-64_wheel_builder.yml",
+"llvmlite_win-arm64_conda_builder.yml",
+"llvmlite_win-arm64_wheel_builder.yml",
+"upload_packages.yml"
+]
+},
+{
+"rank": 382,
+"package": "mistune",
+"repo": "lepture/mistune",
+"status": "ok",
+"commit": "f7ec702edfc1ad5579a76f881238841af266d93c",
+"files": [
+"pypi.yml",
+"tests.yml"
+]
+},
+{
+"rank": 383,
+"package": "polars",
+"repo": "pola-rs/polars",
+"status": "ok",
+"commit": "b828adfec4e2dc8d44a3c6dc42b881d162aa3067",
+"files": [
+"benchmark-remote.yml",
+"benchmark.yml",
+"changes-dsl-labeler.yml",
+"clear-caches.yml",
+"docs-global.yml",
+"docs-python.yml",
+"docs-rust.yml",
+"issue-labeler.yml",
+"lint-global.yml",
+"lint-python.yml",
+"lint-rust.yml",
+"nanook-relay.yml",
+"pr-labeler.yml",
+"release-drafter.yml",
+"release-polars-cli.yml",
+"release-polars-database.yml",
+"release-polars-iceberg.yml",
+"release-python.yml",
+"release-rust.yml",
+"review-relay.yml",
+"test-bytecode-parser.yml",
+"test-coverage.yml",
+"test-polars-iceberg.yml",
+"test-python.yml",
+"test-rust.yml"
+]
+},
+{
+"rank": 384,
+"package": "opencv-python-headless",
+"repo": "opencv/opencv-python",
+"status": "ok",
+"commit": "0d36dfe37d4a6a1903d7c6c9d6a3dd3d0fec9ec5",
+"files": [
+"build_wheels_macos.yml",
+"build_wheels_manylinux.yml",
+"build_wheels_windows.yml"
+]
+},
+{
+"rank": 385,
+"package": "wsproto",
+"repo": "python-hyper/wsproto",
+"status": "ok",
+"commit": "5e0685d0740ec30716897442f336de1118f5f40a",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 386,
+"package": "types-protobuf",
+"repo": "python/typeshed",
+"status": "same repository as rank 313"
+},
+{
+"rank": 387,
+"package": "requests-file",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 388,
+"package": "responses",
+"repo": "getsentry/responses",
+"status": "ok",
+"commit": "4aa6ed215dd31386a3dc131410bab779d9b80983",
+"files": [
+"build.yml",
+"ci.yml",
+"codeql.yml",
+"enforce-license-compliance.yml",
+"release.yml"
+]
+},
+{
+"rank": 389,
+"package": "comm",
+"repo": "ipython/comm",
+"status": "ok",
+"commit": "1e1cbc1178b7272a14e38d4993395555d7ee7c07",
+"files": [
+"downstream.yml",
+"prep-release.yml",
+"publish-changelog.yml",
+"publish-release.yml",
+"python-tests.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 390,
+"package": "arrow",
+"repo": "arrow-py/arrow",
+"status": "ok",
+"commit": "2224255c4acc594d734cef0bbc83360452a67983",
+"files": [
+"continuous_integration.yml",
+"release.yml"
+]
+},
+{
+"rank": 391,
+"package": "mccabe",
+"repo": "pycqa/mccabe",
+"status": "no workflows",
+"commit": "7f9921b7c4eef88d3926b94d8b52f732255833db",
+"files": []
+},
+{
+"rank": 392,
+"package": "langchain-protocol",
+"repo": "langchain-ai/agent-protocol",
+"status": "ok",
+"commit": "a74ea425c6380bfc5e46d5d30d25b5cc764ab9c5",
+"files": [
+"release.yml"
+]
+},
+{
+"rank": 393,
+"package": "opentelemetry-instrumentation-httpx",
+"repo": "open-telemetry/opentelemetry-python-contrib",
+"status": "same repository as rank 187"
+},
+{
+"rank": 394,
+"package": "antlr4-python3-runtime",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 395,
+"package": "ruamel-yaml-clib",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 396,
+"package": "toolz",
+"repo": "pytoolz/toolz",
+"status": "ok",
+"commit": "451af60dec590a6010e2babdbf391ea8f815122f",
+"files": [
+"pre-commit.yml",
+"publish_pypi.yml",
+"test.yml"
+]
+},
+{
+"rank": 397,
+"package": "mmh3",
+"repo": "hajimes/mmh3",
+"status": "ok",
+"commit": "e7e04621385a48bf86671e6e23c6de30feb49aa4",
+"files": [
+"benchmark-base-hash.yml",
+"benchmark.yml",
+"build.yml",
+"draft-pdf.yml",
+"superlinter.yml",
+"wheels.yml"
+]
+},
+{
+"rank": 398,
+"package": "ipykernel",
+"repo": "ipython/ipykernel",
+"status": "ok",
+"commit": "8767fb999eed794e65cb0992cf2eeb44790a6316",
+"files": [
+"ci.yml",
+"downstream.yml",
+"enforce-label.yml",
+"nightly.yml",
+"prep-release.yml",
+"publish-changelog.yml",
+"publish-release.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 399,
+"package": "typeguard",
+"repo": "agronholm/typeguard",
+"status": "ok",
+"commit": "0322f447717ee11ca96b37ffb2d123847ef7ebe6",
+"files": [
+"publish.yml",
+"test.yml"
+]
+},
+{
+"rank": 400,
+"package": "linkify-it-py",
+"repo": "tsutsu3/linkify-it-py",
+"status": "ok",
+"commit": "873653b017dc42ade9b9b8d65169af8937c79728",
+"files": [
+"github-ci.yml",
+"pypi-test.yml"
+]
+},
+{
+"rank": 401,
+"package": "polars-runtime-32",
+"repo": "pola-rs/polars",
+"status": "same repository as rank 383"
+},
+{
+"rank": 402,
+"package": "psycopg-pool",
+"repo": "psycopg/psycopg",
+"status": "same repository as rank 151"
+},
+{
+"rank": 403,
+"package": "durationpy",
+"repo": "icholy/durationpy",
+"status": "ok",
+"commit": "98eb26b1d33747a0a119c277fbb9d6124b7f3e45",
+"files": [
+"python.yml"
+]
+},
+{
+"rank": 404,
+"package": "scramp",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 405,
+"package": "argcomplete",
+"repo": "kislyuk/argcomplete",
+"status": "ok",
+"commit": "b750295f3f64908dfca5f35f8a7cd856050782bd",
+"files": [
+"ci.yml",
+"release.yml"
+]
+},
+{
+"rank": 406,
+"package": "importlib-resources",
+"repo": "python/importlib_resources",
+"status": "ok",
+"commit": "b829e91cc27dada1fbfa23cae91ed052a19af7eb",
+"files": [
+"main.yml",
+"test-suite.yml"
+]
+},
+{
+"rank": 407,
+"package": "opentelemetry-exporter-otlp",
+"repo": "open-telemetry/opentelemetry-python",
+"status": "same repository as rank 37"
+},
+{
+"rank": 408,
+"package": "datasets",
+"repo": "huggingface/datasets",
+"status": "ok",
+"commit": "d3e75e657a64c552c5f1588f213d8629cb2de681",
+"files": [
+"build_documentation.yml",
+"build_pr_documentation.yml",
+"ci.yml",
+"release-conda.yml",
+"self-assign.yaml",
+"trufflehog.yml",
+"upload_pr_documentation.yml"
+]
+},
+{
+"rank": 409,
+"package": "markdownify",
+"repo": "matthewwithanm/python-markdownify",
+"status": "ok",
+"commit": "dc6ad25cf1f7f4925b202f141d9de4c464d479c6",
+"files": [
+"python-app.yml",
+"python-publish.yml"
+]
+},
+{
+"rank": 410,
+"package": "botocore-stubs",
+"repo": "youtype/botocore-stubs",
+"status": "ok",
+"commit": "bfe981b52f9b8ea659316e5608db298a82453137",
+"files": [
+"on_push.yml",
+"publish_on_update.yml"
+]
+},
+{
+"rank": 411,
+"package": "py4j",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 412,
+"package": "nbclient",
+"repo": "jupyter/nbclient",
+"status": "ok",
+"commit": "0811ff44c63c9853c4d6ba7265d7042ca7f8742a",
+"files": [
+"check-release.yml",
+"main.yml",
+"prep-release.yml",
+"publish-changelog.yml",
+"publish-release.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 413,
+"package": "bracex",
+"repo": "facelessuser/bracex",
+"status": "ok",
+"commit": "b03cff72b430304652ec63638f47199465d4751b",
+"files": [
+"build.yml",
+"deploy.yml",
+"publish.yml"
+]
+},
+{
+"rank": 414,
+"package": "cssselect2",
+"repo": "Kozea/cssselect2",
+"status": "ok",
+"commit": "fc22accd5fdba764d95263fa8e6c97ce24f75f3e",
+"files": [
+"doconfly.yml",
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 415,
+"package": "pydantic-extra-types",
+"repo": "pydantic/pydantic-extra-types",
+"status": "ok",
+"commit": "c701dff44a999e64e881f3e3d65389372caa0aed",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 416,
+"package": "plotly",
+"repo": "plotly/plotly.py",
+"status": "ok",
+"commit": "649f96dceb8f688fc06cc3d57ad56919022e50d6",
+"files": [
+"build-doc.yml",
+"build-package.yml",
+"check-changelog.yml",
+"check-codegen.yml",
+"check-formatting.yml",
+"check-issue-template.yml",
+"check-js-build.yml",
+"check-pr-linked-issue.yml",
+"close-stale-issues.yml",
+"close-stale-prs.yml",
+"publish-pypi.yml",
+"run-percy.yml",
+"run-pytest.yml",
+"test-plotlyjs-dev.yml"
+]
+},
+{
+"rank": 417,
+"package": "nbconvert",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 418,
+"package": "psycopg2",
+"repo": "psycopg/psycopg2",
+"status": "same repository as rank 148"
+},
+{
+"rank": 419,
+"package": "langgraph",
+"repo": "langchain-ai/langgraph",
+"status": "ok",
+"commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+"files": [
+"_integration_test.yml",
+"_lint.yml",
+"_sdk_integration_test.yml",
+"_test.yml",
+"_test_langgraph.yml",
+"_test_release.yml",
+"baseline.yml",
+"bench.yml",
+"ci.yml",
+"deploy-redirects.yml",
+"pr_lint.yml",
+"release.yml",
+"reopen_on_assignment.yml",
+"require_issue_link.yml",
+"tag-external-issues.yml",
+"tag-external-prs.yml",
+"uv_lock_ugprade.yml"
+]
+},
+{
+"rank": 420,
+"package": "deepdiff",
+"repo": "qlustered/deepdiff",
+"status": "ok",
+"commit": "2b523d41756c7cc1ddc84a1486fba1ddaa1a0778",
+"files": [
+"main.yaml",
+"pr-risk-label.yml",
+"pr-sandbox-monitor.yml"
+]
+},
+{
+"rank": 421,
+"package": "smart-open",
+"repo": "piskvorky/smart_open",
+"status": "ok",
+"commit": "e85f4a7367d21145a9b3918dd552c0c6ff31964c",
+"files": [
+"python-package.yml",
+"release.yml"
+]
+},
+{
+"rank": 422,
+"package": "wcmatch",
+"repo": "facelessuser/wcmatch",
+"status": "ok",
+"commit": "492b7011da4b2bb4fb3a090b3c36c0a36d39f6c5",
+"files": [
+"build.yml",
+"deploy.yml",
+"publish.yaml"
+]
+},
+{
+"rank": 423,
+"package": "jsonpath-ng",
+"repo": "jsonpath-ng/jsonpath-ng",
+"status": "ok",
+"commit": "799b30e7b3cc03b6a0bffa109f55803fc0fc27e2",
+"files": [
+"benchmark.yaml",
+"publish.yaml",
+"test.yaml"
+]
+},
+{
+"rank": 424,
+"package": "types-s3transfer",
+"repo": "youtype/types-s3transfer",
+"status": "ok",
+"commit": "9c14c3ebb624b2857fdee3c3357908c26d7d094a",
+"files": [
+"on_push.yml",
+"publish_on_update.yml"
+]
+},
+{
+"rank": 425,
+"package": "pandocfilters",
+"repo": "jgm/pandocfilters",
+"status": "ok",
+"commit": "9988f9a6e4528d2ce3c4b885b8eed9328c3b408a",
+"files": [
+"pythonpackage.yml"
+]
+},
+{
+"rank": 426,
+"package": "pycodestyle",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 427,
+"package": "jupyterlab-pygments",
+"repo": "jupyterlab/jupyterlab_pygments",
+"status": "ok",
+"commit": "c3380f5c973c74e13f7832504749d6ec11c5f491",
+"files": [
+"binder-on-pr.yml",
+"build.yml",
+"check-release.yml",
+"enforce-label.yml",
+"prep-release.yml",
+"publish-release.yml"
+]
+},
+{
+"rank": 428,
+"package": "google-cloud-secret-manager",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 429,
+"package": "ormsgpack",
+"repo": "ormsgpack/ormsgpack",
+"status": "ok",
+"commit": "6c85e888c410fab2adfcf1582bb0e292612245b9",
+"files": [
+"codspeed.yml",
+"lint.yml",
+"release.yml"
+]
+},
+{
+"rank": 430,
+"package": "langgraph-sdk",
+"repo": "langchain-ai/langgraph",
+"status": "same repository as rank 419"
+},
+{
+"rank": 431,
+"package": "pyright",
+"repo": "RobertCraigie/pyright-python",
+"status": "ok",
+"commit": "7deaae6514dcecd552c8f00b7ce1b492d269029b",
+"files": [
+"release.yml",
+"test.yml",
+"watch.yml"
+]
+},
+{
+"rank": 432,
+"package": "torch",
+"repo": "pytorch/pytorch",
+"status": "ok",
+"commit": "b415309d532ee769b10054d72448428d1c88a634",
+"files": [
+"_binary-build-flash-attention-wheel-linux.yml",
+"_binary-build-flash-attention-wheel-windows.yml",
+"_binary-build-linux.yml",
+"_binary-test-linux.yml",
+"_binary-test-macos.yml",
+"_binary-test-rocm-linux.yml",
+"_binary-test-xpu-linux.yml",
+"_binary-upload-flash-attention-wheel.yml",
+"_binary-upload.yml",
+"_build-triton-wheel-linux.yml",
+"_build-triton-wheel-windows.yml",
+"_check-ci.yml",
+"_docs.yml",
+"_dynamo-unittest-python.yml",
+"_get-changed-files.yml",
+"_link_check.yml",
+"_lint.yml",
+"_linux-build.yml",
+"_linux-test-stable-fa3.yml",
+"_linux-test.yml",
+"_mac-build.yml",
+"_mac-test.yml",
+"_rocm-test-no-dind.yml",
+"_rocm-test.yml",
+"_runner-determinator.yml",
+"_s390x-build.yml",
+"_s390x-test.yml",
+"_select-release-runner.yml",
+"_tpu-test.yml",
+"_upload-triton-wheel.yml",
+"_win-build.yml",
+"_win-test.yml",
+"_xpu-test.yml",
+"apply-lint.yml",
+"attention_op_microbenchmark.yml",
+"auto-pr-triage.yml",
+"auto_request_review.yml",
+"b200-cuspy.yml",
+"b200-distributed.yml",
+"b200-symm-mem.yml",
+"better-benchmark-b200.yml",
+"build-almalinux-images.yml",
+"build-manywheel-images-s390x.yml",
+"build-manywheel-images.yml",
+"build-triton-wheel.yml",
+"build-vllm-wheel.yml",
+"check_mergeability_ghstack.yml",
+"cherry-pick-review-scripts-test.yml",
+"cherry-pick-review.yml",
+"cherry-pick.yml",
+"claude-autorevert-advisor.yml",
+"claude-code.yml",
+"close-nonexistent-disable-issues.yml",
+"cpp-faketensor-weekly.yml",
+"create_release.yml",
+"delete_old_branches.yml",
+"distributed-rdma.yml",
+"docker-builds-experimental.yml",
+"docker-builds.yml",
+"docker-cache-rocm.yml",
+"docker-release.yml",
+"docs-build.yml",
+"dtensor.yml",
+"dynamo-unittest.yml",
+"experimental-unstable.yml",
+"generated-linux-aarch64-binary-manywheel-nightly.yml",
+"generated-linux-binary-manywheel-nightly.yml",
+"generated-linux-s390x-binary-manywheel-nightly.yml",
+"generated-macos-arm64-binary-wheel-nightly.yml",
+"generated-windows-arm64-binary-wheel-nightly.yml",
+"generated-windows-binary-wheel-nightly.yml",
+"greenlight-config-check.yml",
+"greenlight-policy-replay.yml",
+"h100-cutlass-backend.yml",
+"h100-distributed.yml",
+"h100-symm-mem.yml",
+"hardened-pr-review-run.yml",
+"hardened-pr-review.yml",
+"inductor-micro-benchmark-x86.yml",
+"inductor-micro-benchmark.yml",
+"inductor-nightly.yml",
+"inductor-pallas.yml",
+"inductor-perf-compare.yml",
+"inductor-perf-test-b200.yml",
+"inductor-perf-test-nightly-aarch64.yml",
+"inductor-perf-test-nightly-h100.yml",
+"inductor-perf-test-nightly-macos.yml",
+"inductor-perf-test-nightly-rocm-mi300.yml",
+"inductor-perf-test-nightly-rocm-mi350.yml",
+"inductor-perf-test-nightly-x86-zen.yml",
+"inductor-perf-test-nightly-x86.yml",
+"inductor-perf-test-nightly-xpu.yml",
+"inductor-perf-test-nightly.yml",
+"inductor-periodic.yml",
+"inductor-rocm-mi200.yml",
+"inductor-rocm-mi300.yml",
+"inductor-rocm-mi350.yml",
+"inductor-unittest.yml",
+"inductor.yml",
+"issue-triage-pi.yml",
+"issue-triage.yml",
+"job-filter.yml",
+"lint-bc.yml",
+"lint.yml",
+"llm_td_retrieval.yml",
+"mac-mps.yml",
+"native-aot.yml",
+"nightly-s3-uploads.yml",
+"nightly.yml",
+"operator_benchmark.yml",
+"operator_microbenchmark.yml",
+"operator_microbenchmark_compare.yml",
+"periodic-rocm-mi200.yml",
+"periodic-rocm-mi300.yml",
+"periodic-rocm-mi350.yml",
+"periodic-strict.yml",
+"periodic.yml",
+"pi-agent-tests.yml",
+"pi-triage-tests.yml",
+"populate-clickhouse-owners.yml",
+"pr-review-scripts-test.yml",
+"pull.yml",
+"quack-vendor-reproducibility.yml",
+"release-runner-groups-refresh.yml",
+"revert.yml",
+"riscv64.yml",
+"rocm-mi200.yml",
+"rocm-mi300.yml",
+"rocm-mi350.yml",
+"rocm-preview.yml",
+"rocm-rx7900.yml",
+"s390.yml",
+"s390x-periodic.yml",
+"scheduled-rocm-mi200.yml",
+"scheduled-rocm-mi300.yml",
+"scorecards.yml",
+"slow-rocm-mi200.yml",
+"slow.yml",
+"stale.yml",
+"target-determination-indexer.yml",
+"target_determination.yml",
+"td-holdout-unstable.yml",
+"test-b200.yml",
+"test-check-binary.yml",
+"test-gb300.yml",
+"test-h100.yml",
+"torchtitan.yml",
+"trunk-rocm-sandbox.yml",
+"trunk-tagging.yml",
+"trunk.yml",
+"trymerge.yml",
+"tryrebase.yml",
+"tsan.yml",
+"unstable-periodic.yml",
+"unstable.yml",
+"update-viablestrict.yml",
+"update_pytorch_labels.yml",
+"upload-docs-preview.yml",
+"upload-test-stats-while-running.yml",
+"upload-test-stats.yml",
+"upload-torch-dynamo-perf-stats.yml",
+"upload_test_stats_intermediate.yml",
+"weekly.yml",
+"win-arm64-build-test.yml",
+"xpu.yml"
+]
+},
+{
+"rank": 433,
+"package": "pendulum",
+"repo": "sdispater/pendulum",
+"status": "ok",
+"commit": "74e7b19cba01de22b8cc44612143243aff4d0813",
+"files": [
+"codspeed.yml",
+"release.yml",
+"tests.yml"
+]
+},
+{
+"rank": 434,
+"package": "backports-zstd",
+"repo": "rogdham/backports.zstd",
+"status": "ok",
+"commit": "183ca603f7e0773a66d2273b0b5496f63292400c",
+"files": [
+"build.yml",
+"check.yml"
+]
+},
+{
+"rank": 435,
+"package": "textual",
+"repo": "Textualize/textual",
+"status": "ok",
+"commit": "f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",
+"files": [
+"black_format.yml",
+"codeql.yml",
+"comment.yml",
+"new_issue.yml",
+"pythonpackage.yml"
+]
+},
+{
+"rank": 436,
+"package": "langgraph-checkpoint",
+"repo": "langchain-ai/langgraph",
+"status": "same repository as rank 419"
+},
+{
+"rank": 437,
+"package": "av",
+"repo": "PyAV-Org/PyAV",
+"status": "ok",
+"commit": "e5141b5513569298fe443e99862c1c9ff503fb1e",
+"files": [
+"lint.yml",
+"smoke.yml",
+"tests.yml"
+]
+},
+{
+"rank": 438,
+"package": "click-plugins",
+"repo": "click-contrib/click-plugins",
+"status": "no workflows",
+"commit": "e410e34cd0a035efa4580104e7c308f4891c7c0d",
+"files": []
+},
+{
+"rank": 439,
+"package": "redshift-connector",
+"repo": "aws/amazon-redshift-python-driver",
+"status": "ok",
+"commit": "4de66a0461b15ff582072f78f81e3cd2d47ab642",
+"files": [
+"python-package.yml"
+]
+},
+{
+"rank": 440,
+"package": "langgraph-prebuilt",
+"repo": "langchain-ai/langgraph",
+"status": "same repository as rank 419"
+},
+{
+"rank": 441,
+"package": "aiohttp-retry",
+"repo": "inyutin/aiohttp_retry",
+"status": "ok",
+"commit": "6f751ad61c07e1a958b04bb4ed690261ffae6f10",
+"files": [
+"codespell.yml",
+"publish-to-pypi.yml",
+"python-package.yml"
+]
+},
+{
+"rank": 442,
+"package": "kombu",
+"repo": "celery/kombu",
+"status": "ok",
+"commit": "93f1a752d7d50ea26e850473edd560479a3fdfb9",
+"files": [
+"codeql-analysis.yml",
+"linter.yml",
+"python-package.yml",
+"semgrep.yml"
+]
+},
+{
+"rank": 443,
+"package": "installer",
+"repo": "pypa/installer",
+"status": "ok",
+"commit": "d8b9c446604811a3e3e3b2eec6d0223f51cd867a",
+"files": [
+"ci.yml",
+"release.yml"
+]
+},
+{
+"rank": 444,
+"package": "pg8000",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 445,
+"package": "pycryptodomex",
+"repo": "Legrandin/pycryptodome",
+"status": "same repository as rank 335"
+},
+{
+"rank": 446,
+"package": "amqp",
+"repo": "celery/py-amqp",
+"status": "ok",
+"commit": "2d2d9e7a938ad7bf55c15a8748d0e66b04849238",
+"files": [
+"ci.yaml",
+"codeql-analysis.yml"
+]
+},
+{
+"rank": 447,
+"package": "billiard",
+"repo": "celery/billiard",
+"status": "ok",
+"commit": "895817a456af1a56c28675dfe4e22b87b991a72a",
+"files": [
+"ci.yaml",
+"codeql-analysis.yml",
+"codespell.yml"
+]
+},
+{
+"rank": 448,
+"package": "datadog",
+"repo": "DataDog/datadogpy",
+"status": "ok",
+"commit": "d4a27042c74016670588320a9e6a188679dc566d",
+"files": [
+"changelog.yaml",
+"codeql-analysis.yml",
+"labeler.yml",
+"release.yaml",
+"stale.yml",
+"test.yml",
+"test_integration.yml"
+]
+},
+{
+"rank": 449,
+"package": "requests-aws4auth",
+"repo": "tedder/requests-aws4auth",
+"status": "ok",
+"commit": "000e832b769e5c0bb15dd8c42891d471b3e1dc29",
+"files": [
+"codeql-analysis.yml",
+"pythonpackage.yml"
+]
+},
+{
+"rank": 450,
+"package": "msrest",
+"repo": "Azure/msrest-for-python",
+"status": "no workflows",
+"commit": "af41991f17445e4cb26d39c247f091ddfd7027b9",
+"files": []
+},
+{
+"rank": 451,
+"package": "boolean-py",
+"repo": "bastikr/boolean.py",
+"status": "ok",
+"commit": "8a443837e68dc027004294fb17fe1857cf783410",
+"files": [
+"pypi-release.yml",
+"test-and-build.yml"
+]
+},
+{
+"rank": 452,
+"package": "dulwich",
+"repo": "dulwich/dulwich",
+"status": "ok",
+"commit": "5e1c4f77c934e23538899d36331453b9f1a0ea2f",
+"files": [
+"auto-merge.yml",
+"docs.yml",
+"python-distributions.yml",
+"pythontest.yml"
+]
+},
+{
+"rank": 453,
+"package": "license-expression",
+"repo": "aboutcode-org/license-expression",
+"status": "ok",
+"commit": "2efada20a05837dd573fa6852fbc0974939f2b14",
+"files": [
+"docs-ci.yml",
+"pypi-release.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 454,
+"package": "celery",
+"repo": "celery/celery",
+"status": "ok",
+"commit": "e24fb61da5c4f12feb76c4480422cbde993db64d",
+"files": [
+"codeql-analysis.yml",
+"docker.yml",
+"integration-tests.yml",
+"linter.yml",
+"python-package.yml",
+"semgrep.yml",
+"smoke-tests-dev.yml",
+"smoke-tests.yml"
+]
+},
+{
+"rank": 455,
+"package": "click-repl",
+"repo": "click-contrib/click-repl",
+"status": "ok",
+"commit": "8cbc0ea4d4d666be85d4371ebbdfdf173bed655a",
+"files": [
+"tests.yml"
+]
+},
+{
+"rank": 456,
+"package": "moto",
+"repo": "getmoto/moto",
+"status": "ok",
+"commit": "62a4706b514fcd1c3428acb5bafd5e75dabe3af2",
+"files": [
+"build.yml",
+"codeql-analysis.yml",
+"data-update_config-managed-rules.yml",
+"data-update_ec2-instance-offerings.yml",
+"data-update_ec2-instance-types.yml",
+"data-update_emr_instance_types.yml",
+"data-update_iam-managed-policies.yml",
+"data-update_ssm-default-amis.yml",
+"data-update_ssm-default-parameters.yml",
+"data-update_ssm-optimized-amis.yml",
+"dependency_test.yml",
+"dockertests.yml",
+"release.yml",
+"release_dev.yml",
+"test_outdated_versions.yml",
+"test_sqs.yml",
+"tests_cdk.yml",
+"tests_cli.yml",
+"tests_decoratormode.yml",
+"tests_proxymode.yml",
+"tests_real_aws.yml",
+"tests_sdk_cpp.yml",
+"tests_sdk_dotnet.yml",
+"tests_sdk_go.yml",
+"tests_sdk_java.yml",
+"tests_sdk_js.yml",
+"tests_sdk_ruby.yml",
+"tests_sdk_sagemaker.yml",
+"tests_servermode.yml",
+"tests_terraform_examples.yml",
+"tests_without_docker.yml"
+]
+},
+{
+"rank": 457,
+"package": "ty",
+"repo": "astral-sh/ty",
+"status": "ok",
+"commit": "aca0f46bb44c8d96bca178c74fb43d4b96f473ac",
+"files": [
+"ai-policy.yml",
+"build-binaries.yml",
+"build-docker.yml",
+"ci.yaml",
+"codex-release-prepare.yml",
+"daily_property_tests.yml",
+"notify-dependents.yml",
+"publish-docs.yml",
+"publish-mirror.yml",
+"publish-pypi.yml",
+"publish-versions.yml",
+"release-prepare.yml",
+"release.yml",
+"sign-release-binaries.yml",
+"sync-ty-security.yml"
+]
+},
+{
+"rank": 458,
+"package": "vine",
+"repo": "celery/vine",
+"status": "ok",
+"commit": "8c8843c5b2f43181cccd70f65ff946146e517882",
+"files": [
+"ci.yml",
+"codeql-analysis.yml"
+]
+},
+{
+"rank": 459,
+"package": "click-didyoumean",
+"repo": "click-contrib/click-didyoumean",
+"status": "ok",
+"commit": "d8a5eb9f826556cda173b00d63056460d555e361",
+"files": [
+"cicd.yml"
+]
+},
+{
+"rank": 460,
+"package": "flask-cors",
+"repo": "corydolphin/flask-cors",
+"status": "ok",
+"commit": "ad4f355791dc251227a48a35419f5f144e44a22f",
+"files": [
+"main.yml",
+"on-release-main.yml",
+"validate-codecov-config.yml"
+]
+},
+{
+"rank": 461,
+"package": "semantic-version",
+"repo": "rbarrois/python-semanticversion",
+"status": "ok",
+"commit": "2cbbee3154d9011cee873ae3a020cd17c669f6df",
+"files": [
+"check.yml",
+"test.yml"
+]
+},
+{
+"rank": 462,
+"package": "django",
+"repo": "django/django",
+"status": "ok",
+"commit": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+"files": [
+"benchmark.yml",
+"check-migrations.yml",
+"check_commit_messages.yml",
+"check_pr_limit.yml",
+"check_pr_quality.yml",
+"coverage_comment.yml",
+"coverage_tests.yml",
+"docs.yml",
+"docs_win.yml",
+"labels.yml",
+"linters.yml",
+"playwright.yml",
+"postgis.yml",
+"python_matrix.yml",
+"schedule_tests.yml",
+"schedules.yml",
+"screenshots.yml",
+"tests.yml"
+]
+},
+{
+"rank": 463,
+"package": "humanize",
+"repo": "python-humanize/humanize",
+"status": "ok",
+"commit": "5455ef847853c62582bcb03092e85b042ab45ad8",
+"files": [
+"benchmark.yml",
+"docs.yml",
+"labels.yml",
+"lint.yml",
+"profile-issue-authors.yml",
+"profile-pr-authors.yml",
+"release-drafter.yml",
+"release.yml",
+"require-pr-label.yml",
+"test.yml"
+]
+},
+{
+"rank": 464,
+"package": "absl-py",
+"repo": "abseil/abseil-py",
+"status": "ok",
+"commit": "9add56d0d103b9fe9115155fe842469da60d9a0d",
+"files": [
+"pypi_upload.yml",
+"test.yml"
+]
+},
+{
+"rank": 465,
+"package": "stripe",
+"repo": "stripe/stripe-python",
+"status": "ok",
+"commit": "70e4822ffb47213121ae535e15d53d097b3f0e46",
+"files": [
+"canary.yml",
+"changelog.yml",
+"ci.yml",
+"rules.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 466,
+"package": "zope-interface",
+"repo": "zopefoundation/zope.interface",
+"status": "ok",
+"commit": "5ba3f4037a5506476bf9d556692fca29e40655b0",
+"files": [
+"pre-commit.yml",
+"tests.yml"
+]
+},
+{
+"rank": 467,
+"package": "pyflakes",
+"repo": "PyCQA/pyflakes",
+"status": "ok",
+"commit": "5324946c5d8602697f5df6d98ad162920b3e5d61",
+"files": [
+"main.yml"
+]
+},
+{
+"rank": 468,
+"package": "types-toml",
+"repo": "python/typeshed",
+"status": "same repository as rank 313"
+},
+{
+"rank": 469,
+"package": "simplejson",
+"repo": "simplejson/simplejson",
+"status": "ok",
+"commit": "ea9a30222f6747e3c9d93bdd50612c4aeb8e11d4",
+"files": [
+"build-and-deploy.yml"
+]
+},
+{
+"rank": 470,
+"package": "phonenumbers",
+"repo": "daviddrysdale/python-phonenumbers",
+"status": "ok",
+"commit": "394ebb08c45a1f9fd8353bf7d3b6968b3d697e61",
+"files": [
+"ci.yml",
+"coverage.yml",
+"typing.yml",
+"upstream.yml"
+]
+},
+{
+"rank": 471,
+"package": "py-serializable",
+"repo": "madpah/serializable",
+"status": "ok",
+"commit": "d42679d35d52bbbb694ad28cc24165b3a646f546",
+"files": [
+"python.yml",
+"release.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 472,
+"package": "dataclasses-json",
+"repo": "lidatong/dataclasses-json",
+"status": "ok",
+"commit": "dc63902eeb5e1c5ce1ea4e078c50e0eb9bc1a541",
+"files": [
+"code-quality.yaml",
+"prepare-release.yaml",
+"pythonpackage.yml"
+]
+},
+{
+"rank": 473,
+"package": "packageurl-python",
+"repo": "package-url/packageurl-python",
+"status": "ok",
+"commit": "c7c7b46346eebcd86ec61d4ee7c6a84c3fe5fcc4",
+"files": [
+"ci.yml",
+"publish-pypi-release.yml"
+]
+},
+{
+"rank": 474,
+"package": "cyclonedx-python-lib",
+"repo": "CycloneDX/cyclonedx-python-lib",
+"status": "ok",
+"commit": "722853297a80233bb35fe0fb0c4c1ca0dde53cd3",
+"files": [
+"python.yml",
+"release.yml",
+"zizmor.yml"
+]
+},
+{
+"rank": 475,
+"package": "prettytable",
+"repo": "prettytable/prettytable",
+"status": "ok",
+"commit": "a2aae1c13d5656de947f4ee9b8c7a8200e532861",
+"files": [
+"labels.yml",
+"lint.yml",
+"release-drafter.yml",
+"release.yml",
+"require-pr-label.yml",
+"test.yml"
+]
+},
+{
+"rank": 476,
+"package": "pkginfo",
+"repo": "tseaver/pkginfo",
+"status": "ok",
+"commit": "7ac9104edf8222dac5b04d2b6f15fc1e96dffd4c",
+"files": [
+"ci.yml",
+"docs.yml",
+"pypi.yml"
+]
+},
+{
+"rank": 477,
+"package": "imageio",
+"repo": "imageio/imageio",
+"status": "ok",
+"commit": "f74f6f016ea6e11fb1ca01a4b6a835dd8d1a99c7",
+"files": [
+"build_docs.yml",
+"cd.yml",
+"ci.yml",
+"cpython_tests.yml",
+"pypy_tests.yml"
+]
+},
+{
+"rank": 478,
+"package": "webcolors",
+"repo": "ubernostrum/webcolors",
+"status": "ok",
+"commit": "0c51232c0afc0b2f68b56850a4b6aaf46cda9d0a",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 479,
+"package": "grpclib",
+"repo": "vmagamedov/grpclib",
+"status": "ok",
+"commit": "0d27158f98aa939493009e6844576d81ec7d8254",
+"files": [
+"release-dry-run.yaml",
+"release.yaml",
+"test.yaml"
+]
+},
+{
+"rank": 480,
+"package": "humanfriendly",
+"repo": null,
+"status": "no GitHub link"
+},
+{
+"rank": 481,
+"package": "boto3-stubs",
+"repo": "youtype/mypy_boto3_builder",
+"status": "ok",
+"commit": "d6226a0121fa2e887ce6a19bbf1341c03d69d280",
+"files": [
+"integration_build.yml",
+"integration_full.yml",
+"on_push.yml",
+"on_push_coverage.yml",
+"on_release.yml",
+"on_release_docs.yml",
+"publish_aiobotocore_full.yml",
+"publish_aiobotocore_stubs.yml",
+"publish_boto3_full.yml",
+"publish_boto3_stubs.yml",
+"publish_types_aioboto3.yml",
+"publish_types_boto3.yml",
+"publish_types_boto3_full.yml",
+"sanity_boto3_stubs.yml",
+"sanity_check.yml",
+"sanity_types_aioboto3.yml",
+"sanity_types_aiobotocore.yml"
+]
+},
+{
+"rank": 482,
+"package": "posthog",
+"repo": "posthog/posthog-python",
+"status": "ok",
+"commit": "e8ad3048a78a1cb4245cbf0028dd3a0623387c15",
+"files": [
+"benchmark-report.yml",
+"benchmarks.yml",
+"call-flags-project-board.yml",
+"ci.yml",
+"codeql.yml",
+"generate-references.yml",
+"lint-pr.yml",
+"posthog-upgrade.yml",
+"release-failure-notification.yml",
+"release.yml",
+"sdk-compliance.yml",
+"stale.yaml"
+]
+},
+{
+"rank": 483,
+"package": "json-repair",
+"repo": "mangiucugna/json_repair",
+"status": "ok",
+"commit": "129ec68770b4ad2e03db7f60af0484f38c691383",
+"files": [
+"mypy.yml",
+"pytest.yml",
+"python-package.yml",
+"python-publish.yml",
+"pythonanywhere-sync.yml",
+"ruff.yml"
+]
+},
+{
+"rank": 484,
+"package": "ijson",
+"repo": "ICRAR/ijson",
+"status": "ok",
+"commit": "5deeba3ee114dd84622b6dd22eca3f319a08e1f4",
+"files": [
+"deploy-to-pypi.yml",
+"fast-built-and-test.yml",
+"memleak-tests.yml"
+]
+},
+{
+"rank": 485,
+"package": "json5",
+"repo": "dpranke/pyjson5",
+"status": "ok",
+"commit": "785b804ef5172afdf30198ae4e42cf0cf26c9e1f",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 486,
+"package": "tree-sitter",
+"repo": "tree-sitter/py-tree-sitter",
+"status": "ok",
+"commit": "3d308931cb856fc0451b7aea984a2c5af7fc2438",
+"files": [
+"ci.yml",
+"docs.yml",
+"pypi.yml"
+]
+},
+{
+"rank": 487,
+"package": "nltk",
+"repo": "nltk/nltk",
+"status": "ok",
+"commit": "d5e7ca736722caade240d3f34044c80524e8294d",
+"files": [
+"cffconvert.yml",
+"ci.yml",
+"labeler.yml",
+"release.yml",
+"retest-pr.yml"
+]
+},
+{
+"rank": 488,
+"package": "pyspark",
+"repo": "apache/spark",
+"status": "ok",
+"commit": "dc38322a637e0afad9d00b2c4c886a07d9168884",
+"files": [
+"benchmark.yml",
+"branch35_scheduler.yml",
+"branch40_scheduler.yml",
+"branch41_scheduler.yml",
+"branch42_scheduler.yml",
+"branch43_scheduler.yml",
+"branch44_scheduler.yml",
+"branch4x_scheduler.yml",
+"build_and_test.yml",
+"build_codegen_jdk.yml",
+"build_coverage.yml",
+"build_infra_images_cache.yml",
+"build_java17.yml",
+"build_java21.yml",
+"build_java25.yml",
+"build_main.yml",
+"build_maven.yml",
+"build_maven_java21.yml",
+"build_maven_java21_arm.yml",
+"build_maven_java21_macos26.yml",
+"build_maven_java25.yml",
+"build_non_ansi.yml",
+"build_python_3.11.yml",
+"build_python_3.12_arm.yml",
+"build_python_3.12_classic_only.yml",
+"build_python_3.12_macos26.yml",
+"build_python_3.12_pandas_3.yml",
+"build_python_3.13.yml",
+"build_python_3.14.yml",
+"build_python_3.14_nogil.yml",
+"build_python_3.15.yml",
+"build_python_3.9.yml",
+"build_python_connect.yml",
+"build_python_connect40.yml",
+"build_python_minimum.yml",
+"build_python_pypy3.10.yml",
+"build_rockdb_as_ui_backend.yml",
+"build_scala213.yml",
+"build_uds.yml",
+"labeler.yml",
+"maven_test.yml",
+"pages.yml",
+"publish_snapshot.yml",
+"python_hosted_runner_test.yml",
+"release.yml",
+"stale.yml",
+"test_report.yml",
+"update_build_status.yml"
+]
+},
+{
+"rank": 489,
+"package": "future",
+"repo": "PythonCharmers/python-future",
+"status": "ok",
+"commit": "2d56f83adab5a0957cfc5abbe62db1e2d1912b61",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 490,
+"package": "filetype",
+"repo": "h2non/filetype.py",
+"status": "ok",
+"commit": "3eae5cedad2dc65076a501a9374abafb1d700602",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 491,
+"package": "colorlog",
+"repo": "borntyping/python-colorlog",
+"status": "ok",
+"commit": "868b53d31d3a0d7bfd1d96585dfba4627009073f",
+"files": [
+"ci.yml"
+]
+},
+{
+"rank": 492,
+"package": "google-cloud-resource-manager",
+"repo": "googleapis/google-cloud-python",
+"status": "same repository as rank 72"
+},
+{
+"rank": 493,
+"package": "types-certifi",
+"repo": "python/typeshed",
+"status": "same repository as rank 313"
+},
+{
+"rank": 494,
+"package": "pytest-rerunfailures",
+"repo": "pytest-dev/pytest-rerunfailures",
+"status": "ok",
+"commit": "d2a8f4c21bc546698f4a23b8b1e90a61d39b996e",
+"files": [
+"changelog-checker.yaml",
+"docs.yml",
+"lint.yml",
+"test.yml"
+]
+},
+{
+"rank": 495,
+"package": "modal",
+"repo": "modal-labs/modal-client",
+"status": "ok",
+"commit": "b955eb13b5d030c1e77b9300f1f9a9e31b8a190f",
+"files": [
+"publish-tags.yml",
+"sast-codeql.yml"
+]
+},
+{
+"rank": 496,
+"package": "olefile",
+"repo": "decalage2/olefile",
+"status": "ok",
+"commit": "c35fb4277770ce437035cc6f1133a01f0c2a7d8a",
+"files": [
+"test.yml"
+]
+},
+{
+"rank": 497,
+"package": "portalocker",
+"repo": "wolph/portalocker",
+"status": "ok",
+"commit": "463a02b85472bc20985ebab69b8b4592d44c6f11",
+"files": [
+"autofix.yml",
+"ci.yml",
+"codeql.yml",
+"publish.yml",
+"sign.yml",
+"stale.yml"
+]
+},
+{
+"rank": 498,
+"package": "langchain-openai",
+"repo": "langchain-ai/langchain",
+"status": "same repository as rank 214"
+},
+{
+"rank": 499,
+"package": "orderly-set",
+"repo": "seperman/orderly-set",
+"status": "ok",
+"commit": "897f0f289b49b0a4a0ed9ad2b47ff71bbdd6a2e4",
+"files": [
+"main.yaml"
+]
+},
+{
+"rank": 500,
+"package": "fastapi-cli",
+"repo": "fastapi/fastapi-cli",
+"status": "ok",
+"commit": "fb6f8d71cb238c74c8bdc8d85b81da36ab8c75bf",
+"files": [
+"bump-pre-commit-hooks.yml",
+"coverage-status.yml",
+"create-draft-release.yml",
+"detect-conflicts.yml",
+"guard-dependencies.yml",
+"issue-manager.yml",
+"pre-commit.yml",
+"prepare-release.yml",
+"publish.yml",
+"test-redistribute.yml",
+"test.yml",
+"zizmor.yml"
+]
+}
+]
+}

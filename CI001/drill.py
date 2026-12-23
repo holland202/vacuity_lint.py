@@ -149,9 +149,10 @@ def main():
                     said = row["script"]
                     if a.believe:
                         tree = v.Shell(source).script()
-                        target = [n for n, _ in v.inside(tree) if n.kind == "simple" and n.words and n.at == row["at"]][0]
+                        pairs = dict(v.inside(tree))
+                        target = [n for n in pairs if n.kind == "simple" and n.words and n.at == row["at"]][0]
                         wrong = (flags[0], a.believe == "pipefail")
-                        said = v.follow(source, tree, target, (), wrong, ("pipefail",) if a.believe == "pipefail" else ())
+                        said = v.follow(source, tree, target, v.left_behind(target, pairs), wrong, ("pipefail",) if a.believe == "pipefail" else ())
                     where = f"{os.path.relpath(path, a.folder)}:{row['line']}"
                     jobs.setdefault((source, row["at"], flags), []).append((where, row["command"], said))
     with tempfile.TemporaryDirectory() as folder:

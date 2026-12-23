@@ -1,0 +1,19 @@
+{
+ "checks": 2465,
+ "different scripts drilled": 2158,
+ "files not read": 1,
+ "table": {
+  "scanner depends / bash never green with the check reached": 20,
+  "scanner depends / bash noticed": 12,
+  "scanner depends / bash unnoticed": 2,
+  "scanner never / bash never green with the check reached": 3,
+  "scanner noticed / bash never green with the check reached": 68,
+  "scanner noticed / bash noticed": 2335,
+  "scanner noticed / bash unnoticed": 4,
+  "scanner unnoticed / bash never green with the check reached": 4,
+  "scanner unnoticed / bash unnoticed": 17
+ },
+ "contradictions (P2)": 0,
+ "quiet when the others succeed": 25,
+ "of those, the scanner says unnoticed (P3)": 17
+}

@@ -986,7 +986,7 @@ def check_name(words):
                 value = after[0] is not None and after[0].startswith("-") and "=" not in after[0]
             after = after[1:]
         return None
-    if LOOKING & set(args) and not (first == "clang-format" or first in RUNNERS):
+    if (LOOKING & set(args) or any(a and a.startswith("--list") for a in args)) and not (first == "clang-format" or first in RUNNERS):
         return None
     known = [a for a in args if a is not None and not a.startswith("-")]
     if first in PLAIN:
@@ -1071,7 +1071,7 @@ class Walk:
         self.made, self.known, self.reached = [], {}, False
 
     def green(self, failing):
-        self.failing, self.count, self.background, self.captured, self.depth = failing, {}, False, None, 0
+        self.failing, self.count, self.background, self.captured, self.depth, self.reading = failing, {}, False, None, 0, False
         env = Env(self.flags[0] or "e" in self.always, self.flags[1] or "pipefail" in self.always)
         try:
             status = self.do_list(self.script, env, False)
@@ -1105,7 +1105,7 @@ class Walk:
     def unknown(self, node, linked=False, raw="", env=None):
         """The same unknown in both runs only if everything it is made from is the same in both."""
         self.count[node.at] = self.count.get(node.at, 0) + 1
-        return Maybe((node.at, self.count[node.at], self.stamps(raw, env)), linked)
+        return Maybe((node.at, self.count[node.at], self.stamps(raw, env)), linked or self.reading)
 
     def stamps(self, raw, env):
         if env is None or not raw:
@@ -1223,12 +1223,13 @@ class Walk:
             stops = only.kind in ("simple", "subshell", "cond", "arith")  # bash: other compound commands do not trigger -e by themselves,
             env.pipes = [status] if stops else env.pipes                    # and leave PIPESTATUS as their last inner command set it
         else:
-            ends = []
+            ends, before = [], self.reading
             for command in node.commands:
                 one = Node("list", command.at, items=[(Node("and_or", command.at, parts=[(None, Node(
                     "pipeline", command.at, negated=False, commands=[command]))]), False)])
                 ends.append(self.shell(one, env.copy(), quiet))
-            env.pipes = ends
+                self.reading |= self.holds(command)  # what comes next in the pipe reads what the check wrote, and may fail because of it
+            env.pipes, self.reading = ends, before
             status, stops = Every(env.pipes) if env.pipefail else env.pipes[-1], True
         if node.negated:
             return Opposite(status) if not isinstance(status, int) else int(status == 0)
@@ -1510,12 +1511,12 @@ DECLARED = re.compile(
     r"allow(?:ed|s)?[ -]*(?:to[ -]*)?fail|allow[ -]*errors?|non[ -]?(?:blocking|fatal|gating|voting)|not (?:block|fatal|gat)|advisory|informational|info[ -]only|"
     r"optional|best[ -]effort|ignor\w* (?:\w+ ){0,3}(?:fail|error|exit|result|return)|(?:do not|don'?t|does not|doesn'?t|never|not|won'?t|without) (?:\w+ )?"
     r"(?:fail|block|break|abort|error)|soft[ -]?fail|experimental|continu\w* (?:on|even|anyway|despite)|expected (?:to )?fail|(?:may|might|can|could|will) fail|"
-    r"warn\w* only|only warn|report[ -]only|for now|known (?:fail|issue|error|bug)|tolerat|flaky|suppress", re.I)
+    r"warn\w* only|only warn|report[ -]only|for now|known (?:fail|issue|error|bug)|tolerat|flaky|suppress|\bfixme\b|\btodo\b", re.I)
 REPORTER = re.compile(r"junit|test-report|test-result|test-summary|unit-test|reviewdog|sarif", re.I)
 SAVED = re.compile(r"\.(?:xml|json|txt|log|html|sarif|out|csv|md|tap|lcov)$", re.I)
 LOOSE = re.compile(r"(?<![\w.-])(?:pytest|tox|nox|mypy|ruff|flake8|pylint|eslint|unittest|cargo test|go test|npm test|make test|make check)(?![\w-])")
 WHY = {
-    "pipe": ("the pipe hides it: without pipefail only the last command counts", "add `shell: bash` to the step, or `set -o pipefail` above the command"),
+    "pipe": ("a pipe reports only its last command, unless pipefail is on", "add `shell: bash` to the step, or `set -o pipefail` above the command"),
     "no -e": ("this step's shell runs without -e, so only the last command counts", "give the shell its e, as in `bash -el {0}`"),
     "set +e": ("after `set +e` only the last command counts", "keep the exit code and use it, or drop the `set +e`"),
     "message": ("what follows `||` only reacts, and then the step passes", "end that part with `exit 1`"),
@@ -1671,7 +1672,9 @@ def judge(job_id, job, number, steps, flags, lines, whole):
         if not name:
             continue
         line = first + source.count("\n", 0, target.at) if run.literal else first
-        row = dict(line=line, command=" ".join(run[target.at:target.end].split())[:160], check=name, at=target.at)
+        stop = run.find("\n", target.end)
+        whole_line = run[run.rfind("\n", 0, target.at) + 1:stop if stop >= 0 else len(run)]
+        row = dict(line=line, command=" ".join(whole_line.split())[:160], check=name, at=target.at)
         traces, args = left_behind(target, parents), words[1:]
         tool, hint = base(name.split()[0]), None
         try:
@@ -1828,6 +1831,9 @@ CASES = [  # (script, more keys for the step, verdict, cause)
     ("run() { pytest || return 1; }\nrun || BAD=1\n[ -z \"$BAD\" ]", "", "noticed", None), ("echo 'pytest || true'", "", "", None),
     ("bad=()\nfor f in *.py; do if ! mypy $f; then bad+=($f); fi; done\nif [ ${#bad[@]} -gt 0 ]; then exit 1; fi", "", "noticed", None),
     ("n=0\nmypy a || n=$((n+1))\n[ $n -eq 0 ]", "", "noticed", None), ("mypy a || true  # we look at these by hand", "", "declared", None),
+    ("mypy . | mypy-baseline filter", "", "unsure", None), ("mypy . | sort", "", "unnoticed", "pipe"), ("black --check . || echo FIXME", "", "declared", None),
+    ("X=$(nox --list-sessions --json | cat)\necho $X", "", "", None),
+    ("if make lint_tests > /dev/null 2>&1; then make lint_tests; else echo 'not found, skipping'; fi", "", "both", "if"),
     ("pytest --version || true", "", "", None), ("make test | tee x", "", "unnoticed", "pipe"), ("time pytest | cat", "", "unnoticed", "pipe"),
 ]
 PIPE = "    - {id: t, run: 'pytest | tee log.txt'}\n"
@@ -1873,6 +1879,8 @@ def selftest():
             step = f"    - run: |\n{block}" + (f"      {extra}\n" if extra else "")
             exits, report = code(f"on: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n{step}")
             got = {(r["verdict"], r.get("cause")) for r in report["checks"]}
+            if verdict == "both":  # the same check stands there twice: the first one only asks, and its failure is what goes unnoticed
+                got, verdict = got - {("noticed", None)}, "unnoticed"
             tell(f"{verdict or 'no check':9} {cause or '':10} {script!r} {extra}", got == ({(verdict, cause)} if verdict else set()) and
                  exits == int(verdict == "unnoticed"), (got, exits))
         for what, job, verdicts, other in FLOWS:

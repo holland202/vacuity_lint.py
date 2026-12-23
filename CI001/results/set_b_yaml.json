@@ -1,0 +1,10 @@
+{
+ "files": 1932,
+ "same": 1931,
+ "both_refuse": 1,
+ "only_mine_refuses": 0,
+ "differ": 0,
+ "accepted_share": 0.9995,
+ "why_refused": {},
+ "differing_files": []
+}

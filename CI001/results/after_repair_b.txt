@@ -1,0 +1,6 @@
+== scan2_b.json: 1931 files, 2465 checks in 251 repositories
+noticed     2361 checks in  249 repositories (99.2%)
+unnoticed      0 checks in    0 repositories (0.0%)
+declared      45 checks in   23 repositories (9.2%)
+unsure        59 checks in   27 repositories (10.8%)
+causes, undeclared: {}
