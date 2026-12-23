@@ -68,6 +68,24 @@ Or in GitHub Actions:
     paths: .
 ```
 
+## New: would your CI notice?
+
+A check can be perfect and still protect nothing, because the workflow line that runs it throws the result away. `vacuity-ci` reads your GitHub Actions
+files and finds those lines. It comes with the same install and never runs what it reads.
+
+```text
+$ vacuity-ci path/to/project
+
+.github/workflows/test.yml:14
+    pytest -q | tee test.log
+    If pytest fails here, the step still passes: a pipe reports only its last command, unless pipefail is on.
+    Fix: add `shell: bash` to the step, or `set -o pipefail` above the command.
+```
+
+It keeps apart what the author said out loud (`|| true`, `continue-on-error`) and what nobody said. Tested against real bash on real workflows: in the 500
+most downloaded Python packages it found three projects with a check whose failure would go unnoticed, and half of its first findings were false alarms.
+Both stories, and a table of checkers that exit 0 even when they find something, are in [CI001/RESULTS.md](CI001/RESULTS.md).
+
 ## What it is, and what it is not
 
 - **It looks at files that are run as checks:** scripts, gates, self-tests, CI helpers. For a pytest or unittest suite,

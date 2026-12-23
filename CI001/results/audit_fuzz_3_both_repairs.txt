@@ -1,0 +1,104 @@
+the same scripts, both repairs
+{'same': 2104, 'never green in bash': 1111, 'cannot tell': 709, 'scanner depends, bash unnoticed': 57, 'scanner noticed, bash unnoticed': 19}
+---- scanner depends, bash unnoticed   flags (False, False)
+x=0; n=0; s=; a=()
+pytest | u1
+---- scanner depends, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | u1
+[ $n -eq 0 ]
+---- scanner depends, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | {
+u1
+}
+[ -z "$s" ]
+---- scanner noticed, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | u1 && [ -z "$s" ]
+exit | (
+[ $? -ne 0 ]
+)
+---- scanner noticed, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+if u1; then
+pytest
+if a+=(1); then
+u2
+u3 | true
+fi
+fi
+[ ${#a[@]} -eq 0 ]
+---- scanner noticed, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+trap ':' ERR
+if [ ${#a[@]} -gt 0 ]; then
+pytest
+! (
+exit $n | (( n == 0 )) && [ -z "$s" ]
+x=$?
+)
+fi
+[ ${#a[@]} -eq 0 ]
+fuzz exit 0
+
+fresh scripts: python3 CI001/fuzz.py 4000 950000, both repairs
+{'never green in bash': 1088, 'same': 2139, 'cannot tell': 695, 'scanner noticed, bash unnoticed': 15, 'scanner depends, bash unnoticed': 63}
+---- scanner noticed, bash unnoticed   flags (True, True)
+x=0; n=0; s=; a=()
+if ! [ ${#a[@]} -eq 0 ]; then
+pytest
+else
+(
+exit $x
+u1
+)
+fi
+set -o pipefail
+! u2 | {
+x=${PIPESTATUS[0]}
+u3
+}
+---- scanner noticed, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+if pytest; then
+if ! u1; then
+exit 0 || x=${PIPESTATUS[0]}
+[ -n "$x" ] | test $x -eq 0
+fi
+exit 1
+else
+true
+fi
+[ ${#a[@]} -eq 0 ]
+[ -z "$s" ]
+---- scanner noticed, bash unnoticed   flags (True, True)
+x=0; n=0; s=; a=()
+[ -z "$s" ] || set -e
+until [ ${#a[@]} -eq 0 ]; do
+[[ -n $s && $n -gt 0 ]]
+if u1; then
+set -o pipefail
+pytest | u2
+fi
+break
+done
+if [ ${#a[@]} -gt 0 ]; then
+exit 1
+fi
+---- scanner depends, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | u1
+---- scanner depends, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+(
+pytest | u1
+)
+u2
+x=1
+set +e
+---- scanner depends, bash unnoticed   flags (True, False)
+x=0; n=0; s=; a=()
+pytest | u1 || a+=(1)
+[ ${#a[@]} -eq 0 ]
+fuzz exit 0

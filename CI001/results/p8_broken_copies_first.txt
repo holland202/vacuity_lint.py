@@ -1,0 +1,26 @@
+First run, 2026-12-23. P8 is REFUTED by it: three broken copies survived. Kept as it came out. The fourteenth broke a line that changes nothing;
+the last two showed real gaps in the self-test.
+
+unchanged copy                                       self-test failures 0    disagreements with bash 18
+pipefail is ignored                                  self-test failures 7    disagreements with bash 33    caught
+pipefail is always on                                self-test failures 4    disagreements with bash 51    caught
+-e never stops the script                            self-test failures 5    disagreements with bash 144   caught
+-e also stops inside if and ||                       self-test failures 11   disagreements with bash 177   caught
+|| runs when the left side succeeds                  self-test failures 11   disagreements with bash 114   caught
+GitHub's default shell has pipefail                  self-test failures 4    disagreements with bash 18    caught
+bash -l {0} is taken to have -e                      self-test failures 1    disagreements with bash 18    caught
+$? is always 0                                       self-test failures 1    disagreements with bash 25    caught
+PIPESTATUS is always 0                               self-test failures 1    disagreements with bash 17    caught
+an unknown value counts as the same in both runs     self-test failures 1    disagreements with bash 18    caught
+exit in a subshell ends the step                     self-test failures 5    disagreements with bash 48    caught
+set +e is not seen                                   self-test failures 2    disagreements with bash 25    caught
+a negated command keeps its status                   self-test failures 1    disagreements with bash 55    caught
+a comment after || true hides it                     self-test failures 0    disagreements with bash 18    SURVIVED
+a finding exits 0                                    self-test failures 14   disagreements with bash 18    caught
+a file it could not read exits 0                     self-test failures 1    disagreements with bash 18    caught
+the quiet tools are forgotten                        self-test failures 1    disagreements with bash 18    caught
+continue-on-error is not seen                        self-test failures 1    disagreements with bash 18    caught
+a Windows step is judged as if it were bash          self-test failures 0    disagreements with bash 18    SURVIVED
+a later step that reads the log is not seen          self-test failures 0    disagreements with bash 18    SURVIVED
+
+17 of 20 broken copies caught; unchanged copy left alone

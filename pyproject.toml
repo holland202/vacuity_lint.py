@@ -24,6 +24,7 @@ classifiers = [
 
 [project.scripts]
 vacuity-lint = "vacuity_lint:main"
+vacuity-ci = "vacuity_ci:main"
 
 [project.urls]
 Homepage = "https://github.com/holland202/vacuity_lint.py"
@@ -31,4 +32,4 @@ Source = "https://github.com/holland202/vacuity_lint.py"
 Issues = "https://github.com/holland202/vacuity_lint.py/issues"
 
 [tool.setuptools]
-py-modules = ["vacuity_lint"]
+py-modules = ["vacuity_lint", "vacuity_ci"]

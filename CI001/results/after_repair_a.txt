@@ -1,0 +1,10 @@
+== scan2_a.json: 2416 files, 3226 checks in 368 repositories
+noticed     3131 checks in  366 repositories (99.5%)
+unnoticed      4 checks in    3 repositories (0.8%)
+declared      32 checks in   21 repositories (5.7%)
+unsure        59 checks in   26 repositories (7.1%)
+causes, undeclared: {'no -e': 1, 'if': 1, 'tool': 2}
+  no -e     fsspec/filesystem_spec/main.yaml:174  pytest -v -W ignore::pytest.PytestRemovedIn10Warning --ignore=${{ matrix.FRIEND }}/tests/perf ${{ matrix.FRIEN
+  if        langchain-ai/langgraph/_lint.yml:74  if make lint_tests > /dev/null 2>&1; then
+  tool      mongodb/mongo-python-driver/test-python.yml:64  cppcheck --force bson
+  tool      mongodb/mongo-python-driver/test-python.yml:65  cppcheck pymongo

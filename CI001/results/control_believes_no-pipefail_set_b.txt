@@ -1,0 +1,21 @@
+{
+ "checks": 2465,
+ "different scripts drilled": 2158,
+ "files not read": 1,
+ "table": {
+  "scanner depends / bash never green with the check reached": 21,
+  "scanner depends / bash noticed": 14,
+  "scanner depends / bash unnoticed": 2,
+  "scanner never / bash never green with the check reached": 3,
+  "scanner noticed / bash never green with the check reached": 67,
+  "scanner noticed / bash noticed": 2332,
+  "scanner noticed / bash unnoticed": 1,
+  "scanner unnoticed / bash never green with the check reached": 4,
+  "scanner unnoticed / bash noticed": 1,
+  "scanner unnoticed / bash unnoticed": 20
+ },
+ "contradictions (P2)": 1,
+ "quiet when the others succeed": 25,
+ "of those, the scanner says unnoticed (P3)": 20
+}
+CONTRADICTION RustedBytes__rsloop/vibeio-native.yml:82 cargo clippy --manifest-path tools/vibeio-check/Cargo.toml --all-targets --all-features --locked -- -D warnings 2>&1

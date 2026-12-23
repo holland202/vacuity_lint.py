@@ -1,0 +1,31 @@
+command                                                        expected  exit  found it  verdict
+cppcheck bad.c                                                 0         0     yes       as registered
+cppcheck --error-exitcode=1 bad.c                              not 0     1     yes       as registered
+clang-format --dry-run ugly.c                                  0         0     yes       as registered
+clang-format --dry-run --Werror ugly.c                         not 0     1     yes       as registered
+black --diff ugly.py                                           0         0     yes       as registered
+black --check ugly.py                                          not 0     1     yes       as registered
+isort --diff ugly.py                                           0         0     yes       as registered
+isort --check-only ugly.py                                     not 0     1     yes       as registered
+autopep8 --diff ugly.py                                        0         0     yes       as registered
+autopep8 --diff --exit-code ugly.py                            not 0     2     yes       as registered
+semgrep scan --config rule.yml secret.py                       0         0     yes       as registered
+semgrep scan --error --config rule.yml secret.py               not 0     1     yes       as registered
+zizmor --offline --format sarif .github/workflows/bad.yml      0         0     yes       as registered
+zizmor --offline .github/workflows/bad.yml                     not 0     14    yes       as registered
+trivy config --skip-check-update image                         0         0     yes       as registered
+trivy config --skip-check-update --exit-code 1 image           not 0     1     yes       as registered
+find . -name '*.sh' -exec shellcheck {} \;                     0         0     yes       as registered
+find . -name '*.sh' -exec shellcheck {} +                      not 0     1     yes       as registered
+
+cppcheck: Cppcheck 2.22.0 from cppcheck-wheel 1.5.3
+clang-format: clang-format version 23.1.8
+black: black, 26.12.0 (compiled: yes)
+isort: VERSION 9.0.2 (compiled yes)
+autopep8: autopep8 2.3.2 (pycodestyle: 2.15.0)
+semgrep: 1.190.0
+zizmor: zizmor 1.33.1
+trivy: Version: 0.77.0
+shellcheck: version: 0.12.0
+
+0 rows differ

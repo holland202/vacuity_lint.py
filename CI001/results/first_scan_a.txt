@@ -1,0 +1,18 @@
+== scan_a.json: 2416 files, 3230 checks in 368 repositories
+noticed     3131 checks in  366 repositories (99.5%)
+unnoticed     12 checks in   10 repositories (2.7%)
+declared      30 checks in   20 repositories (5.4%)
+unsure        57 checks in   24 repositories (6.5%)
+causes, undeclared: {'capture': 4, 'no -e': 1, 'message': 2, 'if': 1, 'pipe': 2, 'tool': 2}
+  capture   crate-py/rpds/CI.yml:37  uvx nox --list-sessions --json
+  no -e     fsspec/filesystem_spec/main.yaml:174  pytest -v -W ignore::pytest.PytestRemovedIn10Warning --ignore=${{ matrix.FRIEND }}/tests/perf ${{ matrix.FRIEN
+  message   httplib2/httplib2/style.yaml:27  isort --check python3/ tests/
+  message   httplib2/httplib2/style.yaml:29  black --check --diff python3/ tests/
+  if        langchain-ai/langgraph/_lint.yml:74  make lint_tests > /dev/null 2>&1
+  pipe      matplotlib/cycler/reviewdog.yml:77  mypy cycler test_cycler.py
+  tool      mongodb/mongo-python-driver/test-python.yml:64  cppcheck --force bson
+  tool      mongodb/mongo-python-driver/test-python.yml:65  cppcheck pymongo
+  pipe      posthog/posthog-python/ci.yml:63  mypy --no-site-packages --config-file mypy.ini .
+  capture   python-jsonschema/jsonschema/ci.yml:38  uvx nox --list-sessions --json
+  capture   python-jsonschema/jsonschema-specifications/ci.yml:38  uvx nox --list-sessions --json
+  capture   python-jsonschema/referencing/ci.yml:38  uvx nox --list-sessions --json

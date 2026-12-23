@@ -54,6 +54,17 @@ class FrontDoor(unittest.TestCase):
         script = re.search(r"\$GITHUB_ACTION_PATH/(\S+?)\"", read("action.yml")).group(1)
         self.assertTrue(os.path.isfile(os.path.join(ROOT, script)))
 
+    def test_the_ci_example_is_real(self):
+        flow = "on: push\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps:\n" + "\n" * 8 + "    - run: pytest -q | tee test.log\n"
+        with tempfile.TemporaryDirectory() as folder:
+            os.makedirs(os.path.join(folder, ".github", "workflows"))
+            with open(os.path.join(folder, ".github", "workflows", "test.yml"), "w", encoding="utf-8") as handle:
+                handle.write(flow)
+            done = subprocess.run([sys.executable, os.path.join(ROOT, "vacuity_ci.py"), "."], cwd=folder, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 1)
+        shown = read("README.md").split("$ vacuity-ci path/to/project\n\n")[1].split("\n```")[0]
+        self.assertIn(shown, done.stdout.replace("./.github", ".github").replace("\\", "/"))
+
     def test_both_ways_in_are_pinned_to_one_commit(self):
         pins = re.findall(r"(?:rev: |vacuity_lint\.py@)(\S+)", read("README.md"))
         self.assertEqual(len(pins), 2)
