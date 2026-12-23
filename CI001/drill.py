@@ -5,7 +5,7 @@
 FOLDER holds workflow files (sample.py makes one). Every step with a known check runs in a cage: its own namespaces, no network, a root folder with
 nothing in it but bash, an ordinary user without rights, limits on time and size. Every external command is a stand-in. The check returns 0 and then 3.
 Round 0: the others all succeed. Rounds 1 to 8: each fails with chance 1 in 3, decided by its text and the round, the same in both runs.
-Linux only, because of the namespaces. `--believe` gives the scanner a wrong idea of pipefail: bash must then contradict it.
+Exit 1 if bash contradicts the scanner. Linux only, because of the namespaces. `--believe` gives the scanner a wrong idea of pipefail: bash must then contradict it.
 """
 import argparse
 import concurrent.futures as pool
@@ -15,6 +15,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROUNDS = 9
@@ -185,7 +186,8 @@ def main():
     print(json.dumps(summary, indent=1))
     for row in against[:10]:
         print("CONTRADICTION", row["where"], row["command"][:120])
+    return int(bool(against))  # until vacuity_lint flagged this very file, a contradiction was printed and the script still exited 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -17,6 +17,9 @@ always turn the step red. Three projects have a line where it would not, and not
 5. **One control failed on set A.** A scanner that ignores pipefail should have been contradicted by bash, and on set A it was not (see Controls). So on
    real files the "0 contradictions" says little about pipes. That part rests on the random scripts.
 
+6. **The drill itself could not fail.** It printed contradictions and always exited 0. `vacuity_lint` flagged it in this repository's own CI, which is how I
+   found out. It now exits 1. No verdict changes, because the counts were read from its output and not from its exit code.
+
 ## The predictions
 
 | | Prediction | Outcome |
