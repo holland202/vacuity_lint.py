@@ -24,6 +24,11 @@ always turn the step red. Three projects have a line where it would not, and not
    random scripts had no traps in them, so they could not show it. With traps added they showed a second one, which has nothing to do with traps and refutes
    P11. Both are repaired, and no line reported here changes ([below](#after-chatgpts-audit)).
 
+8. **Added the same day, UNFINISHED: the scanner was wrong about most ways to remember a failure.** ChatGPT found the next case, `printf -v`. Instead of
+   repairing one more case, Amendment 3 registered a wider test: 4,546 small scripts, each also run in bash. The scanner at `161e0c9` wrongly said "would
+   NOT show" for 1,004 of them. The repair in this branch did so for none, but P17 and P18 are **NOT RUN**. Until they are, read "would NOT show" as a
+   hint, not as a finding.
+
 ## The predictions
 
 | | Prediction | Outcome |
@@ -42,6 +47,11 @@ always turn the step red. Three projects have a line where it would not, and not
 | P11 | random scripts with traps expose the old trap rule, and the new one has no unsafe case left | **Refuted.** Old rule: 6 in 4,000. New rule: 1, from another cause |
 | P12 | the new rule changes at most 15 verdicts, all to "cannot tell", none of them reported here | **Held.** 3 of 5,691 |
 | P13 | both new broken copies are caught, and the 24 old ones still are | **Held** |
+| P14 | the scanner at `161e0c9` is wrong on at least 100 scripts of the wider test | **Held.** 1,004 of 4,546 ([raw](results/memory_1_before.txt)) |
+| P15 | the repaired one on none, and at least 80% of the controls are still called "would NOT show" | **Held.** 0, and 1,056 of 1,152 ([raw](results/memory_2_after.txt)) |
+| P16 | at most 40 of 5,691 verdicts change, and none for the three projects | **Held.** 0 change ([raw](results/memory_3_rescan.txt)) |
+| P17 | each part of the repair, taken out again, is caught | **NOT RUN** |
+| P18 | no unsafe case in 4,000 fresh random scripts | **NOT RUN** |
 
 The seven misses of P3 are cases where another command reads the check's output or tries again, so the step may still fail. There the scanner says
 "cannot tell", and I think that is right: the drill's stand-ins are too simple to show it.

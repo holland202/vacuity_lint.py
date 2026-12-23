@@ -468,7 +468,8 @@ class Shell:
 
     def newline(self):
         self.i += 1
-        for word, tabs in self.waiting:
+        for word, tabs, body in self.waiting:
+            start = self.i
             while True:
                 if self.i >= self.end:
                     self.fail("unfinished here-document")
@@ -477,6 +478,8 @@ class Shell:
                 line = self.s[self.i:stop]
                 self.i = min(stop + 1, self.end)
                 if (line.lstrip("\t") if tabs else line) == word:
+                    if body:
+                        body.raw = self.s[start:self.i]  # its variables count as read by the command
                     break
         self.waiting = []
 
@@ -710,13 +713,17 @@ class Shell:
             sign = REDIRECT.match(self.s, self.i, self.end)
             if not sign:
                 return found
+            if sign.group().startswith("{"):
+                self.fail("a file number kept in a variable")
             self.i = sign.end()
             self.blank()
             word = self.word()
             if word is None:
                 self.fail("redirection")
             if sign.group(1) in ("<<", "<<-"):
-                self.waiting.append((word.literal() or word.raw, sign.group(1) == "<<-"))
+                body = Word([], word.at, word.end, "")
+                self.waiting.append((word.literal() or word.raw, sign.group(1) == "<<-", None if re.search(r"['\"\\]", word.raw) else body))
+                found.append(("<<", body))
             else:
                 found.append((sign.group(1), word))
 
@@ -1023,6 +1030,13 @@ def check_name(words):
 FAILED = "\0failed"  # the exit code of something that failed: some number, but not 0
 SAFE = set("echo printf cat tee touch mkdir sleep pwd date ls cp mv rm head tail sort uniq tr cut sed wc column ts nl fold".split())
 SETTERS = {"export", "local", "declare", "typeset", "readonly"}
+SURE = {"echo", "printf", "date", "pwd", "sleep"}  # of these, the ones that succeed whatever was changed before
+WRITES = {"tee", "touch", "mkdir", "cp", "mv", "rm"}  # and the ones that change files; sed and sort do with an option
+LOOKS = set("""grep egrep fgrep zgrep diff cmp comm which type jq stat du df file basename dirname seq expr uname whoami id hostname printenv tree nproc free ps pgrep
+less more od xxd strings paste join rev tac md5sum sha1sum sha256sum readlink realpath getconf locale tty groups command""".split())  # change nothing by themselves
+SEEN_BY_ALL = {"PATH", "HOME", "IFS", "CDPATH", "TMPDIR", "LANG", "LC_ALL", "BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS", "POSIXLY_CORRECT", "GLOBIGNORE", "TZ"}
+MOVING = {"RANDOM", "SRANDOM", "SECONDS", "EPOCHSECONDS", "EPOCHREALTIME", "_"}  # never the same twice
+SETS = re.compile(r"\+\+|--|<<=|>>=|(?<![=!<>])=(?!=)")  # arithmetic that changes a variable
 PRINTS = set("echo printf cat date pwd ls head tail sleep true :".split())  # all that a handler on ERR, DEBUG or RETURN may do to be passed over
 TIDIES = PRINTS | set("rm rmdir mv cp mkdir touch cd pushd popd kill pkill killall docker docker-compose podman".split())  # and one on EXIT
 
@@ -1074,6 +1088,9 @@ class Walk:
 
     def green(self, failing):
         self.failing, self.count, self.background, self.captured, self.depth, self.reading, self.sheltered = failing, {}, False, None, 0, False, 0
+        self.world, self.fed, self.exported, self.files = 0, 0, set(SEEN_BY_ALL), set()
+        if not failing:
+            self.then = {}  # what the world was like at each command while the check passed
         env = Env(self.flags[0] or "e" in self.always, self.flags[1] or "pipefail" in self.always)
         try:
             status = self.do_list(self.script, env, False)
@@ -1105,14 +1122,53 @@ class Walk:
         return node.at <= self.target.at < node.end
 
     def unknown(self, node, linked=False, raw="", env=None):
-        """The same unknown in both runs only if everything it is made from is the same in both."""
+        """The same unknown in both runs only if everything it is made from is the same in both, and nothing else was changed before it in only one of them."""
         self.count[node.at] = self.count.get(node.at, 0) + 1
-        return Maybe((node.at, self.count[node.at], self.stamps(raw, env)), linked or self.reading)
+        return Maybe((node.at, self.count[node.at], self.stamps(raw, env), self.world, self.fed), linked or self.reading)
 
     def stamps(self, raw, env):
+        """What the variables named in here hold."""
         if env is None or not raw:
             return ()
-        return tuple((name, env.vars[name]) for name in sorted(set(re.findall(r"[A-Za-z_]\w*", raw)) & set(env.vars)))
+        codes = [(code, self.variable(code, "", env, 0)[0]) for code in ("?", "PIPESTATUS") if re.search(r"\$\{?" + re.escape(code), raw)]
+        return tuple(codes + [(name, env.vars[name]) for name in sorted(set(re.findall(r"[A-Za-z_]\w*", raw)) & set(env.vars))])
+
+    def change(self, at, *what):
+        """A file, the directory, an option: something is different from here on, and whatever is unknown after it may come out otherwise."""
+        self.world = hash((self.world, at, what))
+
+    def only_now(self, at, what):
+        """Is this done only because the check failed?"""
+        if not self.failing:
+            self.then[at, what] = True
+        return self.failing and (at, what) not in self.then
+
+    def write(self, node, values, linked, env):
+        """The files a command writes through its redirections."""
+        for sign, word in getattr(node, "redirects", None) or ():
+            name = word.literal()
+            if ">" not in sign or name in ("/dev/null", "/dev/stderr", "/dev/stdout", "/dev/tty") or "GITHUB_STEP_SUMMARY" in word.raw or (sign == ">&" and re.fullmatch(r"\d*-?", name or "")):
+                continue
+            self.files.add(word.raw)
+            self.change(node.at, word.raw, values, self.stamps(self.whole_text(node), env), linked and not self.reading and self.failing)
+
+    def whole_text(self, node):
+        return self.source[node.at:node.end] + "".join("\n" + word.raw for sign, word in getattr(node, "redirects", None) or () if sign == "<<")
+
+    def taken(self, node, first, values, linked, env):
+        """A command that is taken to succeed. Not any more if something was changed before it in only one of the two runs."""
+        turn = self.count[node.at, "taken"] = self.count.get((node.at, "taken"), 0) + 1
+        before, text = self.world, self.whole_text(node)
+        flags = [w.raw for w in node.words[1:] if w.raw.startswith("-")]
+        if first in WRITES or first == "sed" and any(re.match(r"-\w*i|--in-place", f) for f in flags) or first == "sort" and any(re.match(r"-\w*o|--output", f) for f in flags) or \
+                first == "awk" and re.search(r">\s*\"", text):
+            self.files |= {w.raw for w in node.words[1:] if not w.raw.startswith("-")}
+            self.change(node.at, turn, tuple(values), self.stamps(text, env), linked and not self.reading and self.failing)
+        if first in SURE:
+            return 0
+        if not self.failing:
+            self.then[node.at, turn, "world"] = before
+        return 0 if self.then.get((node.at, turn, "world"), before) == before else self.unknown(node, linked, text, env)
 
     def touches(self, raw, env):
         return any(trace in raw for trace in self.traces) or any(
@@ -1120,7 +1176,7 @@ class Walk:
 
     # -- values
 
-    def variable(self, name, rest, env):
+    def variable(self, name, rest, env, at):
         if name == "?":
             return ("0" if self.ok(env.last) else FAILED), False
         if name == "PIPESTATUS":
@@ -1130,6 +1186,14 @@ class Walk:
             return None, True
         if name == "!":
             return None, self.background
+        if name in MOVING:
+            return None, True
+        given = re.fullmatch(r":?=(.*)", rest, re.S)
+        if given:  # ${x:=1} sets x when it is empty
+            value, linked, _ = env.vars.get(name, (None, False, None))
+            if value in (None, ""):
+                self.put(env, name, given.group(1) if value == "" and re.fullmatch(r"[\w.-]*", given.group(1)) else None, linked, at, rest)
+            return env.vars[name][0], linked
         if name in env.vars:
             value, linked, _ = env.vars[name]
             default = re.fullmatch(r":?-(\w*)", rest)
@@ -1145,7 +1209,7 @@ class Walk:
             if kind == "lit":
                 out.append(None if MARK in value or (not quoted and re.search(r"[*?\[]", value)) else value)
             elif kind == "var":
-                piece, dep = self.variable(*value, env)
+                piece, dep = self.variable(*value, env, word.at)
                 out.append(piece)
                 linked |= dep
             elif kind == "sub":
@@ -1153,6 +1217,11 @@ class Walk:
                 out.append(None)
                 linked |= self.holds(value) or self.touches(self.target_text(value), env)
             else:
+                if SETS.search(value):
+                    self.do_arith(Node("arith", word.at, raw=value), env, True)
+                    linked |= self.touches(value, env)
+                    out.append(None)
+                    continue
                 known = self.number(value, env)
                 linked |= known is None and self.touches(value, env)
                 out.append(None if known is None else str(known))
@@ -1179,7 +1248,9 @@ class Walk:
     def put(self, env, name, value, linked, at, raw=""):
         """Give a variable a value. An unknown one is stamped with its origin, so that two unknowns are only equal when they come from the same place."""
         self.count[at, name] = self.count.get((at, name), 0) + 1
-        env.vars[name] = (value, linked, None if value is not None else (at, self.count[at, name], self.stamps(f"{raw} {name}", env)))
+        env.vars[name] = (value, linked, None if value is not None else (at, self.count[at, name], self.stamps(f"{raw} {name}", env), self.world, self.fed))
+        if name in self.exported or "*" in self.exported:
+            self.change(at, name, env.vars[name])
 
     def assign(self, env, name, value, odd, at, raw=""):
         before = env.vars.get(name, ("", False, None))[1]
@@ -1194,6 +1265,7 @@ class Walk:
             if background:
                 self.shell(Node("list", item.at, items=[(item, False)]), env.copy(), True)
                 self.background |= self.holds(item)
+                self.change(item.at, "in the background")
                 status = 0
             else:
                 status = self.do_and_or(item, env, ignore)
@@ -1215,17 +1287,19 @@ class Walk:
     def harmless(self, pipe):
         only = pipe.commands[0]
         return len(pipe.commands) == 1 and not pipe.negated and only.kind == "simple" and only.words and \
-            only.words[0].literal() in ("true", ":", "echo", "printf") and not self.holds(pipe)
+            only.words[0].literal() in ("true", ":", "echo", "printf") and not self.holds(pipe) and self.leaves_alone(pipe, PRINTS, Env(False, False))
 
     def do_pipeline(self, node, env, ignore):
         quiet = ignore or node.negated
         if len(node.commands) == 1:
             only = node.commands[0]
+            if only.kind != "simple":
+                self.write(only, (), self.holds(only), env)
             status = getattr(self, "do_" + only.kind)(only, env, quiet)
             stops = only.kind in ("simple", "subshell", "cond", "arith")  # bash: other compound commands do not trigger -e by themselves,
             env.pipes = [status] if stops else env.pipes                    # and leave PIPESTATUS as their last inner command set it
         else:
-            ends, before = [], self.reading
+            ends, before, fed = [], self.reading, self.fed
             for command in node.commands:
                 one = Node("list", command.at, items=[(Node("and_or", command.at, parts=[(None, Node(
                     "pipeline", command.at, negated=False, commands=[command]))]), False)])
@@ -1234,7 +1308,8 @@ class Walk:
                 ends.append(self.shell(one, env.copy(), quiet))
                 self.sheltered -= lost
                 self.reading |= self.holds(command)  # what comes next in the pipe reads what the check wrote, and may fail because of it
-            env.pipes, self.reading = ends, before
+                self.fed = hash((self.fed, command.at, self.stamps(self.whole_text(command), env)))
+            env.pipes, self.reading, self.fed = ends, before, fed
             status, stops = Every(env.pipes) if env.pipefail else env.pipes[-1], True
         if node.negated:
             return Opposite(status) if not isinstance(status, int) else int(status == 0)
@@ -1336,6 +1411,8 @@ class Walk:
 
     def do_cond(self, node, env, ignore):
         words = split(node.raw)
+        if "=~" in node.raw:
+            self.put(env, "BASH_REMATCH", None, self.touches(node.raw, env), node.at, node.raw)
         if words is None:
             return self.unknown(node, self.touches(node.raw, env) or "$?" in node.raw or "PIPESTATUS" in node.raw, node.raw, env)
         return self.test(node, words, node.raw, env)
@@ -1357,10 +1434,14 @@ class Walk:
             if new is not None:
                 self.put(env, name, str(new), False, node.at)
                 return int((old if step.group(1) else new) == 0)
+        given = re.fullmatch(r"(\w+)\s*=\s*(\d+)", raw)
+        if given:
+            self.put(env, given.group(1), given.group(2), False, node.at)
+            return int(int(given.group(2)) == 0)
         simple = re.fullmatch(r"\$?\{?(\w+|\?)\}?\s*(?:(==|!=|>=|<=|>|<)\s*(\d+))?", raw)
         if simple:
             name, sign, right = simple.groups()
-            value, linked = (name, False) if name.isdigit() else self.variable(name, "", env)
+            value, linked = (name, False) if name.isdigit() else self.variable(name, "", env, node.at)
             words = {"==": "-eq", "!=": "-ne", ">": "-gt", ">=": "-ge", "<": "-lt", "<=": "-le", None: "-ne"}
             result = self.compare(value, words[sign], right or "0")
             if result is not None:
@@ -1379,7 +1460,7 @@ class Walk:
             return 1
         if value is not None and re.fullmatch(r"-?\d+", value):
             return int(int(value) % 256 != 0)
-        return Maybe((words[0].at, "code", self.stamps(words[0].raw, env)), linked)
+        return Maybe((words[0].at, "code", self.stamps(words[0].raw, env), self.world, self.fed), linked)
 
     def do_simple(self, node, env, ignore):
         self.captured = None
@@ -1389,8 +1470,12 @@ class Walk:
         for _, word in node.redirects:
             self.expand(word, env)
         if not node.words:
+            self.write(node, (), False, env)
             return 0 if self.captured is None else self.captured
         first = node.words[0].literal()
+        if first in ("command", "builtin") and node is not self.target and len(node.words) > 1 and not node.words[1].raw.startswith("-"):
+            node = Node("simple", node.at, assigns=node.assigns, words=node.words[1:], redirects=node.redirects, end=node.end)
+            first = node.words[0].literal()
         if first in ("exit", "return"):
             status = self.code(node.words[1:], env)
             raise Leave(status) if first == "exit" else Return(status)
@@ -1400,18 +1485,39 @@ class Walk:
             return self.test(node, node.words[1:-1] if first == "[" else node.words[1:], self.target_text(node), env)
         found = [self.expand(word, env) for word in node.words]
         values, linked = [value for value, _ in found], any(dep for _, dep in found)
+        text = self.whole_text(node)
+        self.write(node, tuple(values), linked or self.touches(text, env), env)
         if node is self.target:
             self.reached = True
             if first == "exec":
                 raise Leave(int(self.failing))
             return int(self.failing)
-        if first in ("true", ":", "shopt", "alias", "umask", "ulimit", "hash", "shift"):
+        if first in ("true", ":"):
+            return 0
+        if first in ("alias", "unalias", "umask", "ulimit", "hash", "shift", "shopt", "enable", "disown"):
+            if first == "shopt" and any(re.match(r"-\w*[qp]", w.raw) for w in node.words[1:]):
+                return self.unknown(node, linked, text, env)
+            if first in ("shopt", "enable") and self.only_now(node.at, text):
+                raise Unreadable(f"`{first}` only after a failure")
+            if first == "shift" or len(values) > 1:
+                self.change(node.at, text, tuple(values))
             return 0
         if first == "false":
             return 1
         if first == "set":
-            return self.options(node.words[1:], env)
+            return self.options(node, values, env)
+        if first == "kill" and any("$$" in w.raw or "BASHPID" in w.raw or w.raw == "0" for w in node.words[1:]):
+            raise Unreadable("a script that ends its own shell")
+        if first == "coproc":
+            raise Unreadable("coproc")
         if first in SETTERS:
+            flags = "".join(w.raw[1:] for w in node.words[1:] if w.raw.startswith("-"))
+            if "n" in flags and first != "export":
+                raise Unreadable("a name that stands for another variable")
+            if first == "export" and "n" not in flags or "x" in flags:
+                names = [m.group() for m in (re.match(r"[A-Za-z_]\w*", w.raw) for w in node.words[1:]) if m]
+                self.exported |= set(names)
+                self.change(node.at, tuple((name, env.vars.get(name)) for name in names))
             for word in node.words[1:]:
                 named = ASSIGN.match(word.raw)
                 if named and word.parts[0][0] == "lit":
@@ -1420,21 +1526,39 @@ class Walk:
             return 0
         if first == "unset":
             for value in values[1:]:
-                self.put(env, value or "", "", False, node.at)
+                if "-f" in values:
+                    env.functions.pop(value, None)
+                else:
+                    self.put(env, value or "", "", False, node.at)
+            self.change(node.at, tuple(values))
             return 0
-        if first in ("read", "mapfile", "readarray"):
-            for value in values[1:]:
-                self.put(env, value or "", None, linked, node.at)
-            return self.unknown(node, linked)
+        if first in ("read", "mapfile", "readarray", "getopts"):
+            for value in values[1:] + {"read": ["REPLY"], "getopts": ["OPTARG", "OPTIND"]}.get(first, ["MAPFILE"]):
+                self.put(env, value or "", None, linked or self.touches(text, env), node.at, text)
+            return self.unknown(node, linked, text, env)
+        if first == "printf" and values[1:2] == ["-v"] or first == "wait" and "-p" in values:
+            at = values.index("-v" if first == "printf" else "-p")
+            known, rest = None, values[at + 2:]
+            if first == "printf" and rest and None not in rest and FAILED not in rest:  # `printf -v x 1` and `printf -v x %d 1`
+                known = rest[0] if len(rest) == 1 and re.fullmatch(r"[\w .-]*", rest[0]) else rest[1] if len(rest) == 2 and rest[0] in ("%s", "%d", "%i") else None
+            self.put(env, values[at + 1] if len(values) > at + 1 and values[at + 1] else "", known, linked, node.at, text)
+            return 0 if first == "printf" else self.unknown(node, self.background, text, env)
         if first == "let":
             return self.do_arith(Node("arith", node.at, raw=" ".join(w.raw for w in node.words[1:])), env, ignore)
         if first == "trap":
             self.trap([w for w in node.words[1:] if w.raw != "--"], env)
             return 0
         if first == "wait":
-            return self.unknown(node, self.background) if len(values) > 1 else 0
+            return self.unknown(node, self.background, text, env) if len(values) > 1 else 0
+        if first in ("eval", "source", "."):  # it may set anything
+            for name in list(env.vars):
+                self.put(env, name, None, env.vars[name][1] or linked, node.at, text)
+            status = self.unknown(node, linked or self.touches(text, env), text, env)
+            self.change(node.at, status.key, linked and self.failing)
+            return status
         if first == "exec":
             if len(values) == 1:
+                self.change(node.at, text)
                 return 0
             raise Leave(self.unknown(node, linked, self.target_text(node), env))
         if first in env.functions:
@@ -1447,9 +1571,13 @@ class Walk:
                 return end.args[0]
             finally:
                 self.depth -= 1
-        if first in SAFE or (first == "awk" and "exit" not in self.target_text(node)):
-            return 0
-        return self.unknown(node, linked or self.touches(self.target_text(node), env), self.target_text(node), env)
+        linked |= self.touches(text, env)
+        if first in SAFE or (first == "awk" and "exit" not in text):
+            return self.taken(node, first, values, linked, env)
+        status = self.unknown(node, linked, text, env)
+        if first not in LOOKS:
+            self.change(node.at, status.key, tuple(values), linked and not self.reading and self.failing)
+        return status
 
     def trap(self, words, env):
         """A handler can make a failure show (trap 'bad=1' ERR) or hide it (trap 'exit 0' ERR). It is passed over only if it plainly does neither."""
@@ -1469,7 +1597,11 @@ class Walk:
                 continue
             if item.kind != "simple" or item.assigns or not item.words:
                 return False
+            if any(kind == "arith" and SETS.search(value) or kind == "var" and re.match(r":?=", value[1]) for word in item.words for kind, value, _ in word.parts):
+                return False
             first = item.words[0].literal()
+            if first == "printf" and item.words[1:] and item.words[1].raw.startswith("-v"):
+                return False
             if first in env.functions:
                 if depth > 5 or not self.leaves_alone(env.functions[first], names, env, depth + 1):
                     return False
@@ -1477,15 +1609,16 @@ class Walk:
                 return False
         return True
 
-    def options(self, words, env):
-        at = 0
+    def options(self, node, values, env):
+        at, words, other = 1, node.words, []
         while at < len(words):
             raw = words[at].raw
             if raw in ("--", "-") or raw[:1] not in "+-":
+                self.change(node.at, "$1", tuple(values[at:]), self.stamps(self.whole_text(node), env))
                 break
             on = raw[0] == "-"
             for letter in raw[1:]:
-                name = {"e": "errexit"}.get(letter)
+                name = {"e": "errexit", "x": "xtrace", "v": "verbose", "a": "allexport"}.get(letter, letter)
                 if letter == "o":
                     at += 1
                     name = words[at].raw if at < len(words) else None
@@ -1493,7 +1626,12 @@ class Walk:
                     env.e = on or "e" in self.always
                 elif name == "pipefail":
                     env.pipefail = on or "pipefail" in self.always
+                elif name not in ("xtrace", "verbose"):
+                    other.append((on, name))
+                    self.exported |= {"*"} if on and name == "allexport" else set()
             at += 1
+        if other and self.only_now(node.at, str(other)):
+            raise Unreadable("an option set only after a failure")
         return 0
 
 

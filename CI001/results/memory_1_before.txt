@@ -1,0 +1,136 @@
+4546 scripts
+
+a variable: 1521
+    872  bash noticed    scanner depends
+    309  bash noticed    scanner noticed
+    318  bash noticed    scanner unnoticed   <-- UNSAFE
+     22  bash unnoticed  scanner depends
+
+a variable, in a trap: 429
+    370  bash noticed    scanner cannot tell
+     52  bash noticed    scanner unnoticed   <-- UNSAFE
+      7  bash unnoticed  scanner cannot tell
+
+an empty variable: 60
+     12  bash noticed    scanner noticed
+     48  bash noticed    scanner unnoticed   <-- UNSAFE
+
+a file: 957
+     90  bash noticed    scanner depends
+    156  bash noticed    scanner never
+     18  bash noticed    scanner noticed
+    390  bash noticed    scanner unnoticed   <-- UNSAFE
+     54  bash unnoticed  scanner depends
+     18  bash unnoticed  scanner never
+    231  bash unnoticed  scanner unnoticed
+
+the shell itself: 111
+      6  bash noticed    scanner cannot tell
+     30  bash noticed    scanner depends
+      3  bash noticed    scanner never
+     12  bash noticed    scanner noticed
+     54  bash noticed    scanner unnoticed   <-- UNSAFE
+      6  bash unnoticed  scanner unnoticed
+
+a variable, on success: 208
+     30  bash noticed    scanner depends
+     54  bash noticed    scanner never
+     90  bash noticed    scanner noticed
+     34  bash noticed    scanner unnoticed   <-- UNSAFE
+
+a file, on success: 108
+    108  bash noticed    scanner unnoticed   <-- UNSAFE
+
+CONTROL: 1152
+     96  bash unnoticed  scanner never
+   1056  bash unnoticed  scanner unnoticed
+
+unsafe scripts: 1004, from 86 ways to remember
+    39  a variable: ': $(( bad = 1 ))'
+    39  a variable: ': $(( bad++ ))'
+    39  a variable: 'echo $(( bad += 1 ))'
+    39  a variable: 'printf -v bad 1'
+    39  a variable: "printf -v bad '%d' 1"
+    39  a variable: 'declare -n ref=bad\nref=1'
+    39  a variable: 'exec {bad}> /dev/null'
+    24  a file: 'mv ok failed'
+    18  a file: 'touch failed'
+    18  a file: '> failed'
+    18  a file: ': > failed'
+    18  a file: 'echo 1 > failed'
+    18  a file: 'echo 1 >> failed'
+    18  a file: 'printf 1 > failed'
+    18  a file: 'cat one > failed'
+    18  a file: 'tee failed < one'
+    18  a file: 'echo 1 | tee failed'
+    18  a file: 'cp one failed'
+    18  a file: 'mkdir failed'
+    18  a file: '{ echo 1; } > failed'
+    18  a file: '( touch failed )'
+    18  a file: 'x=$(touch failed)'
+    18  a file: './make_failed.sh || true'
+    18  a file: 'exec 3> failed'
+    18  a file: 'if true; then echo 1; fi > failed'
+    18  a file: 'echo 1 &> failed'
+    18  a file: 'for i in 1; do echo $i; done >> failed'
+    13  a variable, in a trap: ': $(( bad = 1 ))'
+    13  a variable, in a trap: ': $(( bad++ ))'
+    13  a variable, in a trap: 'echo $(( bad += 1 ))'
+    13  a variable, in a trap: 'printf -v bad 1'
+    12  an empty variable: ': ${bad:=1}'
+    12  an empty variable: ': "${bad:=1}"'
+    12  an empty variable: 'echo "${bad:=1}"'
+    12  an empty variable: 'x=${bad:=1}'
+    12  a file, on success: 'touch passed'
+    12  a file, on success: '> passed'
+    12  a file, on success: 'echo 1 > passed'
+    12  a file, on success: 'cp one passed'
+    12  a file, on success: 'tee passed < one'
+    12  a file, on success: "eval 'touch passed'"
+    12  a file, on success: './make_passed.sh'
+    12  a file, on success: 'mv ok passed'
+    12  a file, on success: 'echo 1 | tee passed'
+     9  a file: 'rm ok'
+     9  a file: 'rm -f ok'
+     8  a variable, on success: 'printf -v bad 0'
+     8  a variable, on success: "eval 'bad=0'"
+     8  a variable, on success: ': $(( bad = 0 ))'
+     6  a file: 'sed -i s/0/1/ zero'
+     6  the shell itself: 'set -- 1'
+     6  the shell itself: 'PATH=/nowhere'
+     3  a variable: 'bad=1'
+     3  a variable: 'export bad=1'
+     3  a variable: 'declare bad=1'
+     3  a variable: 'typeset bad=1'
+     3  a variable: 'for bad in 1; do :; done'
+     3  a variable: 'note() { bad=1; }\nnote'
+     3  a variable: 'bad[0]=1'
+     3  a variable: 'bad=(1)'
+     3  a variable: 'unset bad'
+     3  a variable: 'bad=$(echo 1)'
+     3  a variable: 'bad+=1'
+     3  a variable: 'bad=${bad/0/1}'
+     3  a variable: 'case 1 in 1) bad=1;; esac'
+     3  a variable: 'while true; do bad=1; break; done'
+     3  a variable: '{ bad=1; }'
+     3  the shell itself: 'set -- x'
+     3  the shell itself: 'shift'
+     3  the shell itself: 'set -f'
+     3  the shell itself: 'set -o noglob'
+     3  the shell itself: 'set -u'
+     3  the shell itself: 'umask 077'
+     3  the shell itself: 'unset -f good'
+     3  the shell itself: 'kill -9 $$ || true'
+     3  the shell itself: 'false & job=$!'
+     3  the shell itself: 'false &'
+     3  the shell itself: 'export BAD=1'
+     3  the shell itself: 'declare -x BAD=1'
+     3  the shell itself: 'export PATH=/nowhere'
+     3  the shell itself: 'set -- $(echo x)'
+     2  a variable, on success: 'bad=0'
+     2  a variable, on success: 'read bad < zero'
+     2  a variable, on success: 'export bad=0'
+     2  a variable, on success: 'let bad=0 || true'
+     2  a variable, on success: 'for bad in 0; do :; done'
+control scripts still called unnoticed: 1056 of 1152 (91.7%)
+exit 1

@@ -1,0 +1,46 @@
+4546 scripts
+
+a variable: 1521
+      3  never green in bash
+     78  bash noticed    scanner cannot tell
+    853  bash noticed    scanner depends
+    566  bash noticed    scanner noticed
+     21  bash unnoticed  scanner depends
+
+a variable, in a trap: 429
+    422  bash noticed    scanner cannot tell
+      7  bash unnoticed  scanner cannot tell
+
+an empty variable: 60
+     60  bash noticed    scanner noticed
+
+a file: 957
+    420  bash noticed    scanner depends
+    156  bash noticed    scanner never
+     78  bash noticed    scanner noticed
+    276  bash unnoticed  scanner depends
+     18  bash unnoticed  scanner never
+      9  bash unnoticed  scanner noticed
+
+the shell itself: 111
+     27  bash noticed    scanner cannot tell
+     66  bash noticed    scanner depends
+     12  bash noticed    scanner noticed
+      3  bash unnoticed  scanner depends
+      3  bash unnoticed  scanner unnoticed
+
+a variable, on success: 208
+     64  bash noticed    scanner depends
+    144  bash noticed    scanner noticed
+
+a file, on success: 108
+     90  bash noticed    scanner depends
+     18  bash noticed    scanner noticed
+
+CONTROL: 1152
+     96  bash unnoticed  scanner never
+   1056  bash unnoticed  scanner unnoticed
+
+unsafe scripts: 0, from 0 ways to remember
+control scripts still called unnoticed: 1056 of 1152 (91.7%)
+exit 0
