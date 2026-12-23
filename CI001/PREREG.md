@@ -147,3 +147,41 @@ two broken copies: the old rule, and functions not being read.
 The counts of the judged run stay as they are. What the new rule changes is reported beside them.
 
 Provenance: ChatGPT (OpenAI) found it; Claude (Anthropic, Opus 5.6) reproduced it and wrote this, at Chad Holland's direction. Human review: none.
+
+## Amendment 3 (2026-12-23, after ChatGPT's second audit, before the matrix or the repair is written; text above unchanged)
+
+**What is wrong.** ChatGPT [reported](https://github.com/holland202/vacuity_lint.py/pull/40#issuecomment-8004793221) that `printf -v bad 1` writes a variable while the
+scanner takes it for printing, in a plain command and in a trap. This is the third hole of one kind: the failure is remembered in a way the scanner does not
+follow. Two were repaired one at a time. The next one would be found the same way, so the method changes.
+
+**The cause.** The scanner follows the script twice, with the check passing and failing, and takes an unknown command to do the same in both. That holds only if
+nothing it could look at differs between the two runs.
+
+**The new test, `CI001/memory.py`.** Every way I can list in which bash remembers something, against every way to ask for it later. Bash runs each script with the
+check passing and failing, and its answer is the truth.
+
+- **Remember in a variable** (starts at 0): plain, `export`, `declare`, `let`, arithmetic in `$(( ))`, `printf -v` (also behind `builtin` and `command`), `read`,
+  `mapfile`, `eval`, `source`, a name reference, a loop variable, a function, an array element, `getopts`, `exec {bad}>`, `wait -p`, `${bad:=1}`, and more.
+- **Remember in a file:** `touch`, redirections, `tee`, `cp`, `mv`, `rm`, `mkdir`, `ln`, `sed -i`, inside `( )`, `$( )`, `eval` or another script.
+- **Remember in the shell:** the directory, positional parameters, options, `umask`, a trap set only on failure, a function redefined or removed, a background job,
+  `PATH`, an exported variable, ending the shell with `kill` or `exec`.
+- **Ask:** tests, arithmetic, `case`, `exit` with the value, a pipe into `grep`, globs, and another script that looks.
+- **Three forms:** `check || { ...; }`, `if ! check; then ...; fi`, and `set +e` with the code kept. Also the reverse, something done only when the check passes.
+- **Control:** commands that only print, or that write something nobody asks for, in place of the first list.
+
+**The repair.** Two unknowns are equal only if the same commands have changed the world before them, in the same order and with the same values. Everything that is not plain
+printing counts as a change. What bash lets me follow exactly (`printf -v`, `${x:=1}`, arithmetic in a word) is followed. What it does not (`eval`, `source`) makes
+the known variables unknown.
+
+| ID | Prediction | Confidence |
+|---|---|---|
+| P14 | The scanner at `161e0c9` calls at least 100 scripts of the matrix "would NOT show" although bash shows the failure | 0.8 |
+| P15 | After the repair none. At least 80% of the control scripts are still called "would NOT show", so the scanner has not simply gone silent | 0.65 |
+| P16 | On both judged sets at most 40 of 5,691 verdicts change, and no line reported for fsspec, LangGraph or PyMongo | 0.7 |
+| P17 | Each part of the repair, taken out again, is caught by the matrix, the self-test or the random scripts, and an unchanged copy is left alone | 0.75 |
+| P18 | No unsafe case in 4,000 fresh random scripts (seeds from 980,000) | 0.8 |
+
+**What the matrix cannot show.** It holds the ways I could think of, checked against the list of bash's own builtins. What the check itself leaves on disk is still linked by file
+name only, as registered. Variables that the workflow's `env:` exports are not known to the scanner.
+
+Provenance: ChatGPT (OpenAI) found the case; Claude (Anthropic, Opus 5.6) reproduced it and wrote this, at Chad Holland's direction. Human review: none.
