@@ -123,3 +123,27 @@ that one was a mistake of the scanner, since repaired. So I already expect P4 to
    eleven whole-workflow cases, one broken copy that broke nothing was replaced, four were added, and the second run caught 24 of 24.
 8. **Found while building:** reading the building set by hand turned up a false "unnoticed" (failures collected in an array and counted later). My random
    scripts had missed it, twice. The script maker now aims at that kind, and with the bug put back bash contradicts the scanner.
+
+## Amendment 2 (2026-12-23, after ChatGPT's audit, before the repair is written; text above unchanged)
+
+**What is wrong.** ChatGPT [reported](https://github.com/holland202/vacuity_lint.py/pull/40#issuecomment-8003208335) a false "a failure would NOT show": with
+`trap "bad=1" ERR` and `exit "$bad"` at the end, the check does count. I reproduced it. The scanner only stopped at a trap whose text holds the word `exit`.
+Real bash shows more ways: a handler on `ERR`, `EXIT`, `DEBUG` or `RETURN` can set a variable, write a file, call a function that does either, or simply
+fail under `-e`.
+
+**The new rule.** A handler on one of these four is passed over only if every command in it plainly leaves the outcome alone: on `EXIT` commands that tidy up or
+print, on the other three only commands that print. No assignment, no file written, and functions are read as well. Taking a handler back and handlers for
+signals change nothing. Any other handler makes the verdict "cannot tell". The scanner does not try to follow handlers.
+
+**Tests added.** ChatGPT's pair and other handlers in the self-test; traps in the random scripts, drawn separately so that the old scripts keep their seeds;
+two broken copies: the old rule, and functions not being read.
+
+| ID | Prediction | Confidence |
+|---|---|---|
+| P11 | Random scripts with traps now expose the old rule: at least one "scanner unnoticed, bash noticed" in 4,000. The new rule has none | 0.85 |
+| P12 | On both judged sets at most 15 checks get another verdict, every one of them "cannot tell". None of them is a line reported for fsspec, LangGraph or PyMongo | 0.75 |
+| P13 | Both new broken copies are caught, all 24 old ones still are, and an unchanged copy is left alone | 0.85 |
+
+The counts of the judged run stay as they are. What the new rule changes is reported beside them.
+
+Provenance: ChatGPT (OpenAI) found it; Claude (Anthropic, Opus 5.6) reproduced it and wrote this, at Chad Holland's direction. Human review: none.
