@@ -56,6 +56,13 @@ Nobody has been contacted.
 | LangGraph (419th) | [_lint.yml, 74](https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/.github/workflows/_lint.yml#L74) | `if make lint_tests` was meant to ask whether the command exists. It runs it. When the lint fails, the step prints "lint_tests command not found, skipping step" and passes |
 | PyMongo (375th) | [test-python.yml, 64 and 65](https://github.com/mongodb/mongo-python-driver/blob/d1bd7420c5665ac247fe469710996dd95422fa0f/.github/workflows/test-python.yml#L64) | `cppcheck` exits 0 whatever it finds, unless it gets `--error-exitcode=1` |
 
+fsspec's public history suggests that this is not only theory. The step has ended in `cd ..` since 2024-12-19. On 2026-06-26 a change named
+["fix test collection in fsspec_friends job"](https://github.com/fsspec/filesystem_spec/commit/f10fd7012f3d8e8f6ca457235b4e3572f48b6d5e) repaired the
+pytest line in this very step. Until then, a collection that failed could not have turned the step red. I have not seen the logs of those runs.
+
+That GitHub starts a custom shell line exactly as written, without its usual `-e`, is in the
+[runner's own notes](https://github.com/actions/runner/blob/main/docs/adrs/0277-run-action-shell-options.md).
+
 ## Useful on its own: checkers that stay green when they find something
 
 Each was run for real on a planted problem, and each found it.
