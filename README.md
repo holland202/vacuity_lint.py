@@ -68,6 +68,9 @@ Or in GitHub Actions:
     paths: .
 ```
 
+Both pin commit `721d57d`, version 2.0.1.dev0 under BSL 1.1. It is the first commit with the hook and the Action, so
+no tagged release includes them yet.
+
 ## What it is, and what it is not
 
 - **It looks at files that are run as checks:** scripts, gates, self-tests, CI helpers. For a pytest or unittest suite,
@@ -79,7 +82,8 @@ Or in GitHub Actions:
   More are welcome: a false alarm or a miss, with the smallest file that shows it, is the best thing you can send.
 - **License:** free for individuals, nonprofits, schools, research, and organizations with fewer than 100 people and under US$1M revenue. Others need a
   [commercial license](COMMERCIAL.md) for production use. Trying it out is free for everyone. The controlling text is [LICENSE](LICENSE) (BSL 1.1);
-  version 1.1.0 and earlier are MIT.
+  version 1.1.0 and earlier are MIT. Installing from the main branch, as at the top of this page, gives you the BSL 1.1
+  version (currently 2.0.1.dev0).
 
 ---
 
@@ -95,7 +99,7 @@ vacuity-lint ./your-python-project
 
 It is also a single file with no dependencies, so `python3 vacuity_lint.py ./your-python-project` works without installing anything.
 
-## JSON diagnostics (v1.1.0)
+## JSON diagnostics (since v1.1.0)
 
 Use the **same scanner and exit codes** with machine-readable output:
 
