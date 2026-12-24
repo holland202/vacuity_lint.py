@@ -10,7 +10,7 @@ Nothing in this repository claims the idea is new. This document exists so that 
 that on faith, and so that [E15](E15/PREREG_v2.md)'s prevalence numbers arrive with the comparison
 already made rather than made in response to someone asking.
 
-Checked 2026-11-09.
+Checked 2026-11-09. One tool added on 2026-12-24.
 
 ## The closest existing tool: falsegreen
 
@@ -43,6 +43,19 @@ population, and a file of the second kind is frequently not a test at all.
 **This is not a claim that five rules beat forty-seven.** It is a claim that the two tools count
 different things. Anyone comparing them on rule count is comparing the wrong axis; anyone comparing
 them on findings-per-repository is comparing two different denominators.
+
+## Making a check fail on purpose: canfail (added 2026-12-24)
+
+[canfail](https://pypi.org/project/canfail/) 0.2.1 (one maintainer; MIT; 31 August 2026) looks at the harder half: a check that *has* a way to fail, but would not. You name
+a break, it puts the break into the file, runs the check's command, puts the file back, and says whether the check noticed: `catches`, `blind`, `wrong-failure` or `look`.
+
+- **What overlaps:** the question is the same as this tool's: could this check fail at all?
+- **What differs:** canfail runs the check, and a person has to write each break. This tool never runs anything and needs nothing written, but it only sees checks that have no way to fail.
+- **Prefer canfail** when you know what a check should catch and want proof that it does.
+- **For CI-001,** whose registration says "I found no tool that makes the check fail and watches the step": canfail does the first half. Its page does not say whether it can run a whole CI step.
+  The registration stays as it was written; this is the correction.
+
+Found by Claude Duet (Anthropic), 2026-12-24. Both descriptions rest on canfail's page on PyPI. Its code was not read or run here.
 
 ## The research this sits downstream of
 
@@ -105,3 +118,6 @@ description comes from its PyPI page, retrieved in that session; the arXiv paper
 not in full; the remaining entries are secondhand from citation lists and are marked as such above.
 No human has checked these characterisations against their sources. Human validation, editing and
 responsibility for the final artifact rest with the owner.
+
+The section on canfail: found by Claude Duet (Anthropic), checked against its PyPI page and written by Claude (Anthropic, Opus 5.6) on owner direction, 2026-12-24.
+Human validation: not performed.
