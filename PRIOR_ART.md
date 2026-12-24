@@ -46,7 +46,7 @@ them on findings-per-repository is comparing two different denominators.
 
 ## Making a check fail on purpose: canfail (added 2026-12-24)
 
-[canfail](https://pypi.org/project/canfail/) 0.2.1 (one maintainer, Megapixel99; MIT; 31 August 2026) looks at the harder half: a check that *has* a way to fail, but would not. You name
+[canfail](https://pypi.org/project/canfail/) 0.2.1 (one maintainer; MIT; 31 August 2026) looks at the harder half: a check that *has* a way to fail, but would not. You name
 a break, it puts the break into the file, runs the check's command, puts the file back, and says whether the check noticed: `catches`, `blind`, `wrong-failure` or `look`.
 
 - **What overlaps:** the question is the same as this tool's: could this check fail at all?
